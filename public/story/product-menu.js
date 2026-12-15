@@ -2,7 +2,7 @@ const menus = document.querySelectorAll('.product-nav details, .contact-nav');
 
 document.addEventListener('click', event => {
   for (const menu of menus) {
-    if (!menu.contains(event.target)) menu.open = false;
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
   }
 });
 
@@ -43,4 +43,14 @@ if (mobilePanel) {
     if (event.target !== toggle && !mobilePanel.contains(event.target)) setOpen(false);
   });
   matchMedia('(max-width: 1100px)').addEventListener('change', () => setOpen(false));
+}
+
+const groupToggles = document.querySelectorAll('.material-group button');
+for (const toggle of groupToggles) {
+  toggle.addEventListener('click', () => {
+    const expand = toggle.getAttribute('aria-expanded') !== 'true';
+    for (const other of groupToggles) {
+      other.setAttribute('aria-expanded', String(other === toggle && expand));
+    }
+  });
 }

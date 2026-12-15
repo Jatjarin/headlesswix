@@ -1,10 +1,10 @@
 ---
 // Demo milestones pending confirmation of company dates and historical photos.
 const milestones = [
-  { year: 2559, title: 'ก่อตั้ง SAK WoodWorks', image: 'room-teak',
-    story: 'เราเริ่มต้นจากงานไม้สักทางภาคเหนือ นำความรู้เรื่องลายไม้และการเลือกเนื้อไม้ที่ส่งต่อกันในครอบครัวมาใช้กับงานพื้นและเฟอร์นิเจอร์' },
-  { year: 2562, title: 'เริ่มนำเข้าไม้สนจากรัสเซีย', image: 'forest-cold',
-    story: 'เราเพิ่มไม้สนแปรรูปจากรัสเซีย เพื่อให้ช่างมีตัวเลือกสำหรับงานโครงสร้าง ผนัง และฝ้าเพดาน' },
+  { year: 2559, title: 'ก่อตั้ง SAK WoodWorks', image: 'forest-cold',
+    story: 'เราเริ่มธุรกิจด้วยการนำเข้าไม้สนสำหรับงานก่อสร้าง เฟอร์นิเจอร์ และงานตกแต่ง' },
+  { year: 2562, title: 'เพิ่มไม้สักในกลุ่มสินค้า', image: 'room-teak',
+    story: 'ต่อมาเราเพิ่มไม้สักไทยจากภาคเหนือ เพื่อให้ลูกค้ามีทางเลือกมากขึ้นสำหรับงานพื้นและเฟอร์นิเจอร์' },
   { year: 2565, title: 'ขยายคลังไม้สำหรับงานโครงการ', image: 'profile-warehouse',
     story: 'เราแยกเก็บไม้ตามชนิดและขนาด เพื่อให้ทีมคลังจัดไม้ตามรายการของผู้รับเหมาและแบ่งส่งตามงวดงานได้' },
   { year: 2569, title: 'ครบรอบ 10 ปี SAK WoodWorks', image: 'room-pine',
@@ -15,7 +15,7 @@ const milestones = [
 <section id="timeline" aria-labelledby="timeline-title">
   <div class="about-wrap">
     <div class="about-index">02 <span>/ ประวัติบริษัท</span></div>
-    <h2 id="timeline-title">จากไม้สักสู่ไม้สน</h2>
+    <h2 id="timeline-title">จุดเริ่มต้นของ SAK WoodWorks</h2>
     <p class="demo">ปีและเหตุการณ์เป็นข้อมูลตัวอย่าง ภาพใช้เพื่อประกอบเรื่องราว</p>
     <ol>
       {milestones.map(({year, title, image, story, href}) => (

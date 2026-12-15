@@ -1,0 +1,115 @@
+{
+  "capturedAt": "2026-12-15",
+  "source": "https://www.sakwoodworks.com/bamboocladding",
+  "currency": "THB",
+  "collections": [
+    {
+      "id": "BambooCladding",
+      "label": "ไม้ฝาไม้ไผ่",
+      "image": "/story/images/bamboo-cladding-0.webp",
+      "profiles": [
+        {
+          "label": "แบบเซาะร่อง",
+          "name": "Grooved",
+          "image": "/story/images/bamboo-cladding-1.webp",
+          "textures": [
+            "/story/images/bamboo-cladding-2.webp",
+            "/story/images/bamboo-cladding-3.webp"
+          ]
+        },
+        {
+          "label": "แบบลิ้นบังใบ",
+          "name": "Shiplap",
+          "image": "/story/images/bamboo-cladding-4.webp",
+          "textures": [
+            "/story/images/bamboo-cladding-2.webp",
+            "/story/images/bamboo-cladding-3.webp"
+          ]
+        },
+        {
+          "label": "แบบขอบเรียบ",
+          "name": "Square edge",
+          "image": "/story/images/bamboo-cladding-5.webp",
+          "textures": [
+            "/story/images/bamboo-cladding-2.webp",
+            "/story/images/bamboo-cladding-3.webp"
+          ]
+        }
+      ],
+      "gallery": [
+        "/story/images/bamboo-cladding-6.webp",
+        "/story/images/bamboo-cladding-7.webp"
+      ],
+      "installationGuide": {
+        "images": [
+          "/story/images/bamboo-cladding-8.webp",
+          "/story/images/bamboo-cladding-9.webp",
+          "/story/images/bamboo-cladding-10.webp"
+        ],
+        "note": "ภาพแสดงวิธีติดตั้งเบื้องต้น รายละเอียดให้ยึดตามข้อกำหนดของแต่ละโครงการ"
+      },
+      "items": [
+        {
+          "number": 1,
+          "thicknessMm": 12,
+          "widthMm": 100,
+          "lengthMm": 2400,
+          "pricePiece": 499,
+          "priceSqm": 2045.08,
+          "priceSqmReview": {
+            "calculated": 2079.17,
+            "status": "pending"
+          }
+        },
+        {
+          "number": 2,
+          "thicknessMm": 12,
+          "widthMm": 100,
+          "lengthMm": 2000,
+          "pricePiece": 399,
+          "priceSqm": 1995
+        },
+        {
+          "number": 3,
+          "thicknessMm": 12,
+          "widthMm": 100,
+          "lengthMm": 1860,
+          "pricePiece": 359,
+          "priceSqm": 1930.11
+        },
+        {
+          "number": 4,
+          "thicknessMm": 8,
+          "widthMm": 100,
+          "lengthMm": 2000,
+          "pricePiece": 359,
+          "priceSqm": 1795
+        },
+        {
+          "number": 5,
+          "thicknessMm": 8,
+          "widthMm": 100,
+          "lengthMm": 1860,
+          "pricePiece": 299,
+          "priceSqm": 1604.53,
+          "priceSqmReview": {
+            "calculated": 1607.53,
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "id": "BambooCladdingClips",
+      "label": "อุปกรณ์สำหรับงานไม้ฝา",
+      "items": [
+        {
+          "number": 1,
+          "code": "CLADCLIP",
+          "label": "คลิปยึดไม้ฝา",
+          "pricePiece": 9
+        }
+      ]
+    }
+  ]
+}

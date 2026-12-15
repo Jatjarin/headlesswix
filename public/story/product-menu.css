@@ -199,3 +199,29 @@ body .contact-nav a[href^="https://line.me/"] {
   .home-top-nav > a:first-child > div { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   .site-header .brand .brand-wordmark { font-size:14px }
 }
+
+.product-nav .material-menu {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+  width:min(760px,84vw); left:50%; transform:translateX(-50%);
+  padding:16px; white-space:normal; max-height:calc(100dvh - 150px); overflow:auto;
+}
+.material-group button { display:none }
+header .material-menu .material-link {
+  display:block; font-size:17px; font-weight:700; color:#094bcc;
+  background:#edf4ff; padding:10px 12px; margin-bottom:6px;
+}
+header .material-menu .category-links a {
+  display:block; color:#193653; padding:8px 12px; line-height:1.4; overflow-wrap:anywhere;
+}
+@media(max-width:1100px) {
+  #main-menu-links .product-nav .material-menu { display:block; transform:none; padding:6px }
+  .material-group { display:grid; grid-template-columns:1fr 44px }
+  .material-group button {
+    display:block; border:none; background:transparent; color:#094bcc; width:44px; min-height:44px;
+    padding:0; margin:0; font-size:18px; cursor:pointer;
+  }
+  .material-group button[aria-expanded=true] { transform:rotate(180deg) }
+  .material-group button[aria-expanded=false] + .category-links { display:none }
+  .material-group .category-links { grid-column:1/-1; background:white; padding-left:6px }
+  header .material-menu .material-link { margin:0; background:transparent }
+}

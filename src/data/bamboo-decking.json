@@ -1,0 +1,308 @@
+{
+  "capturedAt": "2026-12-15",
+  "source": "https://www.sakwoodworks.com/bamboodecking",
+  "currency": "THB",
+  "collections": [
+    {
+      "id": "BambooDecking",
+      "label": "ไม้ระเบียงไม้ไผ่",
+      "image": "/story/images/bamboo-deck-0.webp",
+      "profiles": [
+        {
+          "label": "ร่องใหญ่",
+          "name": "Big Wave",
+          "sectionImage": "/story/images/bamboo-deck-1.webp",
+          "image": "/story/images/bamboo-deck-4.webp",
+          "textures": [
+            "/story/images/bamboo-deck-7.webp",
+            "/story/images/bamboo-deck-8.webp"
+          ],
+          "reverseFace": "ผิวเรียบ"
+        },
+        {
+          "label": "ร่องวี",
+          "name": "V-Groove",
+          "sectionImage": "/story/images/bamboo-deck-2.webp",
+          "image": "/story/images/bamboo-deck-5.webp",
+          "textures": [
+            "/story/images/bamboo-deck-9.webp",
+            "/story/images/bamboo-deck-10.webp"
+          ],
+          "reverseFace": "ผิวเรียบ"
+        },
+        {
+          "label": "ผิวเรียบ",
+          "name": "Flat",
+          "sectionImage": "/story/images/bamboo-deck-3.webp",
+          "image": "/story/images/bamboo-deck-6.webp",
+          "textures": [
+            "/story/images/bamboo-deck-11.webp",
+            "/story/images/bamboo-deck-12.webp"
+          ]
+        }
+      ],
+      "edgeNotes": [
+        {
+          "lengthMm": 1850,
+          "description": "ขอบยาวทั้งสองข้างเป็นร่อง ไม่มีลิ้น ใช้คลิปล็อกหรือลิ้นลอยได้"
+        },
+        {
+          "lengthMm": 1860,
+          "description": "มีร่องและลิ้นทั้งด้านยาวและหัวท้ายแผ่น รวมสี่ด้าน"
+        }
+      ],
+      "items": [
+        {
+          "number": 1,
+          "thicknessMm": 18,
+          "widthMm": 137,
+          "lengthMm": 2440,
+          "pricePiece": 799,
+          "priceSqm": 2390.21
+        },
+        {
+          "number": 2,
+          "thicknessMm": 18,
+          "widthMm": 137,
+          "lengthMm": 2000,
+          "pricePiece": 649,
+          "priceSqm": 2368.61
+        },
+        {
+          "number": 3,
+          "thicknessMm": 18,
+          "widthMm": 137,
+          "lengthMm": 1850,
+          "pricePiece": 575,
+          "priceSqm": 2268.69
+        },
+        {
+          "number": 4,
+          "thicknessMm": 20,
+          "widthMm": 137,
+          "lengthMm": 2440,
+          "pricePiece": 839,
+          "priceSqm": 2509.87
+        },
+        {
+          "number": 5,
+          "thicknessMm": 20,
+          "widthMm": 137,
+          "lengthMm": 2000,
+          "pricePiece": 666,
+          "priceSqm": 2430.66
+        },
+        {
+          "number": 6,
+          "thicknessMm": 20,
+          "widthMm": 137,
+          "lengthMm": 1850,
+          "pricePiece": 592,
+          "priceSqm": 2335.77
+        },
+        {
+          "number": 7,
+          "thicknessMm": 21,
+          "widthMm": 137,
+          "lengthMm": 2440,
+          "pricePiece": 865,
+          "priceSqm": 2587.65
+        },
+        {
+          "number": 8,
+          "thicknessMm": 21,
+          "widthMm": 137,
+          "lengthMm": 2000,
+          "pricePiece": 687,
+          "priceSqm": 2507.3
+        },
+        {
+          "number": 9,
+          "thicknessMm": 21,
+          "widthMm": 137,
+          "lengthMm": 1850,
+          "pricePiece": 623,
+          "priceSqm": 2458.08
+        },
+        {
+          "number": 10,
+          "thicknessMm": 30,
+          "widthMm": 137,
+          "lengthMm": 2440,
+          "pricePiece": 1139,
+          "priceSqm": 3407.32
+        },
+        {
+          "number": 11,
+          "thicknessMm": 30,
+          "widthMm": 137,
+          "lengthMm": 2000,
+          "pricePiece": 999,
+          "priceSqm": 3645.99
+        },
+        {
+          "number": 12,
+          "thicknessMm": 30,
+          "widthMm": 137,
+          "lengthMm": 1850,
+          "pricePiece": 879,
+          "priceSqm": 3468.14
+        },
+        {
+          "number": 13,
+          "thicknessMm": 40,
+          "widthMm": 137,
+          "lengthMm": 2440,
+          "pricePiece": 1599,
+          "priceSqm": 4783.42
+        },
+        {
+          "number": 14,
+          "thicknessMm": 40,
+          "widthMm": 137,
+          "lengthMm": 2000,
+          "pricePiece": 1249,
+          "priceSqm": 4588.39,
+          "priceSqmReview": {
+            "calculated": 4558.39,
+            "status": "pending"
+          }
+        },
+        {
+          "number": 15,
+          "thicknessMm": 40,
+          "widthMm": 137,
+          "lengthMm": 1850,
+          "pricePiece": 1199,
+          "priceSqm": 4730.72
+        },
+        {
+          "number": 16,
+          "thicknessMm": 21,
+          "widthMm": 140,
+          "lengthMm": 2440,
+          "pricePiece": 889,
+          "priceSqm": 2602.46
+        },
+        {
+          "number": 17,
+          "thicknessMm": 21,
+          "widthMm": 140,
+          "lengthMm": 2000,
+          "pricePiece": 726,
+          "priceSqm": 2592.86
+        },
+        {
+          "number": 18,
+          "thicknessMm": 21,
+          "widthMm": 140,
+          "lengthMm": 1860,
+          "pricePiece": 675,
+          "priceSqm": 2592.17
+        },
+        {
+          "number": 19,
+          "thicknessMm": 30,
+          "widthMm": 140,
+          "lengthMm": 2440,
+          "pricePiece": 1179,
+          "priceSqm": 3451.41
+        },
+        {
+          "number": 20,
+          "thicknessMm": 30,
+          "widthMm": 140,
+          "lengthMm": 2000,
+          "pricePiece": 911,
+          "priceSqm": 3282.14,
+          "priceSqmReview": {
+            "calculated": 3253.57,
+            "status": "pending"
+          }
+        },
+        {
+          "number": 21,
+          "thicknessMm": 30,
+          "widthMm": 140,
+          "lengthMm": 1860,
+          "pricePiece": 889,
+          "priceSqm": 3413.98
+        },
+        {
+          "number": 22,
+          "thicknessMm": 20,
+          "widthMm": 155,
+          "lengthMm": 2440,
+          "pricePiece": 999,
+          "priceSqm": 2641.46
+        },
+        {
+          "number": 23,
+          "thicknessMm": 20,
+          "widthMm": 155,
+          "lengthMm": 2000,
+          "pricePiece": 799,
+          "priceSqm": 2577.41
+        },
+        {
+          "number": 24,
+          "thicknessMm": 20,
+          "widthMm": 155,
+          "lengthMm": 1860,
+          "pricePiece": 749,
+          "priceSqm": 2597.99
+        },
+        {
+          "number": 25,
+          "thicknessMm": 20,
+          "widthMm": 178,
+          "lengthMm": 2440,
+          "pricePiece": 1099,
+          "priceSqm": 2530.39
+        },
+        {
+          "number": 26,
+          "thicknessMm": 20,
+          "widthMm": 178,
+          "lengthMm": 2000,
+          "pricePiece": 919,
+          "priceSqm": 2581.46
+        },
+        {
+          "number": 27,
+          "thicknessMm": 20,
+          "widthMm": 178,
+          "lengthMm": 1860,
+          "pricePiece": 859,
+          "priceSqm": 2594.54
+        }
+      ]
+    },
+    {
+      "id": "BambooDeckingClips",
+      "label": "คลิปยึดไม้พื้น",
+      "items": [
+        {
+          "number": 1,
+          "code": "DSCLIP-L",
+          "label": "คลิปยึดรูปตัว L",
+          "pricePiece": 9
+        },
+        {
+          "number": 2,
+          "code": "DSCLIP-U6",
+          "label": "คลิปยึดรูปตัว U",
+          "grooveMm": 6,
+          "pricePiece": 9
+        },
+        {
+          "number": 3,
+          "code": "DRSCLIP-I3",
+          "label": "คลิปยึดรูปตัว I",
+          "grooveMm": 3,
+          "pricePiece": 9
+        }
+      ]
+    }
+  ]
+}

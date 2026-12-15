@@ -1,0 +1,157 @@
+{
+  "capturedAt": "2026-12-15",
+  "source": "https://www.sakwoodworks.com/bambooslats",
+  "currency": "THB",
+  "collections": [
+    {
+      "id": "BambooSlats",
+      "label": "ไม้ระแนงไม้ไผ่",
+      "image": "/story/images/bamboo-slats-0.webp",
+      "profiles": [
+        {
+          "label": "โทนสีอ่อน",
+          "image": "/story/images/bamboo-slats-1.webp"
+        },
+        {
+          "label": "โทนสีเข้ม",
+          "image": "/story/images/bamboo-slats-2.webp"
+        }
+      ],
+      "gallery": [
+        "/story/images/bamboo-slats-3.webp",
+        "/story/images/bamboo-slats-4.webp",
+        "/story/images/bamboo-slats-5.webp"
+      ],
+      "installationGuide": {
+        "images": [
+          "/story/images/bamboo-slats-6.webp",
+          "/story/images/bamboo-slats-7.webp",
+          "/story/images/bamboo-slats-8.webp"
+        ],
+        "note": "ภาพแสดงวิธีติดตั้งเบื้องต้น รายละเอียดให้ยึดตามข้อกำหนดของแต่ละโครงการ"
+      },
+      "items": [
+        {
+          "number": 1,
+          "thicknessMm": 30,
+          "widthMm": 65,
+          "lengthMm": 2440,
+          "pricePiece": 599,
+          "priceSqm": 3776.8
+        },
+        {
+          "number": 2,
+          "thicknessMm": 30,
+          "widthMm": 65,
+          "lengthMm": 2000,
+          "pricePiece": 499,
+          "priceSqm": 3838.46
+        },
+        {
+          "number": 3,
+          "thicknessMm": 30,
+          "widthMm": 65,
+          "lengthMm": 1850,
+          "pricePiece": 439,
+          "priceSqm": 3631.1,
+          "priceSqmReview": {
+            "calculated": 3650.73,
+            "status": "pending"
+          }
+        },
+        {
+          "number": 4,
+          "thicknessMm": 30,
+          "widthMm": 100,
+          "lengthMm": 2440,
+          "pricePiece": 899,
+          "priceSqm": 3684.43
+        },
+        {
+          "number": 5,
+          "thicknessMm": 30,
+          "widthMm": 100,
+          "lengthMm": 2000,
+          "pricePiece": 743,
+          "priceSqm": 3715
+        },
+        {
+          "number": 6,
+          "thicknessMm": 30,
+          "widthMm": 100,
+          "lengthMm": 1860,
+          "pricePiece": 659,
+          "priceSqm": 3543.01
+        },
+        {
+          "number": 7,
+          "thicknessMm": 40,
+          "widthMm": 65,
+          "lengthMm": 2440,
+          "pricePiece": 829,
+          "priceSqm": 5226.99
+        },
+        {
+          "number": 8,
+          "thicknessMm": 40,
+          "widthMm": 65,
+          "lengthMm": 2000,
+          "pricePiece": 685,
+          "priceSqm": 5269.23
+        },
+        {
+          "number": 9,
+          "thicknessMm": 40,
+          "widthMm": 65,
+          "lengthMm": 1860,
+          "pricePiece": 599,
+          "priceSqm": 4954.51
+        },
+        {
+          "number": 10,
+          "thicknessMm": 40,
+          "widthMm": 80,
+          "lengthMm": 2440,
+          "pricePiece": 1039,
+          "priceSqm": 5322.75
+        },
+        {
+          "number": 11,
+          "thicknessMm": 40,
+          "widthMm": 80,
+          "lengthMm": 2000,
+          "pricePiece": 847,
+          "priceSqm": 5293.75
+        },
+        {
+          "number": 12,
+          "thicknessMm": 40,
+          "widthMm": 100,
+          "lengthMm": 2440,
+          "pricePiece": 1249,
+          "priceSqm": 5188.85,
+          "priceSqmReview": {
+            "calculated": 5118.85,
+            "status": "pending"
+          }
+        },
+        {
+          "number": 13,
+          "thicknessMm": 40,
+          "widthMm": 100,
+          "lengthMm": 2000,
+          "pricePiece": 999,
+          "priceSqm": 4995
+        },
+        {
+          "number": 14,
+          "thicknessMm": 40,
+          "widthMm": 100,
+          "lengthMm": 1860,
+          "pricePiece": 899,
+          "priceSqm": 4833.33
+        }
+      ]
+    }
+  ]
+}

@@ -21,7 +21,6 @@ for (const [group, items] of [['products', products], ['blog', posts]]) {
 }
 const oldPages = {
   '/': ['home2','home5','blank-1'],
-  '/pine/': ['russianpine'],
   '/pine/cladding/': ['sidings'],
   '/pine/doors/': ['doors'],
   '/pine/flooring/': ['floors'],
@@ -37,15 +36,16 @@ const oldPages = {
   '/services/#delivery': ['delivery'],
   '/blog/cca-treated-timber/': ['treatment'],
   '/catalog/#catalog': ['cca-treat-timber'],
-  '/#dock-btn-2': ['fusedbamboo','bamboodecking','bamboocladding','bambooslats'],
   '/contact/#locations': ['map']
 };
 for (const [to, paths] of Object.entries(oldPages)) {
   for (const path of paths) redirects.set('/' + path, to);
 }
 
+// Only redirect the slashless URL. The directory contains the actual page.
+const exactRedirects = new Map(['russianpine', 'fusedbamboo', 'bamboodecking', 'bamboocladding', 'bambooslats'].map(slug => ['/' + slug, '/' + slug + '/']));
 export function redirectRules() {
-  return [...redirects].flatMap(([from,to]) => ['', '/'].map(suffix =>
+  return [...exactRedirects, ...redirects].flatMap(([from,to]) => (exactRedirects.has(from) ? [''] : ['', '/']).map(suffix =>
     encodeURI(from + suffix) + ' ' + encodeURI(to) + ' 301')).join('\n') + '\n';
 }
 export function previewRedirects({ server }) {
@@ -53,7 +53,7 @@ export function previewRedirects({ server }) {
     const url = new URL(req.url, 'http://localhost');
     let path;
     try { path = decodeURI(url.pathname).replace(/\/$/, ''); } catch { return next(); }
-    const to = redirects.get(path);
+    const to = exactRedirects.get(url.pathname) ?? redirects.get(path);
     if (!to) return next();
     const [target, hash] = to.split('#');
     res.writeHead(301, { Location: encodeURI(target) + url.search + (hash ? '#' + hash : '') });

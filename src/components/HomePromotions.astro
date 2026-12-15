@@ -12,27 +12,10 @@
 </section>
 
 <script>
-  import { wixFetch } from '../wix/sdk';
-
-  type Promotion = {
-    _id?: string; title?: string; description?: string; imageUrl?: string;
-    linkUrl?: string; buttonLabel?: string; originalPrice?: number; salePrice?: number;
-    startDate?: string | { $date?: string }; endDate?: string | { $date?: string };
-    active?: boolean; announcement?: boolean;
-  };
+  import { getPromotions, isActive, safeLink, dateValue } from '../scripts/promotions';
   const section = document.querySelector<HTMLElement>('#promotions')!;
   const track = document.querySelector<HTMLElement>('#promotions-track')!;
   const controls = document.querySelector<HTMLElement>('.promotion-controls')!;
-  const dateValue = (value: Promotion['startDate']) => {
-    if (!value) return null;
-    return Date.parse(typeof value === 'string' ? value : value.$date || '');
-  };
-  const safeLink = (value?: string) => {
-    try {
-      const url = new URL(value || '/catalog/', location.origin);
-      return ['http:', 'https:'].includes(url.protocol) ? url.href : '/catalog/';
-    } catch { return '/catalog/'; }
-  };
   const el = (tag: string, className: string, value?: string) => {
     const node = document.createElement(tag);
     node.className = className;
@@ -41,37 +24,15 @@
   };
   const price = (value: number) => new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB' }).format(value);
 
-  async function readPromotions() {
-      const items: Promotion[] = [];
-      for (let offset = 0; ; offset += 100) {
-        const response = await wixFetch('/wix-data/v2/items/query', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ dataCollectionId: 'HomepagePromotions', query: { paging: { limit: 100, offset } } }),
-        });
-        if (!response.ok) throw new Error('Promotion query failed');
-        const data = await response.json();
-        const page = data.dataItems || [];
-        items.push(...page.map((item: { data: Promotion }) => item.data));
-        if (page.length < 100) break;
-      }
-      return items;
-  }
-
   async function loadPromotions() {
     try {
       const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-      const items = await readPromotions().catch(error => {
+      const items = await getPromotions().catch(error => {
         if (!local) throw error;
         console.warn('CMS unavailable, showing local promotion previews', error);
         return [];
       });
-      const now = Date.now();
-      const active = items.filter(item => {
-        const start = dateValue(item.startDate);
-        const end = dateValue(item.endDate);
-        return item.active === true && !!item.title && (start === null || (Number.isFinite(start) && start <= now)) &&
-          (end === null || (Number.isFinite(end) && end >= now));
-      });
+      const active = items.filter(item => isActive(item));
       const preview = local && !active.length;
       if (preview) {
         active.push(
@@ -123,25 +84,6 @@
           if (button && card) track.scrollBy({ left: Number(button.dataset.direction) * (card.offsetWidth + 20), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         });
       }
-      const announcement = active.find(item => item.announcement);
-      let dismissed = false;
-      try { dismissed = !!sessionStorage.getItem('hide-promotion-' + announcement?._id); } catch {}
-      if (announcement && !dismissed) {
-        const bar = el('div', 'promotion-announcement');
-        const link = document.createElement('a');
-        link.href = '#promotions';
-        link.textContent = announcement.title! + ' →';
-        const close = document.createElement('button');
-        close.type = 'button';
-        close.setAttribute('aria-label', 'ปิดประกาศโปรโมชั่น');
-        close.textContent = '×';
-        close.addEventListener('click', () => {
-          try { sessionStorage.setItem('hide-promotion-' + announcement._id, '1'); } catch {}
-          bar.remove();
-        });
-        bar.append(link, close);
-        document.querySelector('header.fixed')?.prepend(bar);
-      }
     } catch (error) {
       console.error('Unable to load promotions', error);
     }
@@ -170,8 +112,5 @@
   .promotion-prices del { color:#6b7f91 }
   .promotion-prices strong { font-size:24px; color:#093d8b }
   .promotion-copy a { margin-top:auto; padding:12px 18px; background:#073178; color:white; border-radius:8px; font-weight:700 }
-  .promotion-announcement { pointer-events:auto; display:flex; align-items:center; justify-content:center; gap:12px; margin:0 auto 6px; padding:4px 12px; max-width:80rem; border-radius:8px; background:#ffca65; color:#172437; font-size:13px; font-weight:700; text-align:center; line-height:1.35 }
-  .promotion-announcement a { overflow-wrap:anywhere }
-  .promotion-announcement button { flex:none; font-size:22px; line-height:1; width:32px; height:32px; border-radius:5px }
   @media(max-width:600px) { .promotion-card { grid-template-columns:1fr } .promotion-picture { min-height:190px; height:190px } .promotion-copy { padding:22px } }
 </style>

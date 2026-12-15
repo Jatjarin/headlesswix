@@ -1,0 +1,101 @@
+---
+import SiteFonts from '../components/SiteFonts.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === 'true' ? 'index,follow' : 'noindex,nofollow'} />
+  <title>ไม้สนจากรัสเซีย การผลิตและนำเข้า | SAK WoodWorks</title>
+  <meta name="description" content="รู้จักไม้สนรัสเซียของ SAK WoodWorks ตั้งแต่การคัดไม้ เลื่อย อบแห้ง ไปจนถึงการขนส่งทางเรือมายังประเทศไทย" />
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+  <SiteHeader current="russianpine" />
+  <main id="content">
+    <div class="intro"><div class="wrap">
+      <small>SAK WOODWORKS / RUSSIAN PINE</small>
+      <h1>ไม้สนจากรัสเซีย</h1>
+      <p>เราเริ่มต้นจากการนำเข้าไม้สน มาดูกันว่าไม้แต่ละแผ่นผ่านอะไรบ้างก่อนถึงมือช่างในไทย</p>
+      <a href="/pine/"><span>ดูผลิตภัณฑ์ไม้สน</span> →</a>
+    </div></div>
+    <section class="wrap split">
+      <div><small>01 / ORIGIN</small><h2>จากป่าสู่โรงเลื่อย</h2>
+        <p>เราใช้ไม้จากรัสเซีย เอสโตเนีย และเบลารุส สองชนิดหลักคือสนสกอตส์ (Pinus sylvestris) และสปรูซนอร์เวย์ (Picea abies)</p><p>ไม้สนรัสเซียที่เราคัดมีอายุ 80–120 ปี ฤดูเติบโตที่สั้นในเขตหนาวทำให้เห็นวงปีเรียงชิดกันบนหน้าตัดไม้</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="/story/images/russian-forest.webp" width="260" height="350" alt="" /><figcaption>คัดไม้ในป่า</figcaption></figure>
+        <figure><img src="/story/images/russian-mill.webp" width="260" height="350" alt="" /><figcaption>เลื่อยตามขนาด</figcaption></figure>
+        <figure><img src="/story/images/russian-boards.webp" width="260" height="350" alt="" /><figcaption>คัดแยกไม้แปรรูป</figcaption></figure>
+      </div>
+    </section>
+    <section class="dry"><div class="wrap">
+      <small>02 / KILN DRYING</small>
+      <h2>อบไม้เพื่อควบคุมความชื้น</h2><p>หลังเลื่อย เราอบไม้ในห้องที่ควบคุมอุณหภูมิและความชื้นอัตโนมัติ เพื่อลดการหดตัวและบิดงอ จากนั้นจึงไสสี่หน้าและเซาะร่องลิ้นตามแบบสินค้า</p>
+      <dl>
+        <div><dt>ระยะเวลาอบ</dt><dd>5–7 <span>วัน</span></dd></div>
+        <div><dt>อุณหภูมิในห้องอบ</dt><dd>70–80 °C</dd></div>
+        <div><dt>ความชื้นไม้หลังอบ</dt><dd>18 ± 2%</dd></div>
+      </dl>
+      <img src="/story/images/russian-kiln.webp" width="959" height="314" loading="lazy" alt="" />
+    </div></section>
+    <section class="wrap split">
+      <div><small>03 / SHIPPING</small><h2>การเดินทางสู่แหลมฉบัง</h2><p>เราบรรจุไม้ที่โรงงานแล้วส่งตู้คอนเทนเนอร์ทางรถไปยังท่าเรือ จากนั้นขนส่งทางทะเลมายังท่าเรือแหลมฉบังโดยไม่ต้องแกะมัดไม้ระหว่างทาง</p>
+        <div class="pair">
+          <img src="/story/images/russian-cargo.webp" alt="" loading="lazy" />
+          <img src="/story/images/russian-ship.webp" alt="" loading="lazy" />
+        </div>
+      </div>
+      <figure><img src="/story/images/russian-map.webp" width="973" height="607" loading="lazy" alt="" /><figcaption>ตัวอย่างเส้นทางขนส่งไม้สนมายังประเทศไทย</figcaption></figure>
+    </section>
+    <div class="actions"><a href="/pine/">ดูผลิตภัณฑ์ไม้สน</a><a href="/quote/">ขอใบเสนอราคา</a></div>
+  </main>
+  <SiteFooter />
+</body>
+</html>
+<style>
+  main { color:#102e4c; }
+  .wrap { width:min(88%,1160px); margin:auto; padding-block:clamp(48px,7vw,98px); }
+  .intro { background:linear-gradient(95deg,#071d36fa,#102940a6 55%,#10294040),url('/story/images/forest-cold.webp') center 46%/cover; color:white; }
+  small { color:#97602a; font-size:12px; font-weight:700; letter-spacing:.15em; }
+  .intro small { color:#ffd593; }
+  h1,h2 { line-height:1.25; text-wrap:balance; margin:14px 0; color:inherit; }
+  h1 { font-size:clamp(34px,6vw,82px); }
+  h2 { font-size:clamp(27px,3vw,44px); }
+  p { font-size:clamp(16px,1.3vw,19px); line-height:1.75; max-width:760px; margin:14px 0; }
+  .intro p { max-width:530px; font-size:clamp(17px,1.7vw,23px); }
+  main a { display:inline-block; padding:14px 24px; border-radius:32px; background:#094bcc; color:white; font-weight:600; text-decoration:none; }
+  .intro a { margin-top:16px; }
+  main a:hover { background:#063398; }
+  .split { display:grid; grid-template-columns:4fr 5fr; gap:5vw; align-items:center; }
+  .gallery,.pair,dl,.actions { display:flex; gap:clamp(8px,1.2vw,18px); }
+  figure { margin:0; flex:1; }
+  img { display:block; width:100%; height:auto; border-radius:12px; }
+  figcaption { margin-top:10px; font-size:14px; text-align:center; text-wrap:balance; }
+  .dry { background:#f0f5f9; }
+  dl { margin:32px 0; }
+  dl div { flex:1; border-left:2px solid #c48d4e; padding-left:2vw; }
+  dd { margin:0; font-size:clamp(24px,3vw,44px); font-weight:700; color:#094bcc; }
+  .pair img { width:calc(50% - 9px); height:165px; object-fit:cover; }
+  .actions { background:#0d2846; padding:44px 6%; justify-content:center; flex-wrap:wrap; }
+  .actions a:first-child { background:white; color:#094bcc; }
+  @media(max-width:850px) {
+    .split { grid-template-columns:1fr; }
+    .gallery figcaption { font-size:13px; }
+    .pair img { height:200px; }
+    .intro { background-position:65% center; }
+  }
+  @media(max-width:600px) {
+    dl { flex-direction:column; }
+    dl div { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-left:10px; }
+    dd { font-size:20px; white-space:nowrap; }
+    dt { font-size:14px; }
+    .actions a { width:100%; text-align:center; }
+    .dry img { min-height:150px; object-fit:cover; }
+  }
+</style>
