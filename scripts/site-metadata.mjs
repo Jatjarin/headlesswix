@@ -1,0 +1,135 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { posts, products, slugs, redirects, redirectRules } from './seo-routes.mjs';
+import { branches, contact } from '../src/data/contact.ts';
+import { localizePage, languages, translatedRoutes } from './seo-languages.mjs';
+
+const origin = new URL(process.env.PUBLIC_SITE_URL || 'https://www.sakwoodworks.com');
+const analyticsId = process.env.PUBLIC_GA4_ID;
+const verification = process.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const absolute = path => new URL(path, origin).href;
+const escape = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const plain = text => (text || '').replace(/<[^>]*>/g,' ').replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replace(/\s+/g,' ').trim();
+const compact = text => {
+  const clean = plain(text);
+  if (clean.length <= 165) return clean;
+  let result = '';
+  for (const {segment} of new Intl.Segmenter('th',{granularity:'word'}).segment(clean)) {
+    if (result.length + segment.length > 162) break;
+    result += segment;
+  }
+  return result.trim() + '…';
+};
+const branding = ' | SAK WoodWorks';
+const titles = {
+  products:'สินค้าไม้สนรัสเซีย ไม้แปรรูป และไม้สำหรับงานตกแต่ง',
+  pine:'ไม้สนรัสเซีย ไม้โครง ไม้ฝา และไม้สนประสาน',
+  teak:'ไม้สักไทย ไม้พื้น ปาร์เก้ และไม้กรุผนัง',
+  catalog:'แคตตาล็อกราคาไม้สนและไม้สักสำหรับผู้รับเหมาและดีลเลอร์',
+  services:'ขายส่งไม้สนและไม้สัก พร้อมคำนวณค่าจัดส่ง',
+  'company-profile':'ข้อมูลบริษัท สัก วู้ดเวิร์คส์ จำกัด',
+  contact:'ติดต่อสาขาปทุมธานี จันทบุรี เชียงใหม่ และค้นหาตัวแทนจำหน่าย',
+};
+const images = { '':'forest', about:'logs', 'company-profile':'profile-warehouse', services:'truck', teak:'room-teak', products:'plank-pine', contact:'profile-showroom', pine:'forest-cold', blog:'room-teak', catalog:'warehouse' };
+const duplicates = new Set();
+const seen = new Set();
+for (const post of posts.values()) {
+  if (seen.has(post.title)) duplicates.add(post.title);
+  seen.add(post.title);
+}
+function schema(route, lang, url, title, description, image) {
+  const [group,id] = route.split('/');
+  const nodes = [];
+  const org = { '@id':absolute('/#organization') };
+  if (!route) nodes.push({ ...org, '@type':'Organization', name:'SAK WoodWorks', url, logo:absolute('/brand/sak-logo.png'), email:contact.email });
+  if (route === 'contact') branches.forEach(branch => nodes.push({
+    '@type':'LocalBusiness', name:'SAK WoodWorks ' + branch.title, address:branch.address,
+    telephone:branch.phone, url, parentOrganization:org, image
+  }));
+  if (group === 'products' && id) {
+    const product = products.get(id);
+    const low = product.price.minValue.amount, high = product.price.maxValue.amount;
+    const offers = { url, priceCurrency:product.currency, seller:org };
+    nodes.push({ '@type':'Product', name:product.name, description, image:[...new Set([image,...product.images])],
+      url, offers: low === high ? { ...offers,'@type':'Offer',price:low } : { ...offers,'@type':'AggregateOffer',lowPrice:low,highPrice:high } });
+  }
+  if (group === 'blog' && id) {
+    const post = posts.get(id);
+    nodes.push({ '@type':'BlogPosting', headline:post.title, description, image, datePublished:post.date, mainEntityOfPage:url, publisher:org, url });
+  }
+  if (route) {
+    const trail = [[{th:'หน้าหลัก',en:'Home',ru:'Главная'}[lang],'/']];
+    if (id) trail.push([{blog:'บทความ',products:'สินค้า',pine:'ไม้สน'}[group],'/'+group+'/']);
+    trail.push([title.split(' | ')[0],url]);
+    nodes.push({ '@type':'BreadcrumbList',itemListElement:trail.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(path)})) });
+  }
+  return '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':nodes}).replaceAll('<','\\u003c')+'</script>';
+}
+async function emit(dir,path,html) {
+  const folder = new URL('.'+path,dir);
+  await mkdir(folder,{recursive:true});
+  await writeFile(new URL('index.html',folder),html);
+}
+export const siteMetadata = {
+  name:'sak-site-metadata',
+  hooks: {
+    'astro:build:done': async ({dir,pages}) => {
+      const urls = [];
+      const rules = redirectRules();
+      for (const {pathname} of pages) {
+        const route = pathname.replace(/^\/|\/$/g,'');
+        if (route.endsWith('.csv')) continue;
+        const privatePage = /^(account|cart|wix-test|404)(\/|$)/.test(route);
+        const file = new URL(route === '404' ? '404.html' : route ? route+'/index.html' : 'index.html',dir);
+        let html = await readFile(file,'utf8');
+        html = html.replace('</head>','<link rel="icon" type="image/png" href="/brand/sak-logo.png"></head>');
+        if (privatePage || route==='map') { await writeFile(file,html); continue; }
+        const base = slugs.get(route) || (route ? '/'+route+'/' : '/');
+        html = html.replace(/href="\/(blog|products)\/([a-f0-9-]{36})\//g,(match,group,id)=> {
+          const dest=slugs.get(group+'/'+id);
+          return dest ? 'href="'+encodeURI(dest) : match;
+        });
+        const [group,id]=route.split('/');
+        const post=posts.get(id), product=products.get(id);
+        const fallbackTitle=plain(html.match(/<title[^>]*>(.*?)<\/title>/s)?.[1]);
+        const title=post ? post.title+(duplicates.has(post.title)?' · '+post.slug:'')+branding : titles[route] ? titles[route]+branding : fallbackTitle;
+        const meta=/<meta[^>]*name="description"[^>]*content="([^"]*)"[^>]*>/;
+        const original=plain(html.match(meta)?.[1]);
+        const summary=compact(post ? (duplicates.has(post.title)?post.date.slice(0,10)+' · ':'')+post.title+' — '+(post.excerpt||post.blocks.find(b=>b.text)?.text||post.slug) :
+          product ? product.name+' — '+(product.description||'ดูขนาด ตัวเลือก และราคาสินค้า') :
+          route==='pine' ? 'เลือกไม้สนรัสเซียสำหรับงานโครงสร้าง พื้น ฝ้า และผนัง ดูขนาด ราคา รูปตัวอย่าง และเปรียบเทียบไม้สนแต่ละประเภทจาก SAK WoodWorks' :
+          original || title+' ดูรายละเอียดและติดต่อทีมงาน SAK WoodWorks');
+        const image=absolute(product?.image || post?.cover || post?.blocks.find(b=>b.image?.id)?.image?.url || '/story/images/'+(images[group]||'room-pine')+'.webp');
+        const langs=translatedRoutes.has(route)?languages:['th'];
+        for (const lang of langs) {
+          const path=lang==='th'?base:'/'+lang+base;
+          const url=absolute(path);
+          const localized=localizePage(lang,route,html,title,summary);
+          const name=localized.title, desc=localized.summary;
+          const tags=[
+            '<link rel="canonical" href="'+escape(url)+'">',
+            '<meta name="description" content="'+escape(desc)+'">',
+            ...Object.entries({url,title:name,description:desc,image,type:post?'article':'website',site_name:'SAK WoodWorks',locale:{th:'th_TH',en:'en_US',ru:'ru_RU'}[lang]}).map(([k,v])=>'<meta property="og:'+k+'" content="'+escape(v)+'">'),
+            ...Object.entries({card:'summary_large_image',title:name,description:desc,image}).map(([k,v])=>'<meta name="twitter:'+k+'" content="'+escape(v)+'">'),
+            schema(route,lang,url,name,desc,image),
+          ];
+          if (verification && !route) tags.push('<meta name="google-site-verification" content="'+escape(verification)+'">');
+          if (/^G-[A-Z0-9]{6,16}$/.test(analyticsId || '')) {
+            tags.push(`<script>if(location.origin===${JSON.stringify(origin.origin)}){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${analyticsId}');const analytics=document.createElement('script');analytics.async=true;analytics.src='https://www.googletagmanager.com/gtag/js?id=${analyticsId}';document.head.append(analytics)}</script>`);
+          }
+          if(langs.length>1) for(const l of [...langs,'x-default']) tags.push('<link rel="alternate" hreflang="'+l+'" href="'+absolute(l==='th'||l==='x-default'?base:'/'+l+base)+'">');
+          const output=localized.html.replace(meta,'').replace(/(<title[^>]*>).*?<\/title>/s,(_,opening)=>opening+escape(name)+'</title>').replace('</head>',()=>tags.join('\n')+'</head>');
+          await emit(dir,path,output);
+          if(!/<meta[^>]*name="robots"[^>]*noindex/i.test(output)) urls.push('<url><loc>'+escape(url)+'</loc></url>');
+        }
+      }
+      for (const [from,to] of redirects) {
+        if(from==='/map')continue;
+        const href=escape(encodeURI(to));
+        await emit(dir,from+'/', '<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+absolute(to)+'"><meta http-equiv="refresh" content="0;url='+href+'"><title>SAK WoodWorks</title></head><body><a href="'+href+'">ไปยังหน้าใหม่</a><script>const url=new URL(document.querySelector("a").href);url.search=location.search;if(location.hash)url.hash=location.hash;location.replace(url.href)</script></body></html>');
+      }
+      await writeFile(new URL('_redirects',dir),rules);
+      if(urls.length) await writeFile(new URL('sitemap.xml',dir),'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join('\n')+'</urlset>');
+      await writeFile(new URL('robots.txt',dir),'User-agent: *\nAllow: /\n'+(urls.length?'Sitemap: '+absolute('/sitemap.xml')+'\n':''));
+    }
+  }
+};

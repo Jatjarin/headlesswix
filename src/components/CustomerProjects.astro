@@ -1,0 +1,74 @@
+---
+import { collection, projects } from '../data/customer-projects';
+---
+  <section class="home-projects" id="customer-projects" aria-labelledby="projects-title">
+    <div class="home-projects-inner">
+      <div class="home-projects-heading"><div><p class="home-projects-kicker">CUSTOMER PROJECTS</p><h2 id="projects-title">ตัวอย่างงาน<br>จากลูกค้าของเรา</h2></div><p>ตัวอย่างผลงานที่ลูกค้านำวัสดุไม้จาก SAK WoodWorks ไปสร้างสรรค์เป็นพื้นที่และงานในแบบของตัวเอง</p></div>
+      <div id="project-track" class="home-project-grid">
+        {projects.map((project, i) => (
+          <a href={'/blog/' + collection?.id + '/#photo-' + project.id}>
+            <img src={'https://static.wixstatic.com/media/' + project.id} alt="" loading="lazy" decoding="async" />
+            <span translate="no">PROJECT / {String(i + 1).padStart(2, '0')}</span>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+          </a>
+        ))}
+      </div>
+      <div class="project-footer">
+        <a class="home-project-more" href="/portfolio/">ดูผลงานลูกค้าทั้งหมด →</a>
+        <div class="controls" hidden>
+          <button type="button" aria-controls="project-track" aria-label="ผลงานก่อนหน้า" disabled>←</button>
+          <output translate="no" aria-live="polite"></output>
+          <button type="button" aria-controls="project-track" aria-label="ผลงานถัดไป">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  const track = document.getElementById('project-track')!;
+  const controls = document.querySelector<HTMLElement>('#customer-projects .controls')!;
+  const [prev, next] = controls.querySelectorAll('button');
+  const counter = controls.querySelector('output')!;
+  const cards = Array.from(track.querySelectorAll('a'));
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  function update() {
+    const start = Math.round(track.scrollLeft / step());
+    const visible = Math.round(track.clientWidth / step());
+    prev.disabled = start === 0;
+    next.disabled = start + visible >= cards.length;
+    const range = visible === 1 ? String(start + 1) : (start + 1) + '–' + (start + visible);
+    const text = range + ' / ' + cards.length;
+    if (counter.value !== text) counter.value = text;
+  }
+  if (cards.length > 1) {
+    controls.hidden = false;
+    prev.onclick = () => track.scrollBy({ left: -step() });
+    next.onclick = () => track.scrollBy({ left: step() });
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  }
+</script>
+
+<style>
+  #project-track {
+    display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 48px)/3); gap:24px;
+    overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+  }
+  #project-track a { scroll-snap-align:start; min-width:0 }
+  #project-track a:focus-visible { outline-offset:-3px }
+  #project-track a:hover h3 { text-decoration:underline; text-underline-offset:5px }
+  .project-footer,.controls:not([hidden]) { display:flex; align-items:center; gap:14px; flex-wrap:wrap }
+  .project-footer { justify-content:space-between; border-top:1px solid #19324633; margin-top:26px; padding-top:18px }
+  .controls button { width:44px; height:44px; border:1px solid #193246; border-radius:50%; font-size:22px }
+  .controls button:disabled { opacity:.35; cursor:default }
+  .controls button:enabled:hover { background:#193246; color:white }
+  output { font:600 14px system-ui; font-variant-numeric:tabular-nums }
+  @media(max-width:1000px) { #project-track { grid-auto-columns:calc((100% - 24px)/2) } }
+  @media(max-width:640px) {
+    #project-track { grid-auto-columns:100%; gap:16px }
+    .controls:not([hidden]) { order:-1; width:100%; justify-content:space-between }
+  }
+  @media(prefers-reduced-motion:no-preference) { #project-track { scroll-behavior:smooth } }
+</style>

@@ -1,0 +1,59 @@
+---
+// The recovered Wix page remains in the root and backup for rollback.
+import HomeHeader from '../components/HomeHeader.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import CustomerProjects from '../components/CustomerProjects.astro';
+import HomePromotions from '../components/HomePromotions.astro';
+import FaqList from '../components/FaqList.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteFonts from '../components/SiteFonts.astro';
+import { contact } from '../data/contact';
+import source from '../home/prototype-source.html?raw';
+const template = source.replaceAll('{{SALES_LINE}}', contact.line).replaceAll('{{SALES_EMAIL}}', contact.email);
+const homeHtml = import.meta.env.PUBLIC_INDEX_SITE === 'true'
+  ? template.replace('noindex,nofollow', 'index,follow')
+  : template;
+const [head, rest] = homeHtml.split('</head>');
+const [body, end] = rest.split('</body>');
+const [opening, content] = body.split('<!-- HOME_HEADER -->');
+const [beforeFaq, afterFaq] = content.split('<!-- HOME_FAQ -->');
+const [beforeSocial, afterSocial] = afterFaq.split('<!-- SOCIAL_LINKS -->');
+---
+<Fragment set:html={head} />
+<SiteFonts />
+<Fragment set:html={'</head>' + opening} />
+<HomeHeader />
+<Fragment set:html={beforeFaq} />
+<HomePromotions />
+<CustomerProjects />
+<section class="project-inquiry" aria-labelledby="project-inquiry-title">
+  <div><p>YOUR NEXT PROJECT</p><h2 id="project-inquiry-title">มีโครงการในใจอยู่หรือเปล่า?</h2><span>ส่งรายละเอียดงานให้ทีมช่วยเลือกวัสดุและประเมินราคาได้</span></div>
+  <a href="/quote/">ปรึกษาโครงการและขอใบเสนอราคา →</a>
+</section>
+<section id="faq" aria-labelledby="faq-title">
+  <div class="home-faq">
+    <h2 id="faq-title">คำถามที่พบบ่อย</h2>
+    <FaqList />
+  </div>
+</section>
+<Fragment set:html={beforeSocial} />
+<SocialLinks />
+<Fragment set:html={afterSocial} />
+<SiteFooter />
+<Fragment set:html={'</body>' + end} />
+
+<script>
+  import '../scripts/header-cart';
+</script>
+
+<style>
+  #faq { background:white; scroll-margin-top:200px; }
+  .home-faq { margin:auto; max-width:1240px; padding:clamp(44px,6vw,88px) 5%; display:grid; gap:28px; }
+  #faq-title { color:#073178; font-size:clamp(28px,3.2vw,42px); font-weight:700; line-height:1.3; }
+  @media(min-width:960px) { .home-faq { grid-template-columns:1fr 2fr; } }
+  .project-inquiry { background:#eaf0f6; color:#092d54; padding:38px max(6%,calc((100% - 1280px)/2)); display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap }
+  .project-inquiry p { color:#315db0; font-size:12px; letter-spacing:.12em; font-weight:700 }
+  .project-inquiry h2 { font-size:clamp(24px,3vw,36px); font-weight:700; margin:8px 0 }
+  .project-inquiry span { color:#40566c }
+  .project-inquiry a { background:#073178; color:white; padding:14px 20px; border-radius:8px; font-weight:700 }
+</style>

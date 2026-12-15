@@ -1,0 +1,143 @@
+---
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteFonts from '../components/SiteFonts.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content="ไม่พบหน้าที่คุณต้องการบนเว็บไซต์ SAK WoodWorks กรุณาตรวจสอบลิงก์หรือกลับไปยังหน้าหลักและหมวดหมู่สินค้า" />
+    <title>ไม่พบหน้าที่คุณต้องการ | SAK WoodWorks</title>
+    <SiteFonts />
+    <link rel="stylesheet" href="/story/products.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+    <SiteHeader />
+    <main id="content" class="not-found">
+      <div class="not-found-inner">
+        <p class="not-found-code">404</p>
+        <h1>ไม่พบหน้าที่คุณต้องการ</h1>
+        <p class="not-found-desc">
+          ลิงก์นี้อาจถูกย้าย ลบออก หรือพิมพ์ที่อยู่เว็บไม่ถูกต้อง
+          คุณสามารถกลับไปยังหน้าหลักหรือเลือกดูหมวดหมู่สินค้าด้านล่าง
+        </p>
+        <div class="not-found-actions">
+          <a class="not-found-primary" href="/">กลับหน้าหลัก</a>
+          <a class="not-found-secondary" href="/products/">ดูสินค้าทั้งหมด</a>
+        </div>
+        <nav class="not-found-links" aria-label="หน้าที่แนะนำ">
+          <span>หน้าที่แนะนำ</span>
+          <a href="/pine/">ไม้สน</a>
+          <a href="/teak/">ไม้สัก</a>
+          <a href="/catalog/">แคตตาล็อก</a>
+          <a href="/wood-calculator/">คำนวณปริมาณไม้</a>
+          <a href="/contact/">ติดต่อทุกสาขา</a>
+        </nav>
+      </div>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+<style>
+  .not-found {
+    padding: clamp(56px, 11dvh, 112px) 0;
+    color: #ffffff;
+    background:
+      linear-gradient(90deg, #073178 0%, #073178eb 52%, #0731788c 100%),
+      url('/story/images/room-pine.webp') center/cover;
+    background-color: #073178;
+  }
+  .not-found-inner {
+    width: min(88%, 1240px);
+    margin: auto;
+  }
+  .not-found-code {
+    margin: 0 0 12px;
+    color: #edbd83;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .not-found-desc {
+    max-width: 54ch;
+    margin: 0 0 32px;
+    color: #e1ebfc;
+    font-size: 16px;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .not-found-primary,
+  .not-found-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .not-found-primary {
+    background: #ffffff;
+    color: #073178;
+  }
+  .not-found-primary:hover {
+    background: #eaf0fb;
+  }
+  .not-found-secondary {
+    border: 1px solid #ffffff80;
+    color: #ffffff;
+    background: transparent;
+  }
+  .not-found-secondary:hover {
+    background: #ffffff1a;
+    border-color: #ffffff;
+  }
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid #ffffff29;
+    font-size: 14px;
+  }
+  .not-found-links span {
+    color: #c5d7fb;
+    font-weight: 600;
+  }
+  .not-found-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #ffffff;
+  }
+  .not-found-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .not-found-primary,
+    .not-found-secondary {
+      transition: none;
+    }
+  }
+</style>

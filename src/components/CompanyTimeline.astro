@@ -1,0 +1,62 @@
+---
+// Demo milestones pending confirmation of company dates and historical photos.
+const milestones = [
+  { year: 2559, title: 'ก่อตั้ง SAK WoodWorks', image: 'room-teak',
+    story: 'เราเริ่มต้นจากงานไม้สักทางภาคเหนือ นำความรู้เรื่องลายไม้และการเลือกเนื้อไม้ที่ส่งต่อกันในครอบครัวมาใช้กับงานพื้นและเฟอร์นิเจอร์' },
+  { year: 2562, title: 'เริ่มนำเข้าไม้สนจากรัสเซีย', image: 'forest-cold',
+    story: 'เราเพิ่มไม้สนแปรรูปจากรัสเซีย เพื่อให้ช่างมีตัวเลือกสำหรับงานโครงสร้าง ผนัง และฝ้าเพดาน' },
+  { year: 2565, title: 'ขยายคลังไม้สำหรับงานโครงการ', image: 'profile-warehouse',
+    story: 'เราแยกเก็บไม้ตามชนิดและขนาด เพื่อให้ทีมคลังจัดไม้ตามรายการของผู้รับเหมาและแบ่งส่งตามงวดงานได้' },
+  { year: 2569, title: 'ครบรอบ 10 ปี SAK WoodWorks', image: 'room-pine',
+    story: 'เรารวบรวม 10 ผลงานของลูกค้าที่นำไม้ของเราไปใช้ในแบบของตัวเอง ตั้งแต่งานเฟอร์นิเจอร์ไปจนถึงงานตกแต่งภายใน',
+    href: '/blog/bf969336-db72-4082-887c-47ceb0c4d66a/' },
+];
+---
+<section id="timeline" aria-labelledby="timeline-title">
+  <div class="about-wrap">
+    <div class="about-index">02 <span>/ ประวัติบริษัท</span></div>
+    <h2 id="timeline-title">จากไม้สักสู่ไม้สน</h2>
+    <p class="demo">ปีและเหตุการณ์เป็นข้อมูลตัวอย่าง ภาพใช้เพื่อประกอบเรื่องราว</p>
+    <ol>
+      {milestones.map(({year, title, image, story, href}) => (
+        <li>
+          <img src={'/story/images/' + image + '.webp'} loading="lazy" alt="" />
+          <div class="copy">
+            <time datetime={String(year - 543)}><span>พ.ศ.</span> {year}</time>
+            <h3>{title}</h3>
+            <p>{story}</p>
+            {href && <a href={href}>ชม 10 ผลงานลูกค้า ↗</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  #timeline { background:#f3f6f9; padding:clamp(48px,7vw,108px) 0; scroll-margin-top:120px; color:#092d54 }
+  .about-index,h2,.demo { text-align:center }
+  .about-index span { color:#51687f }
+  h2 { font-size:clamp(32px,4vw,60px); line-height:1.25; margin:18px 0 10px; letter-spacing:-.035em }
+  .demo { color:#51687f; font-size:14px; margin:0 }
+  ol { max-width:1120px; margin:clamp(36px,5vw,76px) auto 0; padding:0; list-style:none; position:relative }
+  ol::before,li::before { content:''; position:absolute; left:50%; transform:translateX(-50%) }
+  ol::before { top:0; bottom:0; width:2px; background:#a9bfd9 }
+  li { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:10%; align-items:center }
+  li+li { margin-top:clamp(44px,5vw,80px) }
+  li::before { top:50%; margin-top:-8px; width:16px; height:16px; background:#094bcc; border:3px solid white; border-radius:50%; box-shadow:0 0 0 2px #094bcc; box-sizing:border-box }
+  img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block }
+  li:nth-child(even) img { grid-column:2; grid-row:1 }
+  li:nth-child(even) .copy { text-align:right }
+  time { color:#094bcc; font:600 clamp(40px,5vw,68px)/1 'DM Sans',sans-serif; letter-spacing:-.045em }
+  time span { font:600 16px 'Noto Sans Thai',sans-serif; letter-spacing:0 }
+  h3 { margin:14px 0 8px; font-size:clamp(21px,2vw,30px); line-height:1.35 }
+  .copy p { margin:0; color:#435d74; line-height:1.8 }
+  a { display:inline-block; margin-top:16px; font-weight:600; color:#094bcc }
+  a:hover { text-decoration:underline }
+  @media(max-width:760px) {
+    #timeline { scroll-margin-top:190px }
+    .about-index,h2,.demo,li:nth-child(even) .copy { text-align:left }
+    ol::before,li::before { left:10px; top:20px }
+    li { display:flex; flex-direction:column-reverse; align-items:stretch; gap:18px; padding-left:38px }
+  }
+</style>

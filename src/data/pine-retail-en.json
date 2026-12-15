@@ -1,0 +1,837 @@
+{
+  "6220c2e1-43bb-5ae0-a49d-012db6b3ce19": [
+    {
+      "size": "1'' × 2'' × 3 m.",
+      "code": "PTBT20463000",
+      "piece": "109 ฿",
+      "cubicFoot": "797.36 ฿",
+      "meter": "36.33 ฿",
+      "weight": "1.16 kg",
+      "cca": "126 ฿",
+      "ccaCubicFoot": "919.01 ฿"
+    }
+  ],
+  "ece7a262-9abd-c830-05b4-a08ee9970362": [
+    {
+      "size": "1.5'' × 3'' × 3 m.",
+      "code": "BTNS30703000",
+      "piece": "235 ฿",
+      "cubicFoot": "764.03 ฿",
+      "meter": "78.33 ฿",
+      "weight": "2.65 kg",
+      "cca": "272 ฿",
+      "ccaCubicFoot": "885.72 ฿",
+      "source": "Retail p. 2 · Timber"
+    },
+    {
+      "size": "1.5'' ×3'' × 3 m",
+      "code": "BTNS30703000",
+      "piece": "235 ฿",
+      "pack": "705 ฿",
+      "quantity": "3",
+      "meter": "78.33 ฿",
+      "cca": "272 ฿",
+      "ccaPack": "816 ฿",
+      "source": "Retail p. 8 · Pack"
+    }
+  ],
+  "9a03c8b4-f526-25ed-fe33-dbdc46287d7d": [
+    {
+      "size": "3'' × 3'' × 3 m.",
+      "code": "POLE60603000",
+      "piece": "429 ฿",
+      "cubicFoot": "697.38 ฿",
+      "meter": "143.00 ฿",
+      "weight": "4.54 kg",
+      "cca": "504 ฿",
+      "ccaCubicFoot": "819.07 ฿"
+    }
+  ],
+  "40aed6df-83f4-eb82-9409-81906d4c6107": [
+    {
+      "size": "1'' × 4'' × 3 m",
+      "code": "PT4S20963000",
+      "piece": "219 ฿",
+      "cubicFoot": "801.01 ฿",
+      "meter": "73.00 ฿",
+      "weight": "2.42 kg",
+      "cca": "252 ฿",
+      "ccaCubicFoot": "922.70 ฿"
+    }
+  ],
+  "a3376fd7-e218-c3df-fa9c-fbf6ccf49698": [
+    {
+      "size": "1'' × 6'' × 3 m",
+      "code": "PT4S201453000",
+      "piece": "349 ฿",
+      "cubicFoot": "851.00 ฿",
+      "meter": "116.33 ฿",
+      "weight": "3.65 kg",
+      "cca": "399 ฿",
+      "ccaCubicFoot": "972.68 ฿"
+    }
+  ],
+  "6a6ba222-ca3d-0af3-08a4-b5e0760db8f4": [
+    {
+      "size": "1'' × 8'' × 3 m",
+      "code": "PT4S201953000",
+      "piece": "474 ฿",
+      "cubicFoot": "866.85 ฿",
+      "meter": "158.00 ฿",
+      "weight": "4.91 kg",
+      "cca": "541 ฿",
+      "ccaCubicFoot": "988.54 ฿"
+    }
+  ],
+  "62eb5b7e-230d-f2da-b546-61799e4c78b7": [
+    {
+      "size": "1.5'' × 4'' × 3 m",
+      "code": "PT4S35963000",
+      "piece": "349 ฿",
+      "cubicFoot": "851.00 ฿",
+      "meter": "116.33 ฿",
+      "weight": "4.23 kg",
+      "cca": "399 ฿",
+      "ccaCubicFoot": "972.68 ฿"
+    }
+  ],
+  "e939db0f-dbc8-5769-c58c-efcbe8bd0b53": [
+    {
+      "size": "1.5'' × 6'' × 3 m",
+      "code": "PT4S351453000",
+      "piece": "524 ฿",
+      "cubicFoot": "851.81 ฿",
+      "meter": "174.67 ฿",
+      "weight": "6.39 kg",
+      "cca": "599 ฿",
+      "ccaCubicFoot": "973.51 ฿"
+    }
+  ],
+  "0310161a-4f4e-aac4-7b59-3023ae2ac432": [
+    {
+      "size": "1.5'' × 8'' × 3 m",
+      "code": "PT4S351953000",
+      "piece": "699 ฿",
+      "cubicFoot": "852.22 ฿",
+      "meter": "233.00 ฿",
+      "weight": "8.60 kg",
+      "cca": "799 ฿",
+      "ccaCubicFoot": "973.91 ฿"
+    }
+  ],
+  "cf73e006-a6ee-b519-ffe1-b88d0d993776": [
+    {
+      "size": "2'' × 4'' × 3m",
+      "code": "PT4S45963000",
+      "piece": "464 ฿",
+      "cubicFoot": "848.56 ฿",
+      "meter": "154.67 ฿",
+      "weight": "5.44 kg",
+      "cca": "531 ฿",
+      "ccaCubicFoot": "970.25 ฿"
+    }
+  ],
+  "61c38c1d-c73b-d437-8b48-1f0015061a56": [
+    {
+      "size": "2'' × 6'' × 3 m",
+      "code": "PT4S451453000",
+      "piece": "694 ฿",
+      "cubicFoot": "846.12 ฿",
+      "meter": "231.33 ฿",
+      "weight": "8.22 kg",
+      "cca": "794 ฿",
+      "ccaCubicFoot": "967.81 ฿"
+    }
+  ],
+  "6353eb64-2145-4cb4-2a24-c244910147e4": [
+    {
+      "size": "2'' × 8'' × 3 m",
+      "code": "PT4S451953000",
+      "piece": "924 ฿",
+      "cubicFoot": "844.91 ฿",
+      "meter": "308.00 ฿",
+      "weight": "11.06 kg",
+      "cca": "1,057 ฿",
+      "ccaCubicFoot": "966.59 ฿"
+    }
+  ],
+  "736f2113-0edc-34fc-d3a2-ae7e70397a7c": [
+    {
+      "size": "1'' × 4'' × 6 m",
+      "code": "PT4S20966000",
+      "piece": "439 ฿",
+      "cubicFoot": "802.84 ฿",
+      "meter": "73.17 ฿",
+      "weight": "4.84 kg",
+      "cca": "506 ฿",
+      "ccaCubicFoot": "924.53 ฿"
+    }
+  ],
+  "9e4c2cd3-75bc-21e7-17e8-0ae7b042a400": [
+    {
+      "size": "1'' × 6'' × 6 m",
+      "code": "PT4S201456000",
+      "piece": "699 ฿",
+      "cubicFoot": "852.22 ฿",
+      "meter": "116.50 ฿",
+      "weight": "7.31 kg",
+      "cca": "799 ฿",
+      "ccaCubicFoot": "973.91 ฿"
+    }
+  ],
+  "0d8e674f-2da8-c6f1-1e83-0e55a2612137": [
+    {
+      "size": "1'' × 8'' × 6 m",
+      "code": "PT4S201956000",
+      "piece": "949 ฿",
+      "cubicFoot": "867.77 ฿",
+      "meter": "158.17 ฿",
+      "weight": "9.83 kg",
+      "cca": "1,082 ฿",
+      "ccaCubicFoot": "989.45 ฿"
+    }
+  ],
+  "fed8216c-5985-a345-343c-8bef7c74685c": [
+    {
+      "size": "1.5'' × 4'' × 6 m",
+      "code": "PT4S35966000",
+      "piece": "699 ฿",
+      "cubicFoot": "852.22 ฿",
+      "meter": "116.50 ฿",
+      "weight": "8.47 kg",
+      "cca": "799 ฿",
+      "ccaCubicFoot": "973.91 ฿"
+    }
+  ],
+  "9787f6ec-5a51-f19f-0c09-c59d067db92a": [
+    {
+      "size": "1.5'' × 6'' × 6 m",
+      "code": "PT4S351456000",
+      "piece": "1,049 ฿",
+      "cubicFoot": "852.63 ฿",
+      "meter": "174.83 ฿",
+      "weight": "12.79 kg",
+      "cca": "1,199 ฿",
+      "ccaCubicFoot": "974.31 ฿"
+    }
+  ],
+  "a2087230-0b8c-d927-4308-c5297bc62f76": [
+    {
+      "size": "1.5'' × 8'' × 6 m",
+      "code": "PT4S351956000",
+      "piece": "1,399 ฿",
+      "cubicFoot": "852.83 ฿",
+      "meter": "233.17 ฿",
+      "weight": "17.20 kg",
+      "cca": "1,599 ฿",
+      "ccaCubicFoot": "974.52 ฿"
+    }
+  ],
+  "05cb12e2-dace-a644-424d-21369aaae333": [
+    {
+      "size": "2'' × 4'' × 6 m",
+      "code": "PT4S45966000",
+      "piece": "929 ฿",
+      "cubicFoot": "849.48 ฿",
+      "meter": "154.83 ฿",
+      "weight": "10.89 kg",
+      "cca": "1,062 ฿",
+      "ccaCubicFoot": "971.17 ฿"
+    }
+  ],
+  "7ff9b12d-84ec-8807-07a7-36f4b3d878a6": [
+    {
+      "size": "2'' × 6'' × 6 m",
+      "code": "PT4S451456000",
+      "piece": "1,389 ฿",
+      "cubicFoot": "846.73 ฿",
+      "meter": "231.50 ฿",
+      "weight": "16.44 kg",
+      "cca": "1,589 ฿",
+      "ccaCubicFoot": "968.42 ฿"
+    }
+  ],
+  "345c6876-2810-fdd5-f9d4-c303cc8df4eb": [
+    {
+      "size": "2'' × 8'' × 6 m",
+      "code": "PT4S451956000",
+      "piece": "1,849 ฿",
+      "cubicFoot": "845.36 ฿",
+      "meter": "308.17 ฿",
+      "weight": "22.11 kg",
+      "cca": "2,115 ฿",
+      "ccaCubicFoot": "967.05 ฿"
+    }
+  ],
+  "a65edb25-5387-6462-35f7-a44e8466047d": [
+    {
+      "size": "1'' × 8'' × 1.22 m",
+      "code": "GUPT182001220",
+      "piece": "239 ฿",
+      "cubicFoot": "1,074.79 ฿",
+      "meter": "195.90 ฿",
+      "weight": "2.20 kg"
+    }
+  ],
+  "8c87b811-4ed8-1a57-957d-fe805d05875b": [
+    {
+      "size": "1'' × 10'' × 1.22 m",
+      "code": "GUPT182501220",
+      "piece": "299 ฿",
+      "cubicFoot": "1,344.62 ฿",
+      "meter": "245.08 ฿",
+      "weight": "2.75 kg"
+    }
+  ],
+  "3ad89e81-a84d-a946-4e7c-c6d3fef721fa": [
+    {
+      "size": "1'' × 8'' × 3 m",
+      "code": "GUPT182003000",
+      "piece": "549 ฿",
+      "cubicFoot": "1,004.01 ฿",
+      "meter": "183.00 ฿",
+      "weight": "5.40 kg"
+    }
+  ],
+  "06783c77-e28e-ab9a-5356-90d930f45da5": [
+    {
+      "size": "1'' × 10'' × 3 m",
+      "code": "GUPT182503000",
+      "piece": "689 ฿",
+      "cubicFoot": "1,008.03 ฿",
+      "meter": "229.67 ฿",
+      "weight": "6.75 kg"
+    }
+  ],
+  "362a498a-8f96-2710-d338-44bb2796333d": [
+    {
+      "size": "1'' × 12'' × 3 m",
+      "code": "GUPT183003000",
+      "piece": "825 ฿",
+      "cubicFoot": "1,005.84 ฿",
+      "meter": "275.00 ฿",
+      "weight": "8.10 kg"
+    }
+  ],
+  "e5d508d2-992b-e69a-1b4d-67d1b4735017": [
+    {
+      "size": "2'' × 10'' × 3 m",
+      "code": "GUPT452503000",
+      "piece": "1,548 ฿",
+      "cubicFoot": "1,132.39 ฿",
+      "meter": "516.00 ฿",
+      "weight": "16.88 kg"
+    }
+  ],
+  "b8e74fe2-c570-cdcc-d60a-12eed4d24475": [
+    {
+      "size": "2'' × 12'' × 3 m",
+      "code": "GUPT453003000",
+      "piece": "1,852 ฿",
+      "cubicFoot": "1,128.98 ฿",
+      "meter": "617.33 ฿",
+      "weight": "20.25 kg"
+    }
+  ],
+  "963e8f21-6d55-0791-c795-79ae32513c09": [
+    {
+      "size": "4'' × 4'' × 3 m",
+      "code": "GUPT90903000",
+      "piece": "1,118 ฿",
+      "cubicFoot": "1,022.30 ฿",
+      "meter": "372.67 ฿",
+      "weight": "12.15 kg"
+    }
+  ],
+  "4e6c18ed-fe72-affb-97c5-1395724d96e0": [
+    {
+      "size": "4'' × 6'' × 3 m",
+      "code": "GUPT901403000",
+      "piece": "1,735 ฿",
+      "cubicFoot": "1,057.66 ฿",
+      "meter": "578.33 ฿",
+      "weight": "18.90 kg"
+    }
+  ],
+  "14cd814d-3731-f863-ac6f-eebd2bf67859": [
+    {
+      "size": "6'' × 6'' × 3 m",
+      "code": "GUPT1401403000",
+      "piece": "2,699 ฿",
+      "cubicFoot": "1,096.87 ฿",
+      "meter": "899.67 ฿",
+      "weight": "29.40 kg"
+    }
+  ],
+  "52c77a6f-003a-fc0c-0d16-0c4c9b60bc42": [
+    {
+      "size": "¾'' × 4'' × 3 m",
+      "code": "LNGS13963000",
+      "piece": "159 ฿",
+      "sqm": "552.08 ฿",
+      "meter": "53.00 ฿",
+      "weight": "1.57 kg",
+      "cca": "176 ฿",
+      "ccaSqm": "609.83 ฿"
+    }
+  ],
+  "608d807a-a195-c014-5eab-ccaf23d8d727": [
+    {
+      "size": "¾'' × 4'' × 3 m",
+      "code": "BEAM13963000",
+      "piece": "159 ฿",
+      "sqm": "552.08 ฿",
+      "meter": "53.00 ฿",
+      "weight": "1.57 kg",
+      "cca": "176 ฿",
+      "ccaSqm": "609.83 ฿"
+    }
+  ],
+  "00b0efda-b514-6264-ae57-39b1558aff29": [
+    {
+      "size": "¾'' × 5'' × 3 m",
+      "code": "BEAM131223000",
+      "piece": "205 ฿",
+      "sqm": "560.11 ฿",
+      "meter": "68.33 ฿",
+      "weight": "2.00 kg",
+      "cca": "226 ฿",
+      "ccaSqm": "616.91 ฿"
+    }
+  ],
+  "3f72084c-8cc6-5a23-02cd-c8c9643c922f": [
+    {
+      "size": "1'' × 4'' × 3 m",
+      "code": "BLHS20963000",
+      "piece": "235 ฿",
+      "sqm": "815.97 ฿",
+      "meter": "78.33 ฿",
+      "weight": "2.42 kg",
+      "cca": "268 ฿",
+      "ccaSqm": "931.49 ฿"
+    }
+  ],
+  "fb62cb82-c94f-8e2b-2af3-ae7a969c0583": [
+    {
+      "size": "1⅜'' × 6'' × 3 m",
+      "code": "BLHS281453000",
+      "piece": "495 ฿",
+      "sqm": "1,137.93 ฿",
+      "meter": "165.00 ฿",
+      "weight": "5.12 kg",
+      "cca": "545 ฿",
+      "ccaSqm": "1,252.64 ฿"
+    }
+  ],
+  "c82fb480-cb87-e211-35d9-1b9ea6fb8e8d": [
+    {
+      "size": "1⅜'' × 6'' × 6 m",
+      "code": "BLHS281456000",
+      "piece": "989 ฿",
+      "sqm": "1,136.78 ฿",
+      "meter": "164.83 ฿",
+      "weight": "10.23 kg",
+      "cca": "1,089 ฿",
+      "ccaSqm": "1,251.51 ฿"
+    }
+  ],
+  "8b2e380c-2f40-520c-930b-fc4dd0e6e924": [
+    {
+      "size": "1'' × 6'' × 3 m",
+      "code": "BEAM181453000",
+      "piece": "329 ฿",
+      "sqm": "756.32 ฿",
+      "meter": "109.67 ฿",
+      "weight": "3.29 kg",
+      "cca": "379 ฿",
+      "ccaSqm": "871.03 ฿"
+    }
+  ],
+  "d10767b5-7aa9-e0ef-c6cf-c99d5522f686": [
+    {
+      "size": "1'' × 6'' × 6 m",
+      "code": "BEAM181456000",
+      "piece": "659 ฿",
+      "sqm": "757.47 ฿",
+      "meter": "109.83 ฿",
+      "weight": "6.58 kg",
+      "cca": "759 ฿",
+      "ccaSqm": "872.20 ฿"
+    }
+  ],
+  "8a396bdf-e918-0f38-a9e5-784dd7d893ce": [
+    {
+      "size": "1⅜'' × 4'' × 3 m",
+      "code": "GRDE28963000",
+      "piece": "339 ฿",
+      "sqm": "1,177.08 ฿",
+      "meter": "113.00 ฿",
+      "weight": "3.39 kg",
+      "cca": "389 ฿",
+      "ccaSqm": "1,350.35 ฿"
+    }
+  ],
+  "ad716c5a-cee0-27be-7387-530cb54a27bf": [
+    {
+      "size": "1'' × 4'' × 3 m",
+      "code": "PLNK20963000",
+      "piece": "229 ฿",
+      "sqm": "795.14 ฿",
+      "meter": "76.33 ฿",
+      "weight": "2.42 kg",
+      "cca": "262 ฿",
+      "ccaSqm": "910.35 ฿"
+    }
+  ],
+  "2b3a0ab0-b676-dca3-89d2-b56df30d5156": [
+    {
+      "size": "1⅜'' × 4'' × 3 m",
+      "code": "DECK28963000",
+      "piece": "329 ฿",
+      "sqm": "1,142.36 ฿",
+      "meter": "109.67 ฿",
+      "weight": "3.39 kg",
+      "cca": "379 ฿",
+      "ccaSqm": "1,315.63 ฿"
+    }
+  ],
+  "075b8ac1-5508-46b1-eab6-415552fb3607": [
+    {
+      "size": "Skirting Boards 0.5'' × 2'' × 2.5 m",
+      "code": "SKRT12402500",
+      "piece": "129 ฿",
+      "meter": "51.60 ฿",
+      "weight": "0.42 kg"
+    }
+  ],
+  "964e9b36-66dd-b05d-5621-753ba1fd0267": [
+    {
+      "size": "Corner Boards 2'' × 2'' × 2.5 m",
+      "code": "CORB40402500",
+      "piece": "139 ฿",
+      "meter": "55.60 ฿",
+      "weight": "0.42 kg"
+    }
+  ],
+  "9be5166b-e97f-b636-738f-06eb8774ca97": [
+    {
+      "size": "1'' × 4'' × 3 m",
+      "code": "FLRB20963000",
+      "piece": "235 ฿",
+      "sqm": "815.97 ฿",
+      "meter": "78.33 ฿",
+      "weight": "2.42 kg",
+      "cca": "268 ฿",
+      "ccaSqm": "931.49 ฿"
+    }
+  ],
+  "13450d1b-4d60-c11b-e11b-a0d688795f7b": [
+    {
+      "size": "1⅜'' × 6'' × 3 m",
+      "code": "FLRB281453000",
+      "piece": "474 ฿",
+      "sqm": "1,089.66 ฿",
+      "meter": "158.00 ฿",
+      "weight": "5.05 kg",
+      "cca": "549 ฿",
+      "ccaSqm": "1,261.75 ฿"
+    }
+  ],
+  "f4b44565-6897-65a1-81a0-a32373c32e50": [
+    {
+      "size": "1⅜'' × 6'' × 6 m",
+      "code": "FLRB281456000",
+      "piece": "949 ฿",
+      "sqm": "1,090.80 ฿",
+      "meter": "158.17 ฿",
+      "weight": "10.09 kg",
+      "cca": "1,099 ฿",
+      "ccaSqm": "1,262.89 ฿"
+    }
+  ],
+  "e7a711d1-f1c5-2b0e-08eb-01a20e392631": [
+    {
+      "size": "¾'' × 2'' × 2.5 m",
+      "code": "BTNS15402500",
+      "piece": "59 ฿",
+      "pack": "590 ฿",
+      "quantity": "10",
+      "meter": "23.60 ฿",
+      "cca": "69 ฿",
+      "ccaPack": "690 ฿"
+    }
+  ],
+  "aa1105d6-b613-508f-fa0b-275b814e1f2e": [
+    {
+      "size": "1'' ×2'' × 2 m",
+      "code": "PTBT20462000",
+      "piece": "73 ฿",
+      "pack": "584 ฿",
+      "quantity": "8",
+      "meter": "36.50 ฿",
+      "cca": "84 ฿",
+      "ccaPack": "672 ฿"
+    }
+  ],
+  "de6af75d-7f9b-44ad-c84d-e38599dea5e3": [
+    {
+      "size": "1'' ×2'' × 3 m",
+      "code": "PTBT20463000",
+      "piece": "109 ฿",
+      "pack": "872 ฿",
+      "quantity": "8",
+      "meter": "36.33 ฿",
+      "cca": "125 ฿",
+      "ccaPack": "1,000 ฿"
+    }
+  ],
+  "42aa802c-a9eb-01a0-2e88-c7bfaddebea9": [
+    {
+      "size": "2'' × 2'' × 2.5 m",
+      "code": "BTNS40402500",
+      "piece": "149 ฿",
+      "pack": "596 ฿",
+      "quantity": "4",
+      "meter": "59.60 ฿",
+      "cca": "176 ฿",
+      "ccaPack": "704 ฿"
+    }
+  ],
+  "PT4S45452000": [
+    {
+      "size": "2¼'' × 2¼'' × 2 m",
+      "code": "PT4S45452000",
+      "piece": "154 ฿",
+      "pack": "616 ฿",
+      "quantity": "4",
+      "meter": "77.00 ฿",
+      "cca": "177 ฿",
+      "ccaPack": "708 ฿"
+    }
+  ],
+  "PT4S45452500": [
+    {
+      "size": "2¼'' × 2¼'' × 2.5 m",
+      "code": "PT4S45452500",
+      "piece": "193 ฿",
+      "pack": "772 ฿",
+      "quantity": "4",
+      "meter": "77.20 ฿",
+      "cca": "221 ฿",
+      "ccaPack": "884 ฿"
+    }
+  ],
+  "PT4S45453000": [
+    {
+      "size": "2¼'' × 2¼'' × 3 m",
+      "code": "PT4S45453000",
+      "piece": "232 ฿",
+      "pack": "928 ฿",
+      "quantity": "4",
+      "meter": "77.33 ฿",
+      "cca": "265 ฿",
+      "ccaPack": "1,060 ฿"
+    }
+  ],
+  "e403abc6-1436-a5df-2ca3-eb7155ff35a7": [
+    {
+      "size": "9 mm × 1.22 × 2.44 m",
+      "piece": "399 ฿",
+      "code": "POSB912202440"
+    }
+  ],
+  "18728383-950e-efee-607f-529be3777421": [
+    {
+      "size": "12 mm × 1.22 × 2.44 m",
+      "piece": "459 ฿",
+      "code": "POSB1212202440"
+    }
+  ],
+  "90235317-bcc4-3407-ecdc-d6a2bc47840d": [
+    {
+      "size": "15 mm × 1.22 × 2.44 m",
+      "piece": "509 ฿",
+      "code": "POSB1512202440"
+    }
+  ],
+  "b857dfcf-4698-ea30-c5f7-726c9a5590b7": [
+    {
+      "size": "60 x 200 x 4(1) cm",
+      "piece": "2,790 ฿",
+      "discount": "1,674 ฿",
+      "code": "2A1C6020004010"
+    },
+    {
+      "size": "70 x 200 x 4(1) cm",
+      "piece": "2,790 ฿",
+      "discount": "1,674 ฿",
+      "code": "2A1C7020004010"
+    },
+    {
+      "size": "80 x 200 x 4(1) cm",
+      "piece": "2,990 ฿",
+      "discount": "1,794 ฿",
+      "code": "2A1C8020004010"
+    },
+    {
+      "size": "90 x 200 x 4(1) cm",
+      "piece": "2,990 ฿",
+      "discount": "1,794 ฿",
+      "code": "2A1C9020004010"
+    }
+  ],
+  "d936791c-c2cb-64a4-97b1-171239552496": [
+    {
+      "size": "60 x 200 x 4(3) cm",
+      "piece": "3,525 ฿",
+      "discount": "2,115 ฿"
+    },
+    {
+      "size": "70 x 200 x 4(3) cm",
+      "piece": "3,525 ฿",
+      "discount": "2,115 ฿"
+    },
+    {
+      "size": "80 x 200 x 4(3) cm",
+      "piece": "3,690 ฿",
+      "discount": "2,214 ฿"
+    },
+    {
+      "size": "90 x 200 x 4(3) cm",
+      "piece": "3,690 ฿",
+      "discount": "2,214 ฿"
+    }
+  ],
+  "f049ea95-8c8c-d1dd-1c78-0497c13ae854": [
+    {
+      "size": "60 x 200 x 4(3) cm",
+      "piece": "3,525 ฿",
+      "discount": "2,115 ฿"
+    },
+    {
+      "size": "70 x 200 x 4(3) cm",
+      "piece": "3,525 ฿",
+      "discount": "2,115 ฿"
+    },
+    {
+      "size": "80 x 200 x 4(3) cm",
+      "piece": "3,690 ฿",
+      "discount": "2,214 ฿"
+    },
+    {
+      "size": "90 x 200 x 4(3) cm",
+      "piece": "3,690 ฿",
+      "discount": "2,214 ฿"
+    }
+  ],
+  "f55e0cdb-e8c9-0f9f-9c74-9cec00ffa99d": [
+    {
+      "size": "60 x 200 x 4(3) cm",
+      "piece": "3,180 ฿",
+      "discount": "1,908 ฿"
+    },
+    {
+      "size": "70 x 200 x 4(3) cm",
+      "piece": "3,180 ฿",
+      "discount": "1,908 ฿"
+    },
+    {
+      "size": "80 x 200 x 4(3) cm",
+      "piece": "3,370 ฿",
+      "discount": "2,022 ฿"
+    },
+    {
+      "size": "90 x 200 x 4(3) cm",
+      "piece": "3,370 ฿",
+      "discount": "2,022 ฿"
+    }
+  ],
+  "e1b0b64d-da6c-1866-b83e-083d064ce1b4": [
+    {
+      "size": "60 x 200 x 4(3) cm",
+      "piece": "3,525 ฿",
+      "discount": "2,115 ฿"
+    },
+    {
+      "size": "70 x 200 x 4(3) cm",
+      "piece": "3,525 ฿",
+      "discount": "2,115 ฿"
+    },
+    {
+      "size": "80 x 200 x 4(3) cm",
+      "piece": "3,690 ฿",
+      "discount": "2,214 ฿"
+    },
+    {
+      "size": "90 x 200 x 4(3) cm",
+      "piece": "3,690 ฿",
+      "discount": "2,214 ฿"
+    }
+  ],
+  "50de971f-7d02-ae5c-8f82-4a6f71bc5b29": [
+    {
+      "size": "60 x 200 x 4(1) cm",
+      "piece": "2,790 ฿",
+      "discount": "1,674 ฿"
+    },
+    {
+      "size": "70 x 200 x 4(1) cm",
+      "piece": "2,790 ฿",
+      "discount": "1,674 ฿"
+    },
+    {
+      "size": "80 x 200 x 4(1) cm",
+      "piece": "2,990 ฿",
+      "discount": "1,794 ฿"
+    },
+    {
+      "size": "90 x 200 x 4(1) cm",
+      "piece": "2,990 ฿",
+      "discount": "1,794 ฿"
+    }
+  ],
+  "1f13cef9-e1f4-27dc-2969-73c5be0608ef": [
+    {
+      "size": "60 x 200 x 4(3) cm",
+      "piece": "3,840 ฿",
+      "discount": "2,304 ฿"
+    },
+    {
+      "size": "70 x 200 x 4(3) cm",
+      "piece": "3,840 ฿",
+      "discount": "2,304 ฿"
+    },
+    {
+      "size": "80 x 200 x 4(3) cm",
+      "piece": "3,990 ฿",
+      "discount": "2,394 ฿"
+    },
+    {
+      "size": "90 x 200 x 4(3) cm",
+      "piece": "3,990 ฿",
+      "discount": "2,394 ฿"
+    }
+  ],
+  "5d514399-024f-d8bd-f6dc-c7a1c98c8231": [
+    {
+      "size": "60 x 200 x 4(3) cm",
+      "piece": "3,840 ฿",
+      "discount": "2,304 ฿"
+    },
+    {
+      "size": "70 x 200 x 4(3) cm",
+      "piece": "3,840 ฿",
+      "discount": "2,304 ฿"
+    },
+    {
+      "size": "80 x 200 x 4(3) cm",
+      "piece": "3,990 ฿",
+      "discount": "2,394 ฿"
+    },
+    {
+      "size": "90 x 200 x 4(3) cm",
+      "piece": "3,990 ฿",
+      "discount": "2,394 ฿"
+    }
+  ]
+}

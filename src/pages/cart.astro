@@ -1,0 +1,28 @@
+---
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteFonts from '../components/SiteFonts.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ShoppingCart from '../components/ShoppingCart';
+---
+<!doctype html>
+<html lang="th">
+  <head>
+  <SiteFonts />
+  
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>ตะกร้าสินค้า | SAK WoodWorks</title>
+    <link rel="stylesheet" href="/story/products.css" />
+  </head>
+  <body>
+    <SiteHeader />
+    <main class="cart-page">
+      <h1>ตะกร้าสินค้า</h1>
+      <p><a href="/terms/">เงื่อนไขการใช้บริการ</a> · <a href="/privacy/">นโยบายความเป็นส่วนตัว</a></p>
+      <ShoppingCart client:only="react" />
+      <a href="/products/">← เลือกสินค้าเพิ่มเติม</a>
+    </main>
+  <SiteFooter />
+</body>
+</html>

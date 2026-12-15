@@ -1,0 +1,735 @@
+{
+  "capturedAt": "2026-12-11",
+  "collections": [
+    {
+      "id": "Teak_New_Timber",
+      "label": "ไม้สักแปรรูป",
+      "items": [
+        {
+          "code": "TeakTimber281551800",
+          "size": "28 x 145 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "940 บาท",
+          "priceSqm": null,
+          "number": 1
+        },
+        {
+          "code": "TeakTimber281552100",
+          "size": "28 x 150 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "1,100 บาท",
+          "priceSqm": null,
+          "number": 2
+        },
+        {
+          "code": "TeakTimber281552400",
+          "size": "28 x 150 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "1,250 บาท",
+          "priceSqm": null,
+          "number": 3
+        },
+        {
+          "code": "TeakTimber481551800",
+          "size": "48 x 145 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "1,530 บาท",
+          "priceSqm": null,
+          "number": 4
+        },
+        {
+          "code": "TeakTimber481552100",
+          "size": "48 x 145 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "1,790 บาท",
+          "priceSqm": null,
+          "number": 5
+        },
+        {
+          "code": "TeakTimber481552400",
+          "size": "48 x 145 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "2,040 บาท",
+          "priceSqm": null,
+          "number": 6
+        },
+        {
+          "code": "TeakTimber481951800",
+          "size": "48 x 195 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "1,935 บาท",
+          "priceSqm": null,
+          "number": 7
+        },
+        {
+          "code": "TeakTimber481952100",
+          "size": "48 x 195 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "2,255 บาท",
+          "priceSqm": null,
+          "number": 8
+        },
+        {
+          "code": "TeakTimber481952400",
+          "size": "48 x 195 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "2,590 บาท",
+          "priceSqm": null,
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": "Teak_New_Cladding",
+      "label": "ไม้ฝาไม้สัก",
+      "items": [
+        {
+          "code": "TCLAD1290900",
+          "size": "12 x 90 มม.",
+          "length": "900 มม.",
+          "pricePiece": "110.16 บาท",
+          "priceSqm": "1,360 บาท",
+          "number": 1
+        },
+        {
+          "code": "TCLAD12901200",
+          "size": "12 x 90 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "146.88 บาท",
+          "priceSqm": "1,360 บาท",
+          "number": 2
+        },
+        {
+          "code": "TCLAD12901500",
+          "size": "12 x 90 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "222.75 บาท",
+          "priceSqm": "1,650 บาท",
+          "number": 3
+        },
+        {
+          "code": "TCLAD12901800",
+          "size": "12 x 90 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "267.30 บาท",
+          "priceSqm": "1,650 บาท",
+          "number": 4
+        },
+        {
+          "code": "TCLAD12902100",
+          "size": "12 x 90 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "338.31 บาท",
+          "priceSqm": "1,790 บาท",
+          "number": 5
+        },
+        {
+          "code": "TCLAD12902400",
+          "size": "12 x 90 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "386.64 บาท",
+          "priceSqm": "1,790 บาท",
+          "number": 6
+        },
+        {
+          "code": "TCLAD12115900",
+          "size": "12 x 155 มม.",
+          "length": "900 มม.",
+          "pricePiece": "140.76 บาท",
+          "priceSqm": "1,360 บาท",
+          "number": 7
+        },
+        {
+          "code": "TCLAD121151200",
+          "size": "12 x 155 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "187.68 บาท",
+          "priceSqm": "1,360 บาท",
+          "number": 8
+        },
+        {
+          "code": "TCLAD121151500",
+          "size": "12 x 155 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "284.63 บาท",
+          "priceSqm": "1,650 บาท",
+          "number": 9
+        },
+        {
+          "code": "TCLAD121151800",
+          "size": "12 x 155 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "341.55 บาท",
+          "priceSqm": "1,650 บาท",
+          "number": 10
+        },
+        {
+          "code": "TCLAD121152100",
+          "size": "12 x 155 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "432.29 บาท",
+          "priceSqm": "1,790 บาท",
+          "number": 11
+        },
+        {
+          "code": "TCLAD121152400",
+          "size": "12 x 155 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "494.04 บาท",
+          "priceSqm": "1,790 บาท",
+          "number": 12
+        },
+        {
+          "code": "TCLAD12140900",
+          "size": "12 x 140 มม.",
+          "length": "900 มม.",
+          "pricePiece": "180.18 บาท",
+          "priceSqm": "1,430 บาท",
+          "number": 13
+        },
+        {
+          "code": "TCLAD121401200",
+          "size": "12 x 140 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "240.24 บาท",
+          "priceSqm": "1,430 บาท",
+          "number": 14
+        },
+        {
+          "code": "TCLAD121401500",
+          "size": "12 x 140 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "361.20 บาท",
+          "priceSqm": "1,720 บาท",
+          "number": 15
+        },
+        {
+          "code": "TCLAD121401800",
+          "size": "12 x 140 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "433.44 บาท",
+          "priceSqm": "1,720 บาท",
+          "number": 16
+        },
+        {
+          "code": "TCLAD121402100",
+          "size": "12 x 140 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "546.84 บาท",
+          "priceSqm": "1,860 บาท",
+          "number": 17
+        },
+        {
+          "code": "TCLAD121402400",
+          "size": "12 x 140 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "624.96 บาท",
+          "priceSqm": "1,860 บาท",
+          "number": 18
+        },
+        {
+          "code": "TCLAD12190900",
+          "size": "12 x 190 มม.",
+          "length": "900 มม.",
+          "pricePiece": "294.12 บาท",
+          "priceSqm": "1,720 บาท",
+          "number": 19
+        },
+        {
+          "code": "TCLAD121901200",
+          "size": "12 x 190 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "392.16 บาท",
+          "priceSqm": "1,720 บาท",
+          "number": 20
+        },
+        {
+          "code": "TCLAD121901500",
+          "size": "12 x 190 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "567.15 บาท",
+          "priceSqm": "1,990 บาท",
+          "number": 21
+        },
+        {
+          "code": "TCLAD121901800",
+          "size": "12 x 190 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "680.58 บาท",
+          "priceSqm": "1,990 บาท",
+          "number": 22
+        },
+        {
+          "code": "TCLAD121902100",
+          "size": "12 x 190 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "857.85 บาท",
+          "priceSqm": "2,150 บาท",
+          "number": 23
+        },
+        {
+          "code": "TCLAD121902400",
+          "size": "12 x 190 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "980.40 บาท",
+          "priceSqm": "2,150 บาท",
+          "number": 24
+        }
+      ]
+    },
+    {
+      "id": "Teak_New_Flooring",
+      "label": "พื้นไม้สัก",
+      "items": [
+        {
+          "code": "TFLRB22115900",
+          "size": "22 x 115 มม.",
+          "length": "900 มม.",
+          "pricePiece": "243.23 บาท",
+          "priceSqm": "2,350 บาท",
+          "number": 1
+        },
+        {
+          "code": "TFLRB221151200",
+          "size": "22 x 115 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "368.46 บาท",
+          "priceSqm": "2,670 บาท",
+          "number": 2
+        },
+        {
+          "code": "TFLRB221151500",
+          "size": "22 x 115 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "460.58 บาท",
+          "priceSqm": "2,670 บาท",
+          "number": 3
+        },
+        {
+          "code": "TFLRB221151800",
+          "size": "22 x 115 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "712.08 บาท",
+          "priceSqm": "3,440 บาท",
+          "number": 4
+        },
+        {
+          "code": "TFLRB221152100",
+          "size": "22 x 115 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "830.76 บาท",
+          "priceSqm": "3,440 บาท",
+          "number": 5
+        },
+        {
+          "code": "TFLRB221152400",
+          "size": "22 x 115 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "949.44 บาท",
+          "priceSqm": "3,440 บาท",
+          "number": 6
+        },
+        {
+          "code": "TFLRB22140900",
+          "size": "22 x 140 มม.",
+          "length": "900 มม.",
+          "pricePiece": "359.10 บาท",
+          "priceSqm": "2,850 บาท",
+          "number": 7
+        },
+        {
+          "code": "TFLRB221401200",
+          "size": "22 x 140 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "502.32 บาท",
+          "priceSqm": "2,990 บาท",
+          "number": 8
+        },
+        {
+          "code": "TFLRB221401500",
+          "size": "22 x 140 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "627.90 บาท",
+          "priceSqm": "2,990 บาท",
+          "number": 9
+        },
+        {
+          "code": "TFLRB221401800",
+          "size": "22 x 140 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "898.38 บาท",
+          "priceSqm": "3,565 บาท",
+          "number": 10
+        },
+        {
+          "code": "TFLRB221402100",
+          "size": "22 x 140 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "1,048.11 บาท",
+          "priceSqm": "3,565 บาท",
+          "number": 11
+        },
+        {
+          "code": "TFLRB221402400",
+          "size": "22 x 140 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "1,197.84 บาท",
+          "priceSqm": "3,565 บาท",
+          "number": 12
+        }
+      ]
+    },
+    {
+      "id": "Teak_New_Parquet",
+      "label": "ปาร์เก้ไม้สัก",
+      "items": [
+        {
+          "code": "TPARQ1590450",
+          "size": "15 x 90 มม.",
+          "length": "450 มม.",
+          "pricePiece": "60.35 บาท",
+          "priceSqm": "1,490 บาท",
+          "number": 1
+        },
+        {
+          "code": "TPARQ1590600",
+          "size": "15 x 90 มม.",
+          "length": "600 มม.",
+          "pricePiece": "80.46 บาท",
+          "priceSqm": "1,490 บาท",
+          "number": 2
+        },
+        {
+          "code": "TPARQ1590900",
+          "size": "15 x 90 มม.",
+          "length": "900 มม.",
+          "pricePiece": "138.51 บาท",
+          "priceSqm": "1,710 บาท",
+          "number": 3
+        },
+        {
+          "code": "TPARQ15115450",
+          "size": "15 x 115 มม.",
+          "length": "450 มม.",
+          "pricePiece": "77.11 บาท",
+          "priceSqm": "1,490 บาท",
+          "number": 4
+        },
+        {
+          "code": "TPARQ15115600",
+          "size": "15 x 115 มม.",
+          "length": "600 มม.",
+          "pricePiece": "102.81 บาท",
+          "priceSqm": "1,490 บาท",
+          "number": 5
+        },
+        {
+          "code": "TPARQ15115900",
+          "size": "15 x 115 มม.",
+          "length": "900 มม.",
+          "pricePiece": "176.99 บาท",
+          "priceSqm": "1,710 บาท",
+          "number": 6
+        },
+        {
+          "code": "TPARQ15140450",
+          "size": "15 x 140 มม.",
+          "length": "450 มม.",
+          "pricePiece": "109.62 บาท",
+          "priceSqm": "1,740 บาท",
+          "number": 7
+        },
+        {
+          "code": "TPARQ15140600",
+          "size": "15 x 140 มม.",
+          "length": "600 มม.",
+          "pricePiece": "146.16 บาท",
+          "priceSqm": "1,740 บาท",
+          "number": 8
+        },
+        {
+          "code": "TPARQ15140900",
+          "size": "15 x 140 มม.",
+          "length": "900 มม.",
+          "pricePiece": "260.82 บาท",
+          "priceSqm": "2,070 บาท",
+          "number": 9
+        },
+        {
+          "code": "TPARQ151401200",
+          "size": "15 x 140 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "371.28 บาท",
+          "priceSqm": "2,210 บาท",
+          "number": 10
+        }
+      ]
+    },
+    {
+      "id": "Teak_New_Decking",
+      "label": "ไม้สักเด็ค",
+      "items": [
+        {
+          "code": "TDECK15901200",
+          "size": "15 x 90 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "192.24 บาท",
+          "priceSqm": "1,780 บาท",
+          "number": 1
+        },
+        {
+          "code": "TDECK15901500",
+          "size": "15 x 90 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "240.30 บาท",
+          "priceSqm": "1,780 บาท",
+          "number": 2
+        },
+        {
+          "code": "TDECK15901800",
+          "size": "15 x 90 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "419.58 บาท",
+          "priceSqm": "2,590 บาท",
+          "number": 3
+        },
+        {
+          "code": "TDECK15902100",
+          "size": "15 x 90 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "489.51 บาท",
+          "priceSqm": "2,590 บาท",
+          "number": 4
+        },
+        {
+          "code": "TDECK15902400",
+          "size": "15 x 90 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "559.44 บาท",
+          "priceSqm": "2,590 บาท",
+          "number": 5
+        },
+        {
+          "code": "TDECK151401200",
+          "size": "15 x 140 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "372.96 บาท",
+          "priceSqm": "2,220 บาท",
+          "number": 6
+        },
+        {
+          "code": "TDECK151401500",
+          "size": "15 x 140 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "466.20 บาท",
+          "priceSqm": "2,220 บาท",
+          "number": 7
+        },
+        {
+          "code": "TDECK151401800",
+          "size": "15 x 140 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "665.28 บาท",
+          "priceSqm": "2,640 บาท",
+          "number": 8
+        },
+        {
+          "code": "TDECK151402100",
+          "size": "15 x 140 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "776.16 บาท",
+          "priceSqm": "2,640 บาท",
+          "number": 9
+        },
+        {
+          "code": "TDECK151402400",
+          "size": "15 x 140 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "887.04 บาท",
+          "priceSqm": "2,640 บาท",
+          "number": 10
+        },
+        {
+          "code": "TDECK22115900",
+          "size": "22 x 115 มม.",
+          "length": "900 มม.",
+          "pricePiece": "244.26 บาท",
+          "priceSqm": "2,360 บาท",
+          "number": 11
+        },
+        {
+          "code": "TDECK221151200",
+          "size": "22 x 115 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "368.46 บาท",
+          "priceSqm": "2,670 บาท",
+          "number": 12
+        },
+        {
+          "code": "TDECK221151500",
+          "size": "22 x 115 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "460.58 บาท",
+          "priceSqm": "2,670 บาท",
+          "number": 13
+        },
+        {
+          "code": "TDECK221151800",
+          "size": "22 x 115 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "710.01 บาท",
+          "priceSqm": "3,430 บาท",
+          "number": 14
+        },
+        {
+          "code": "TDECK221152100",
+          "size": "22 x 115 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "828.35 บาท",
+          "priceSqm": "3,430 บาท",
+          "number": 15
+        },
+        {
+          "code": "TDECK221152400",
+          "size": "22 x 115 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "946.36 บาท",
+          "priceSqm": "3,430 บาท",
+          "number": 16
+        },
+        {
+          "code": "TDECK22140900",
+          "size": "22 x 140 มม.",
+          "length": "900 มม.",
+          "pricePiece": "360.36 บาท",
+          "priceSqm": "2,860 บาท",
+          "number": 17
+        },
+        {
+          "code": "TDECK221401200",
+          "size": "22 x 140 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "502.32 บาท",
+          "priceSqm": "2,990 บาท",
+          "number": 18
+        },
+        {
+          "code": "TDECK221401500",
+          "size": "22 x 140 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "627.90 บาท",
+          "priceSqm": "2,990 บาท",
+          "number": 19
+        },
+        {
+          "code": "TDECK221401800",
+          "size": "22 x 140 มม.",
+          "length": "1,800 มม.",
+          "pricePiece": "899.64 บาท",
+          "priceSqm": "3,570 บาท",
+          "number": 20
+        },
+        {
+          "code": "TDECK221402100",
+          "size": "22 x 140 มม.",
+          "length": "2,100 มม.",
+          "pricePiece": "1,049.58 บาท",
+          "priceSqm": "3,570 บาท",
+          "number": 21
+        },
+        {
+          "code": "TDECK221402400",
+          "size": "22 x 140 มม.",
+          "length": "2,400 มม.",
+          "pricePiece": "1,199.52 บาท",
+          "priceSqm": "3,570 บาท",
+          "number": 22
+        }
+      ]
+    },
+    {
+      "id": "Teak_New_Joint",
+      "label": "ไม้สักประสาน",
+      "items": [
+        {
+          "code": "TeakFingerJoint162001200",
+          "size": "16 x 200 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "565 บาท",
+          "priceSqm": null,
+          "number": 1
+        },
+        {
+          "code": "TeakFingerJoint223001200",
+          "size": "22 x 300 มม. ",
+          "length": "1,200 มม.",
+          "pricePiece": "925 บาท",
+          "priceSqm": null,
+          "number": 2
+        },
+        {
+          "code": "TeakFingerJoint353001200",
+          "size": "35 x 300 มม.",
+          "length": "1,200 มม.",
+          "pricePiece": "1,425 บาท",
+          "priceSqm": null,
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "Teak_New_Skirting",
+      "label": "ไม้บัวไม้สัก",
+      "items": [
+        {
+          "code": "TeakSkirting12451000",
+          "size": "12 x 45 มม.",
+          "length": "1,000 มม.",
+          "pricePiece": "65 บาท",
+          "priceSqm": null,
+          "number": 1
+        },
+        {
+          "code": "TeakSkirting12451500",
+          "size": "12 x 45 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "100 บาท",
+          "priceSqm": null,
+          "number": 2
+        },
+        {
+          "code": "TeakSkirting12452000",
+          "size": "12 x 45 มม.",
+          "length": "2,000 มม.",
+          "pricePiece": "170 บาท",
+          "priceSqm": null,
+          "number": 3
+        },
+        {
+          "code": "TeakSkirting12901000",
+          "size": "12 x 90 มม.",
+          "length": "1,000 มม.",
+          "pricePiece": "130 บาท",
+          "priceSqm": null,
+          "number": 4
+        },
+        {
+          "code": "TeakSkirting12901500",
+          "size": "12 x 90 มม.",
+          "length": "1,500 มม.",
+          "pricePiece": "200 บาท",
+          "priceSqm": null,
+          "number": 5
+        },
+        {
+          "code": "TeakSkirting12902000",
+          "size": "12 x 90 มม.",
+          "length": "2,000 มม.",
+          "pricePiece": "340 บาท",
+          "priceSqm": null,
+          "number": 6
+        }
+      ]
+    }
+  ]
+}

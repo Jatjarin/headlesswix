@@ -1,0 +1,27 @@
+---
+const questions = [
+  ['ขอใบเสนอราคาต้องแจ้งอะไรบ้าง', 'ระบุชนิดไม้ ขนาด จำนวน และจังหวัดจัดส่ง พร้อมช่องทางติดต่อกลับ', '/quote/', 'ขอใบเสนอราคา'],
+  ['คิดค่าจัดส่งอย่างไร', 'ค่าจัดส่งขึ้นอยู่กับปลายทาง ยอดสั่งซื้อ และความยาวไม้ โปรดสอบถามทีมงานสำหรับไม้ยาว 6 เมตร', '/services/', 'ประเมินค่าจัดส่ง'],
+  ['ดูตัวอย่างไม้ได้ที่ไหน', 'โทรนัดสาขาปทุมธานี จันทบุรี หรือเชียงใหม่ เพื่อเช็กตัวอย่างก่อนเดินทาง', '/contact/', 'ติดต่อทุกสาขา'],
+  ['ต้องใช้ไม้กี่แผ่น', 'ใช้ขนาดพื้นที่และขนาดไม้ที่เลือกเพื่อประมาณจำนวนก่อนสั่งซื้อ', '/wood-calculator/', 'คำนวณปริมาณไม้'],
+];
+---
+<div class="faq-list">
+  {questions.map(([question, answer, url, label]) =>
+    <details>
+      <summary>{question}</summary>
+      <p>{answer}</p>
+      <a href={url}>{label} →</a>
+    </details>)}
+</div>
+<style>
+  .faq-list { color:#0a315e; border-top:1px solid #c5d4df; }
+  details { border-bottom:1px solid #c5d4df; padding-bottom:0; }
+  summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 0; font-size:clamp(17px,2vw,20px); font-weight:600; cursor:pointer; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; font-size:24px; line-height:1; }
+  details[open] summary::after { content:'−'; }
+  p { margin:0; color:#344d65; line-height:1.75; }
+  a { display:inline-block; padding:10px 0 18px; font-weight:600; color:#073178; }
+  a:hover { text-decoration:underline; }
+</style>

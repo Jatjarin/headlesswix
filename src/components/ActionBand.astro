@@ -1,0 +1,65 @@
+---
+import { contact } from '../data/contact';
+const bands = {
+  about: {
+  "style": "about-cta",
+  "kicker": "LET'S BUILD TOGETHER",
+  "title": [
+    "มาเริ่มต้นเรื่องราว",
+    "ของคุณด้วยกัน"
+  ],
+  "description": "ทีมงานพร้อมช่วยเลือกวัสดุและตอบคำถามเกี่ยวกับโครงการของคุณ",
+  "label": "พูดคุยผ่าน LINE ↗"
+},
+  "calculator": {
+    "style": "contact-band",
+    "kicker": "WOOD CALCULATOR",
+    "title": [
+      "วางแผนจำนวนไม้สำหรับพื้นที่ของคุณ"
+    ],
+    "description": "คำนวณจำนวนไม้โดยประมาณจากพื้นที่และขนาดไม้",
+    "label": "คำนวณจำนวนไม้ ↗",
+    "href": "/wood-calculator/"
+  },
+  "contact": {
+    "style": "contact-band",
+    "kicker": "ให้เราช่วยคุณเลือก",
+    "title": [
+      "ทุกโปรเจกต์เริ่มจากวัสดุที่เหมาะสม"
+    ],
+    "description": "สอบถามขนาด ความพร้อม และรายละเอียดสินค้ากับทีมงาน",
+    "label": "คุยกับทีมงานผ่าน LINE ↗"
+  },
+  "service": {
+    "style": "service-cta",
+    "kicker": "LET'S WORK TOGETHER",
+    "title": [
+      "พร้อมวางแผน",
+      "โครงการของคุณหรือยัง?"
+    ],
+    "description": "สอบถามข้อมูลสินค้า จำนวนที่ต้องการ และการจัดส่งกับทีมของเรา",
+    "label": "ติดต่อทีมงานผ่าน LINE ↗"
+  },
+  "teak": {
+    "style": "teak-cta",
+    "kicker": "LET'S BUILD TOGETHER",
+    "title": [
+      "กำลังมองหาไม้สัก",
+      "สำหรับโครงการของคุณ?"
+    ],
+    "description": "บอกเราเกี่ยวกับงานที่คุณกำลังวางแผน แล้วให้ทีมงานช่วยแนะนำ",
+    "label": "สอบถามผ่าน LINE ↗"
+  }
+};
+interface Props { variant: keyof typeof bands }
+const band = bands[Astro.props.variant];
+const external = !('href' in band);
+---
+<section class={band.style}>
+  <div>
+    <p>{band.kicker}</p>
+    <h2>{band.title[0]}{band.title[1] && <><br />{band.title[1]}</>}</h2>
+    <span>{band.description}</span>
+  </div>
+  <a href={'href' in band ? band.href : contact.line} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{band.label}</a>
+</section>

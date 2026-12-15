@@ -1,0 +1,18 @@
+---
+const { current = '' } = Astro.props;
+import HeaderActions from './HeaderActions.astro';
+import NavigationLinks from './NavigationLinks.astro';
+---
+<link rel="stylesheet" href="/story/product-menu.css" />
+<script src="/story/product-menu.js" defer is:inline></script>
+<script type="module" src="/i18n/language.js" is:inline></script>
+<script>
+  import '../scripts/header-cart';
+</script>
+<header class="site-header">
+  <HeaderActions />
+<div class="header-inner"><a class="brand" href="/" aria-label="SAK WoodWorks หน้าหลัก"><img src="/brand/sak-logo.png" alt="" width="44" height="44" /><span class="brand-wordmark"><b>SAK</b> WOODWORKS</span></a><nav aria-label="เมนูหลัก"><a href="/">หน้าหลัก</a>
+<NavigationLinks current={current} />
+</nav>
+
+</div></header>

@@ -1,0 +1,77 @@
+/* Each layer follows the visitor's scroll; controls remain still and usable. */
+.hero{height:280svh;min-height:0;overflow:clip}
+.hero-stage{position:sticky;top:68px;height:calc(100svh - 68px);min-height:480px;overflow:hidden}
+.hero-image{transform:scale(calc(1.04 + var(--scene-progress, 0) * .22))}
+.hero-logs{position:absolute;inset:-3%;background:url('images/logs.webp') center/cover;opacity:clamp(0,calc((var(--scene-progress, 0) - .36) * 2),.82);transform:scale(calc(1.04 + var(--scene-progress, 0) * .1))}
+.hero-mist{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#d9e7ed 0%,transparent 50%);opacity:clamp(0,calc((var(--scene-progress, 0) - .25) * .8),.5)}
+.journey-visual{overflow:hidden}
+.sea-layer{position:absolute;inset:0;background:url('images/sea.webp') center/cover;opacity:clamp(0,calc((var(--journey-progress, 0) - .45) * 4),1)}
+.journey-visual .train,.journey-visual .ship{position:absolute;left:50%;height:45%;max-width:20%;object-fit:contain;mix-blend-mode:multiply;transform:translate(-50%,calc((var(--journey-progress, 0) - .3) * 250px))}
+.journey-visual .train{top:0;opacity:clamp(0,calc((.67 - var(--journey-progress, 0)) * 5),1)}
+.journey-visual .ship{top:0;opacity:clamp(0,calc((var(--journey-progress, 0) - .48) * 5),1)}
+.warehouse-scene{height:clamp(230px,35vw,430px);position:relative;overflow:hidden;background:#dce6ea;margin-top:35px}
+.warehouse{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.warehouse-scene p{position:absolute;bottom:0;left:0;margin:0;padding:10px 15px;background:#102d49d9;color:white;font-size:12px}
+.truck{position:absolute;bottom:10%;left:calc(8% + var(--dock, 0) * 18%);width:clamp(90px,17%,210px);mix-blend-mode:multiply;transition:left 1.2s cubic-bezier(.37,0,.63,1)}
+.dock-tabs{margin-top:0}
+.showcase-info{position:relative;overflow:hidden}
+.plank{position:absolute;right:-35px;top:-12px;width:38%;max-width:175px;mix-blend-mode:screen;opacity:.78;pointer-events:none}
+.showcase-info h3,.showcase-info .spec-label{position:relative}
+@media(max-width:767px){.hero{height:145svh}.hero-stage{height:calc(100svh - 68px)}.warehouse-scene{height:230px}.truck{width:28%;left:calc(1% + var(--dock, 0) * 18%)}.plank{width:35%}}
+@media(prefers-reduced-motion:reduce){.hero{height:auto;min-height:calc(100svh - 68px)}.hero-stage{position:relative;top:0}.hero-image{transform:none}.hero-logs,.hero-mist,.sea-layer,.journey-visual .ship{opacity:0}.journey-visual .train{opacity:1;transform:translateX(-50%)}.truck{transition:none}}
+
+/* The journey stays in view while each vehicle travels from top to bottom. */
+.journey{display:block;position:relative;height:300svh;padding:0;background:#193f58;color:white}
+.journey-stage{position:sticky;top:68px;height:calc(100svh - 68px);min-height:430px;overflow:hidden}
+.journey-rail,.journey .sea-layer,.journey-tint{position:absolute;inset:0}
+.journey-rail{background:url('images/railway.webp') center/cover no-repeat}
+.journey .sea-layer{background:url('images/sea.webp') center/cover no-repeat;opacity:clamp(0,calc((var(--journey-progress, 0) - .42) * 7),1)}
+.journey-tint{background:linear-gradient(90deg,#071f34eb 0%,#0d2d46c9 37%,#102d4933 72%,#102d4966 100%)}
+.journey-stage .train,.journey-stage .ship{position:absolute;left:65%;top:0;height:35%;max-width:18%;object-fit:contain;mix-blend-mode:multiply}
+.journey-stage .train{opacity:clamp(0,calc((.55 - var(--journey-progress, 0)) * 15),1);transform:translate(-50%,calc(-110% + var(--train-progress, 0) * 390%))}
+.journey-stage .ship{opacity:clamp(0,calc((var(--journey-progress, 0) - .45) * 15),1);transform:translate(-50%,calc(-110% + var(--ship-progress, 0) * 390%))}
+.journey-copy{position:absolute;z-index:1;left:8%;top:50%;transform:translateY(-50%);max-width:410px}
+.journey-copy .section-index{color:#e1edf4;margin-bottom:32px}.journey-copy .section-index span{color:#c3d5df}
+.journey-copy p{color:#e0ebf1}.journey-copy .line-link{display:inline-block;margin-top:12px}
+.journey-marker{position:absolute;right:7%;bottom:12%;display:grid;gap:8px;text-align:right;text-shadow:0 1px 6px #091e2c}
+.journey-marker span,.journey-marker small{font-size:12px}.journey-marker strong{font-size:clamp(18px,2vw,26px)}
+.rail-marker{opacity:clamp(0,calc((.55 - var(--journey-progress, 0)) * 15),1)}
+.sea-marker{opacity:clamp(0,calc((var(--journey-progress, 0) - .45) * 15),1)}
+.journey-hint{position:absolute;bottom:25px;left:8%;font-size:11px;color:#e0ebf1}
+@media(max-width:767px){.journey{height:180svh}.journey-stage{height:calc(100svh - 68px)}.journey-copy{left:6%;right:30%;top:35%}.journey-copy h2{font-size:clamp(29px,7vw,40px)}.journey-copy p{font-size:13px;line-height:1.7}.journey-stage .train,.journey-stage .ship{left:78%;height:29%;max-width:25%}.journey-marker{right:6%;bottom:12%;max-width:60%}.journey-marker strong{font-size:16px}.journey-hint{left:6%}}
+/* Both source images place the tracks at their horizontal center. */
+.journey-stage .train{left:50%;height:65%;width:auto;max-width:none;transform:translate(-50%,calc(-110% + var(--train-progress, 0) * 180svh))}
+@media(max-width:767px){.journey-rail{background-size:auto 150%}.journey-stage .train{left:50%;height:58%;max-width:none}}
+@media(prefers-reduced-motion:reduce){.journey{height:auto;min-height:0}.journey-stage{position:relative;top:0;min-height:650px;height:calc(100svh - 68px)}.journey .sea-layer{opacity:0}.journey-stage .train{opacity:1;transform:translate(-50%,60%)}.journey-stage .ship{display:none}.rail-marker{opacity:1}.sea-marker,.journey-hint{display:none}}
+
+/* The ship image has wide margins; size by height to make the vessel visible. */
+.journey-stage .ship{height:55%;max-width:none;width:auto;mix-blend-mode:normal;filter:url(#ship-cutout);transform:translate(-50%,calc(-110% + var(--ship-progress, 0) * 180svh))}
+@media(max-width:767px){.journey-stage .ship{height:48%;max-width:none}}
+
+/* Existing artwork is temporary until the approved brand images are supplied. */
+.contact{background-image:linear-gradient(90deg,#102d49f5 0%,#102d49de 55%,#102d49aa 100%),url('images/warehouse.webp');background-size:cover;background-position:center}
+.ring-a{background:linear-gradient(#183b5366,#183b5366),url('images/forest-cold.webp') center/cover}
+.ring-b{background:linear-gradient(#183b5326,#183b5326),url('images/forest-warm.webp') center/cover}
+.wood-viewer{display:grid;grid-template-columns:1fr 1.25fr;gap:8%;align-items:center;background:#f8fafb}
+.wood-viewer{scroll-margin-top:78px}
+.viewer-copy h2{font-size:clamp(34px,4vw,56px);line-height:1.3;letter-spacing:-.04em;margin:0 0 24px}
+.viewer-copy p:not(.section-index){max-width:410px;color:#526c7c;line-height:1.9;font-size:14px}
+.viewer-copy .viewer-note{font-size:12px!important}.viewer-copy button:disabled{opacity:.6}.viewer-copy [role=status]{min-height:1.9em}
+.viewer-panel{background:#e6edf0}.viewer-stage{height:400px;display:grid;place-items:center;overflow:hidden}
+.viewer-stage img{max-width:70%;max-height:85%;object-fit:contain;mix-blend-mode:multiply}
+.viewer-stage canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}.viewer-stage canvas:active{cursor:grabbing}
+.viewer-controls{display:flex;justify-content:space-between;align-items:center;padding:0 18px 18px;gap:10px;color:#526c7c;font-size:12px}
+.viewer-controls button{border:1px solid #91aab9;background:white;padding:9px 12px;color:var(--navy)}
+.viewer-stage [hidden],.viewer-controls[hidden],.viewer-copy [hidden]{display:none}
+@media(max-width:767px){.wood-viewer{display:block}.viewer-panel{margin-top:25px}.viewer-stage{height:300px}}
+.wood-viewer.viewer-active{height:220svh;align-items:start}
+.viewer-active .viewer-copy,.viewer-active .viewer-panel{position:sticky;top:110px;align-self:start}
+@media(max-width:767px){.wood-viewer.viewer-active{height:190svh}.viewer-active .viewer-copy{position:relative;top:auto}.viewer-active .viewer-panel{position:sticky;top:85px}}
+@media(prefers-reduced-motion:reduce){.wood-viewer.viewer-active{height:auto}.viewer-active .viewer-copy,.viewer-active .viewer-panel{position:relative;top:auto}}
+
+/* A direct route to the materials stays available throughout the story. */
+.header-catalog{margin-left:auto;margin-right:22px;font-size:12px;font-weight:700;color:#173f5e;white-space:nowrap}
+.header-catalog span{margin-left:4px}
+@media(max-width:1100px){.header-catalog{font-size:11px;margin-right:12px}.header nav{gap:10px}}
+@media(max-width:767px){.header-catalog{margin-left:auto;margin-right:8px;font-size:11px}.hero{height:160svh}}
+@media(prefers-reduced-motion:reduce){.hero{height:auto}}

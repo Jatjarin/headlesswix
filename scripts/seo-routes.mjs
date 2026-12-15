@@ -1,0 +1,62 @@
+import { readFileSync } from 'node:fs';
+const data = name => JSON.parse(readFileSync(new URL('../src/data/' + name + '.json', import.meta.url), 'utf8'));
+export const posts = new Map(data('blog').posts.map(post => [post.id, post]));
+const details = new Map(data('product-details').products.map(item => [item.id, item]));
+export const products = new Map(data('products').products.map(item => [item.id, {...item, ...details.get(item.id)}]));
+export const slugs = new Map();
+export const redirects = new Map();
+const destinations = new Set();
+for (const [group, items] of [['products', products], ['blog', posts]]) {
+  for (const [id,item] of items) {
+    const legacy = group === 'blog' ? item.url.path : decodeURI(new URL(item.url).pathname);
+    const slug = legacy.split('/').pop();
+    if (!/^[\p{L}\p{M}\d_-]+$/u.test(slug)) throw Error('Unexpected slug ' + slug);
+    const path = '/' + group + '/' + slug + '/';
+    if (destinations.has(path.toLowerCase())) throw Error('Duplicate slug ' + slug);
+    destinations.add(path.toLowerCase());
+    slugs.set(group + '/' + id, path);
+    redirects.set('/' + group + '/' + id, path);
+    redirects.set(legacy, path);
+  }
+}
+const oldPages = {
+  '/': ['home2','home5','blank-1'],
+  '/pine/': ['russianpine'],
+  '/pine/cladding/': ['sidings'],
+  '/pine/doors/': ['doors'],
+  '/pine/flooring/': ['floors'],
+  '/pine/osb/': ['osb'],
+  '/pine/moulding/': ['skirting'],
+  '/pine/lumber/': ['timber','timber-1'],
+  '/pine/battens-boards/': ['board-planks','battens'],
+  '/teak/': ['teak-products','teak-parquet','teak-finger-joint','teak-flooring','teak-cladding','teak-poles'],
+  '/contact/': ['contacts','contact-links','line-connecting'],
+  '/products/': ['shop'],
+  '/privacy/': ['privacy-policy'],
+  '/services/': ['business-customer','wholesale','offer'],
+  '/services/#delivery': ['delivery'],
+  '/blog/cca-treated-timber/': ['treatment'],
+  '/catalog/#catalog': ['cca-treat-timber'],
+  '/#dock-btn-2': ['fusedbamboo','bamboodecking','bamboocladding','bambooslats'],
+  '/contact/#locations': ['map']
+};
+for (const [to, paths] of Object.entries(oldPages)) {
+  for (const path of paths) redirects.set('/' + path, to);
+}
+
+export function redirectRules() {
+  return [...redirects].flatMap(([from,to]) => ['', '/'].map(suffix =>
+    encodeURI(from + suffix) + ' ' + encodeURI(to) + ' 301')).join('\n') + '\n';
+}
+export function previewRedirects({ server }) {
+  server.middlewares.use((req,res,next) => {
+    const url = new URL(req.url, 'http://localhost');
+    let path;
+    try { path = decodeURI(url.pathname).replace(/\/$/, ''); } catch { return next(); }
+    const to = redirects.get(path);
+    if (!to) return next();
+    const [target, hash] = to.split('#');
+    res.writeHead(301, { Location: encodeURI(target) + url.search + (hash ? '#' + hash : '') });
+    res.end();
+  });
+}

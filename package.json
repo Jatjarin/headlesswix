@@ -1,0 +1,29 @@
+{
+  "name": "sak-woodworks-headless-development",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "package:droplet": "npm run build && node scripts/check-seo.mjs && node scripts/package-droplet.mjs",
+    "preview": "astro preview",
+    "preview:seo": "vite preview --config scripts/seo-preview.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "astro": "^7.5.0",
+    "gsap": "^3.15.1",
+    "leaflet": "1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "@wix/sdk": "^1.21.5",
+    "tailwindcss": "^4.1.7",
+    "@tailwindcss/vite": "^4.1.7",
+    "@wix/stores": "^1.0.888",
+    "@wix/categories": "^1.0.220",
+    "@wix/ecom": "^1.0.2451",
+    "@wix/redirects": "^1.0.125",
+    "@wix/members": "^1.0.511"
+  }
+}

@@ -1,0 +1,22 @@
+---
+import SiteFonts from '../components/SiteFonts.astro';
+import ActionBand from '../components/ActionBand.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import WholesaleCatalog from '../components/WholesaleCatalog.astro';
+---
+<!doctype html>
+<html lang="th"><head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta name="description" content="แคตตาล็อกราคาไม้สนและไม้สักจาก SAK WoodWorks" /><title>แคตตาล็อกไม้สนและไม้สัก | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" /><link rel="stylesheet" href="/story/catalog.css" /><script src="/story/catalog.js" defer></script>
+</head><body>
+  <a class="skip-link" href="#catalog">ข้ามไปยังรายการสินค้า</a>
+  <SiteHeader current="catalog" />
+  <main><section class="hero"><div class="hero-inner"><div class="hero-copy"><p class="breadcrumb"><a href="/">หน้าหลัก</a><span>/</span>แคตตาล็อก</p><p class="eyebrow">SAK WOODWORKS / WOOD PRICE LIST</p><h1>แคตตาล็อก<br />ไม้สนและไม้สัก<span>.</span></h1><p class="hero-description">เปรียบเทียบขนาดและราคาไม้<br />สำหรับผู้รับเหมา ดีลเลอร์ และงานโครงการ</p><a class="hero-link" href="#catalog">ดูราคาไม้สน <span>↓</span></a> <a class="hero-link catalog-hero-link" href="#teak-catalog">ดูราคาไม้สัก <span>↓</span></a> <a class="hero-link catalog-hero-link" href="/downloads/">ดาวน์โหลดเอกสาร <span>↗</span></a></div><div class="hero-aside"><span>วัสดุสำหรับทุกพื้นที่</span><strong>Live Materials<br />for Life.</strong></div></div></section>
+  <WholesaleCatalog />
+  <ActionBand variant="calculator" />
+  <ActionBand variant="contact" /></main>
+  <SiteFooter />
+</body></html>

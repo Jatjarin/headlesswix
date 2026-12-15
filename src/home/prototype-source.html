@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>ไม้สนรัสเซียนำเข้าและไม้สักไทย ขายปลีกและขายส่ง | SAK WoodWorks</title>
+  <meta name="description" content="เลือกไม้สนรัสเซียและไม้สักไทยสำหรับงานโครงสร้าง พื้น ผนัง และเฟอร์นิเจอร์ ดูขนาด ราคา ตัวอย่างงาน และขอใบเสนอราคาสำหรับโครงการจาก SAK WoodWorks">
+  <link rel="preload" href="/story/images/forest.webp" as="image" fetchpriority="high">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt (Thai), Plus Jakarta Sans (Editorial English), JetBrains Mono (Blueprint Specs & Dev HUD) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Plus Jakarta Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Prompt', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            pine: {
+              50: '#F7F4EE',
+              100: '#EDE4D3',
+              200: '#DECAA8',
+              300: '#CCA977',
+              400: '#BE8F52',
+              500: '#A6753A',
+              800: '#1A2821',
+              900: '#0D1713',
+            },
+            blueprint: {
+              800: '#13263B',
+              900: '#0B1827',
+              950: '#07101B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       SAK WOODWORKS MOTION SYSTEM v1.0 — CENTRAL MOTION TOKENS
+       4 Families: Bird (Move), Orbit (Connect), Pine (Grow), Lotus (Expand)
+       ===================================================================== */
+    :root {
+      --motion-bird-dur: 1.4s;
+      --motion-bird-ease: cubic-bezier(0.37, 0, 0.63, 1);
+      --motion-orbit-dur: 1.8s;
+      --motion-orbit-ease: linear;
+      --motion-pine-dur: 0.85s;
+      --motion-pine-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --motion-lotus-dur: 0.65s;
+      --motion-lotus-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Base & Custom Utilities */
+    body {
+      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
+      background-color: #0D1713;
+      color: #111827;
+      overflow-x: hidden;
+    }
+
+    /* Engineering Blueprint Grid Background */
+    .blueprint-grid {
+      background-color: #0B1827;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    }
+
+    /* Dev Guide Mode Visual Outlines (Toggled via JS) */
+    body.dev-mode .dev-sticky-track {
+      outline: 2px dashed #22d3ee;
+      outline-offset: -4px;
+    }
+    body.dev-mode .dev-layer-badge {
+      display: inline-flex !important;
+    }
+    .dev-layer-badge {
+      display: none;
+    }
+
+    /* Hotspot Pulse Effect */
+    @keyframes hotspotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
+      70% { box-shadow: 0 0 0 14px rgba(234, 179, 8, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+    }
+    .hotspot-pin {
+      animation: hotspotPulse 2.2s infinite;
+    }
+
+    /* Ocean Wake Animation for Scene 3B */
+    @keyframes wakeFlow {
+      0% { stroke-dashoffset: 120; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .wake-stream {
+      stroke-dasharray: 18 14;
+      animation: wakeFlow 1.8s linear infinite;
+    }
+
+    /* Custom Range Input Reset for Scene 2 Interactive Drag */
+    input[type="range"].ring-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    input[type="range"].ring-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: transparent;
+      cursor: ew-resize;
+    }
+
+    /* Hide Scrollbar in Horizontal Tabs on Mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+  <link rel="stylesheet" href="/story/prototype-brand.css">
+  <link rel="stylesheet" href="/story/product-menu.css">
+  <link rel="stylesheet" href="/story/home-projects.css">
+  <link rel="stylesheet" href="/story/social-links.css">
+  <script src="/story/product-menu.js" defer></script>
+  <script type="module" src="/i18n/language.js"></script>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="ship-photo-cutout" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2 -2 -2 6 -0.2" /></filter></svg>
+
+  <!-- =====================================================================
+       0. STICKY UTILITY HEADER (DUAL-TRACK UX: ZERO FRICTION FOR OLD USERS)
+       ===================================================================== -->
+  <!-- HOME_HEADER -->
+
+  <!-- =====================================================================
+       FLOATING CHAPTER DOTS (RIGHT) & CIRCULAR SCROLL PROGRESS (BOTTOM-RIGHT)
+       ===================================================================== -->
+  <aside class="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-3 bg-slate-950/55 backdrop-blur-md border border-white/10 p-2.5 rounded-full">
+    <a href="#scene-origin" data-dot="1" class="chapter-dot w-2.5 h-2.5 rounded-full bg-amber-400 ring-4 ring-amber-400/25 transition-all" title="01 ต้นกำเนิดป่าสนรัสเซีย"></a>
+    <a href="#scene-fiber" data-dot="2" class="chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/70 transition-all" title="02 เปรียบเทียบวงปีไม้"></a>
+    <a href="#scene-journey" data-dot="3" class="chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/70 transition-all" title="03 เส้นทาง 75 วัน"></a>
+    <a href="#scene-warehouse" data-dot="4" class="chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/70 transition-all" title="04 โกดัง 4 เดก & ห้องตัวอย่าง"></a>
+    <a href="#scene-scale" data-dot="5" class="chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/70 transition-all" title="05 สเกลโรงงาน & 200+ สาขา"></a>
+  </aside>
+
+  <!-- Bottom-Right Scroll Progress Ring (Inspired by Video 2) -->
+  <div class="story-progress fixed left-4 z-40 pointer-events-none">
+    <div class="w-16 h-16 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 shadow-xl flex items-center justify-center relative">
+      <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+        <circle cx="28" cy="28" r="23" stroke="rgba(255,255,255,0.12)" stroke-width="3" fill="none"></circle>
+        <circle id="progress-ring-circle" cx="28" cy="28" r="23" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="144.5" stroke-dashoffset="144.5"></circle>
+      </svg>
+      <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <span id="progress-scene-num" class="text-[11px] font-mono font-bold text-white leading-none">01/04</span>
+        <span id="progress-pct" class="text-[9px] font-mono text-amber-300 mt-0.5">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LIVE JUNIOR DEVELOPER HUD OVERLAY (VISIBLE WHEN DEV GUIDE = ON)
+       ===================================================================== -->
+  <div id="dev-hud" class="hidden fixed left-4 bottom-4 z-50 w-[330px] sm:w-[375px] bg-slate-950/95 backdrop-blur-xl border-2 border-cyan-400/70 rounded-2xl p-4 text-slate-100 shadow-2xl font-mono text-xs">
+    <div class="flex items-center justify-between border-b border-cyan-500/30 pb-2 mb-2.5">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+        <span class="font-bold text-cyan-300">🛠️ DEV INSPECTOR (LIVE)</span>
+      </div>
+      <button onclick="toggleDevMode()" class="text-slate-400 hover:text-white px-1.5 py-0.5 rounded bg-white/5">✕ ปิด</button>
+    </div>
+    <div class="grid grid-cols-2 gap-2 mb-2.5">
+      <div class="bg-slate-900/90 border border-white/10 rounded-xl p-2">
+        <div class="text-[10px] text-slate-400">ACTIVE SCENE</div>
+        <div id="hud-scene" class="text-cyan-300 font-bold text-xs truncate">Scene 1: Origin</div>
+      </div>
+      <div class="bg-slate-900/90 border border-white/10 rounded-xl p-2">
+        <div class="text-[10px] text-slate-400">SCENE PROGRESS (0→1)</div>
+        <div id="hud-progress" class="text-amber-300 font-bold text-sm">0.00</div>
+      </div>
+    </div>
+    <div class="bg-slate-900/90 border border-white/10 rounded-xl p-2.5 mb-2.5">
+      <div class="text-[10px] text-slate-400 mb-1">CSS TRANSFORM ที่ทำงานอยู่:</div>
+      <div id="hud-transform" class="text-[11px] text-emerald-300 break-all leading-relaxed">scale(1.00) translateY(0px)</div>
+    </div>
+    <div id="hud-tip" class="font-sans text-xs text-slate-200 bg-cyan-950/60 border border-cyan-400/30 rounded-xl p-2.5 leading-relaxed mb-3">
+      💡 <b>หลักการฉากที่ 1:</b> ซ้อนรูป `.webp` 3 ชั้นในกรอบ `position: sticky; height: 100vh` เมื่อผู้ใช้ไถเมาส์ ให้ขยาย `scale()` ของชั้นป่ามุมสูง → เปิดชั้นกองซุง → ซูมเข้าหน้าตัดวงปีไม้
+    </div>
+    <button onclick="openDevDeckModal()" class="w-full py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-sans font-bold text-xs transition">
+      📘 เปิดสไลด์คู่มือสอน Dev มือใหม่ (ครบ 5 สเต็ป)
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       SCENE 1: ARCTIC FOREST AERIAL -> TIMBER LOG STACK -> 120-YR RINGS
+       Sticky Track Height: 300vh | Viewport: 100vh
+       ===================================================================== -->
+  <section id="scene-origin" class="dev-sticky-track relative h-[300vh] bg-pine-900">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+
+      <!-- Dev Layer Tag -->
+      <div class="dev-layer-badge absolute top-20 left-4 z-40 px-3 py-1 rounded-lg bg-cyan-950/90 border border-cyan-400 text-cyan-300 font-mono text-[11px]">
+        SCENE 1 STICKY (height: 300vh) • 3-Layer Mist Zoom (.webp + CSS scale)
+      </div>
+
+      <!-- LAYER 1A: Aerial Russian Snow-Covered Pine Forest Panorama -->
+      <div id="s1-layer-forest" class="absolute inset-0 w-full h-full will-change-transform origin-center">
+        <svg class="w-full h-full object-cover" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="arcticSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E3545"/>
+              <stop offset="28%" stop-color="#4B6B7E"/>
+              <stop offset="52%" stop-color="#E8CFA8"/>
+              <stop offset="100%" stop-color="#DCE6EC"/>
+            </linearGradient>
+            <linearGradient id="snowGround" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E8F0F5"/>
+              <stop offset="100%" stop-color="#BFD0DC"/>
+            </linearGradient>
+            <radialGradient id="arcticSun" cx="50%" cy="32%" r="38%">
+              <stop offset="0%" stop-color="#FFF4D6" stop-opacity="0.95"/>
+              <stop offset="45%" stop-color="#F6C987" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#F6C987" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Sky & Golden Horizon -->
+          <rect width="1600" height="900" fill="url(#arcticSky)"/>
+          <rect width="1600" height="900" fill="url(#arcticSun)"/>
+          <!-- Distant Snowy Mountains -->
+          <path d="M0 330 L220 265 L450 315 L710 250 L980 310 L1270 255 L1600 320 L1600 900 L0 900 Z" fill="#D7E3EC"/>
+          <rect y="320" width="1600" height="580" fill="url(#snowGround)"/>
+          <!-- Straight Arctic Forest Highway down Center Spine -->
+          <polygon points="788,325 812,325 930,900 670,900" fill="#3B4954"/>
+          <polygon points="798,325 802,325 814,900 786,900" fill="#CBD5E1" opacity="0.45"/>
+          <!-- Dense Snow-Covered Scots Pine Forest Left & Right -->
+          <g id="svg-forest-trees">
+            <!-- Distant Row -->
+            <path d="M40,380 L65,315 L90,380 Z M100,390 L130,310 L160,390 Z M175,385 L205,318 L235,385 Z M255,392 L285,315 L315,392 Z M330,388 L360,312 L390,388 Z M410,395 L442,320 L474,395 Z M500,390 L530,318 L560,390 Z M585,395 L615,322 L645,395 Z M665,392 L695,325 L725,392 Z" fill="#233934"/>
+            <path d="M875,392 L905,325 L935,392 Z M955,395 L985,322 L1015,395 Z M1040,390 L1070,318 L1100,390 Z M1125,395 L1158,320 L1190,395 Z M1210,388 L1240,312 L1270,388 Z M1290,392 L1320,315 L1350,392 Z M1370,385 L1400,318 L1430,385 Z M1445,390 L1475,310 L1505,390 Z M1515,380 L1545,315 L1575,380 Z" fill="#233934"/>
+            <!-- Midground Snow-Dusted Conifers Left -->
+            <g fill="#1A2F2A" stroke="#E6F0F6" stroke-width="2.5" stroke-linejoin="round">
+              <polygon points="70,540 120,390 170,540"/>
+              <polygon points="160,575 215,410 270,575"/>
+              <polygon points="260,555 315,395 370,555"/>
+              <polygon points="365,595 425,420 485,595"/>
+              <polygon points="480,570 540,405 600,570"/>
+              <polygon points="580,615 640,435 700,615"/>
+              <!-- Foreground Left -->
+              <polygon points="20,820 105,540 190,820"/>
+              <polygon points="155,860 245,565 335,860"/>
+              <polygon points="305,835 395,550 485,835"/>
+              <polygon points="455,880 555,585 655,880"/>
+            </g>
+            <!-- Midground Snow-Dusted Conifers Right -->
+            <g fill="#1A2F2A" stroke="#E6F0F6" stroke-width="2.5" stroke-linejoin="round">
+              <polygon points="900,615 960,435 1020,615"/>
+              <polygon points="1000,570 1060,405 1120,570"/>
+              <polygon points="1115,595 1175,420 1235,595"/>
+              <polygon points="1230,555 1285,395 1340,555"/>
+              <polygon points="1330,575 1385,410 1440,575"/>
+              <polygon points="1430,540 1480,390 1530,540"/>
+              <!-- Foreground Right -->
+              <polygon points="945,880 1045,585 1145,880"/>
+              <polygon points="1115,835 1205,550 1295,835"/>
+              <polygon points="1265,860 1355,565 1445,860"/>
+              <polygon points="1410,820 1495,540 1580,820"/>
+            </g>
+          </g>
+          <!-- Atmospheric Vignette -->
+          <rect width="1600" height="900" fill="url(#arcticSky)" opacity="0.14"/>
+        </svg>
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/20 to-slate-950/65"></div>
+      </div>
+
+      <!-- LAYER 1B: Harvested Timber Log Stack in Arctic Snow (Appears at 35% - 75% scroll) -->
+      <div id="s1-layer-logs" class="absolute inset-0 w-full h-full flex items-center justify-center opacity-0 pointer-events-none will-change-transform">
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-800/80 to-slate-950/95"></div>
+        <!-- Stacked Snow-Covered Pine Logs Illustration -->
+        <svg class="relative w-full h-full max-w-6xl" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet">
+          <!-- Snow Floor -->
+          <ellipse cx="600" cy="610" rx="560" ry="70" fill="#E2ECF3" opacity="0.9"/>
+          <!-- Surrounding Log Ends Pyramid -->
+          <g stroke="#4A2E16" stroke-width="10">
+            <!-- Bottom Row -->
+            <circle cx="250" cy="535" r="82" fill="#D5A269"/>
+            <circle cx="420" cy="535" r="85" fill="#DDA96E"/>
+            <circle cx="780" cy="535" r="85" fill="#D5A269"/>
+            <circle cx="950" cy="535" r="82" fill="#CFA068"/>
+            <!-- Mid Row -->
+            <circle cx="335" cy="405" r="80" fill="#DFAD74"/>
+            <circle cx="865" cy="405" r="80" fill="#D9A66C"/>
+            <!-- Top Row -->
+            <circle cx="445" cy="275" r="76" fill="#E3B37B"/>
+            <circle cx="755" cy="275" r="76" fill="#DEB078"/>
+            <circle cx="600" cy="215" r="74" fill="#E6B882"/>
+          </g>
+          <!-- Subtle Ring Hints & Snow Caps on Surrounding Logs -->
+          <g fill="none" stroke="#9C6B3B" stroke-width="1.6" opacity="0.55">
+            <circle cx="250" cy="535" r="55"/><circle cx="250" cy="535" r="32"/>
+            <circle cx="420" cy="535" r="58"/><circle cx="420" cy="535" r="34"/>
+            <circle cx="780" cy="535" r="58"/><circle cx="780" cy="535" r="34"/>
+            <circle cx="950" cy="535" r="55"/><circle cx="950" cy="535" r="32"/>
+            <circle cx="335" cy="405" r="52"/><circle cx="335" cy="405" r="28"/>
+            <circle cx="865" cy="405" r="52"/><circle cx="865" cy="405" r="28"/>
+            <circle cx="445" cy="275" r="48"/><circle cx="755" cy="275" r="48"/><circle cx="600" cy="215" r="46"/>
+          </g>
+          <!-- Fresh White Snow Caps on Top of Logs -->
+          <g fill="#F4F8FB">
+            <path d="M375,245 Q445,180 515,245 Q445,222 375,245 Z"/>
+            <path d="M685,245 Q755,180 825,245 Q755,222 685,245 Z"/>
+            <path d="M530,185 Q600,122 670,185 Q600,162 530,185 Z"/>
+            <path d="M260,375 Q335,310 410,375 Q335,352 260,375 Z"/>
+            <path d="M790,375 Q865,310 940,375 Q865,352 790,375 Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- LAYER 1C: Macro 120-Year Hero Scots Pine Cross-Section (Zooms to fill center at 60%-100%) -->
+      <div id="s1-layer-macro-ring" class="relative z-20 flex items-center justify-center opacity-0 pointer-events-none will-change-transform">
+        <canvas id="hero-ring-canvas" width="560" height="560" class="w-[290px] h-[290px] sm:w-[430px] sm:h-[430px] drop-shadow-[0_25px_60px_rgba(0,0,0,0.75)]"></canvas>
+      </div>
+
+      <!-- Soft Arctic Mist Cloud Overlay (Bridges Zoom Stages Smoothly) -->
+      <div id="s1-mist" class="absolute inset-0 bg-white pointer-events-none opacity-0 z-25"></div>
+
+      <!-- Gentle Snowfall Particle Canvas -->
+      <canvas id="snow-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-30"></canvas>
+
+      <!-- STAGE 1 TEXT: Opening Aerial Forest Headline -->
+      <div id="s1-text-1" class="absolute inset-x-4 z-30 text-center max-w-4xl mx-auto pointer-events-none transition-opacity">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-200 text-xs font-mono uppercase tracking-widest mb-4">
+          <span>❄️</span>
+          <span data-i18n="s1_badge">ARCTIC NORTHERN CONIFER • VOLOGDA, RUSSIA</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold text-white tracking-tight drop-shadow-lg leading-tight">
+          Live Materials for Life
+        </h1>
+        <p class="mt-4 text-base sm:text-xl text-slate-100/95 max-w-2xl mx-auto font-light leading-relaxed" data-i18n="s1_sub1">
+          จากป่าสนหิมะขั้วโลกเหนือแห่งรัสเซีย รากเหง้าความแกร่งของไม้สนโตช้า 80–150 ปี ที่ธรรมชาติสร้างขึ้นเพื่ออยู่คู่สถาปัตยกรรมชั่วลูกชั่วหลาน
+        </p>
+        <div class="mt-10 inline-flex flex-col items-center gap-2 text-white/80 text-xs font-mono">
+          <div class="w-6 h-10 rounded-full border-2 border-white/50 flex justify-center p-1">
+            <div class="w-1.5 h-2.5 rounded-full bg-amber-300 animate-bounce"></div>
+          </div>
+          <span data-i18n="scroll_hint">ไถเมาส์ลงเพื่อซูมเข้าสู่แก่นไม้ (SCROLL TO ZOOM)</span>
+        </div>
+      </div>
+
+      <!-- STAGE 2 TEXT: Timber Log Stacks Caption -->
+      <div id="s1-text-2" class="absolute bottom-12 inset-x-4 z-30 text-center max-w-2xl mx-auto opacity-0 pointer-events-none">
+        <div class="bg-slate-950/75 backdrop-blur-xl border border-white/15 rounded-2xl px-6 py-4 shadow-2xl">
+          <div class="text-amber-300 font-mono text-xs uppercase tracking-widest mb-1">VOLOGDA • ARKHANGELSK • KARELIYA • MURMANSK</div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white" data-i18n="s1_stage2_title">คัดเฉพาะไม้สนเขตหนาวจัดระดับอาร์กติก</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="s1_stage2_desc">
+            Scots Pine และ Norway Spruce ที่เติบโตฝ่าอุณหภูมิติดลบยาวนานนับศตวรรษ ก่อนเข้าสู่การซูมพิสูจน์ระดับวงปี
+          </p>
+        </div>
+      </div>
+
+      <!-- STAGE 3 TEXT: Macro Rings Reveal -->
+      <div id="s1-text-3" class="absolute bottom-10 inset-x-4 z-30 text-center max-w-xl mx-auto opacity-0 pointer-events-none">
+        <div class="bg-slate-950/85 backdrop-blur-xl border border-amber-400/40 rounded-2xl px-6 py-3.5 shadow-2xl">
+          <span class="text-amber-300 font-mono text-xs font-bold" data-i18n="s1_stage3_label">120+ TIGHT ANNUAL RINGS • วงปีอัดแน่นดุจวิศวกรรมธรรมชาติ</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 2: FIBER SCIENCE — SLIDE-UP SPLIT LOG COMPARISON
+       Left: Northern Conifer (80-150 Yrs) | Right slides UP: NZ Conifer (20-30 Yrs)
+       Sticky Track Height: 250vh
+       ===================================================================== -->
+  <section id="scene-fiber" class="dev-sticky-track relative h-[250vh] bg-slate-950">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
+
+      <!-- Dev Layer Tag -->
+      <div class="dev-layer-badge absolute top-20 left-4 z-40 px-3 py-1 rounded-lg bg-cyan-950/90 border border-cyan-400 text-cyan-300 font-mono text-[11px]">
+        SCENE 2 STICKY (height: 250vh) • Fixed split background + sliding comparison cards
+      </div>
+
+      <!-- SPLIT BLURRED CLIMATE BACKGROUNDS -->
+      <div class="absolute inset-0 flex">
+        <!-- Left Backdrop: Blurred Arctic Snow Pine Forest -->
+        <div class="w-full h-full relative overflow-hidden" style="background: radial-gradient(circle at 30% 40%, #37515F 0%, #172730 60%, #0D171D 100%);">
+          <div class="absolute -top-16 -left-16 w-96 h-96 rounded-full bg-sky-200/15 blur-3xl"></div>
+          <div class="absolute bottom-10 left-1/4 w-80 h-80 rounded-full bg-slate-200/10 blur-3xl"></div>
+        </div>
+      </div>
+
+      <!-- Fixed right backdrop -->
+      <div id="s2-right-backdrop" class="absolute inset-0 pointer-events-none" style="clip-path: inset(0 0 0 50%); background: radial-gradient(circle at 72% 38%, #4F6F3A 0%, #263B1D 62%, #142010 100%);">
+        <div class="absolute top-12 right-16 w-96 h-96 rounded-full bg-amber-300/20 blur-3xl"></div>
+        <div class="absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-lime-400/15 blur-3xl"></div>
+      </div>
+
+      <!-- TOP HEADING -->
+      <div class="relative z-20 pt-20 sm:pt-24 px-4 text-center max-w-4xl mx-auto">
+        <div class="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-amber-300 mb-1.5" data-i18n="s2_kicker">
+          02 / FIBER DENSITY SCIENCE — พิสูจน์ความต่างระดับเส้นใย
+        </div>
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight" data-i18n="s2_title">
+          สายพันธุ์เดียวกัน... แต่ความเหนียวแกร่งต่างกันคนละขั้ว
+        </h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-200/90 max-w-2xl mx-auto leading-relaxed" data-i18n="s2_subtitle">
+          ต้นสนอาร์กติกค่อยๆ ดูดซึมสารอาหารอย่างช้าๆ สม่ำเสมอฝ่าความหนาวเหน็บ ไม่เร่งโต เส้นใยจึงสานตัวอัดแน่นกว่าไม้สนที่เร่งปลูกในเขตอบอุ่นอย่างเทียบไม่ติด
+        </p>
+      </div>
+
+      <!-- CENTER STAGE: SPLIT LOG CROSS-SECTION + INFOGRAPHIC CARDS -->
+      <div class="relative z-20 flex-1 flex items-center justify-center px-4">
+        <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-6">
+
+          <!-- LEFT INFOGRAPHIC CARD: Northern Conifer Pros -->
+          <div id="s2-card-left" class="lg:col-span-4 order-2 lg:order-1 bg-slate-950/75 backdrop-blur-xl border border-emerald-400/35 rounded-2xl p-4 sm:p-5 text-white shadow-2xl">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono font-bold">✓ NORTHERN CONIFER</span>
+              <span class="text-xs font-mono text-amber-300 font-bold">80–150 YEARS</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2" data-i18n="s2_left_title">ไม้สนเขตหนาวขั้วโลกเหนือ (รัสเซีย)</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-i18n="s2_l1">ดูดซึมสารอาหารช้าและสม่ำเสมอ ไม่เร่งโต</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-i18n="s2_l2">วงปีถี่จัด เส้นใยเหนียว แน่น แข็งแกร่งแต่ยืดหยุ่น</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-i18n="s2_l3">เหมาะที่สุด: งานโครงสร้างและภายนอก (Structure & Exterior)</span></li>
+            </ul>
+          </div>
+
+          <!-- CENTER LOG SPLIT COMPARATOR -->
+          <div class="lg:col-span-4 order-1 lg:order-2 flex flex-col items-center justify-center">
+            <div id="ring-compare-box" class="relative w-[240px] h-[240px] sm:w-[320px] sm:h-[320px] select-none">
+              <!-- Base Left Log: Dense 120-Year Northern Conifer -->
+              <canvas id="compare-arctic-canvas" width="440" height="440" class="absolute inset-0 w-full h-full drop-shadow-2xl"></canvas>
+
+              <!-- Right log with manual comparison slider -->
+              <div id="s2-nz-log-wrapper" class="absolute inset-0 w-full h-full" style="clip-path: inset(0 0 0 50%);">
+                <canvas id="compare-nz-canvas" width="440" height="440" class="w-full h-full drop-shadow-2xl"></canvas>
+              </div>
+
+              <!-- Vertical Split Divider Line & Drag Handle -->
+              <div id="s2-divider-line" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)] pointer-events-none" style="left: 50%;">
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-slate-950 shadow-xl flex items-center justify-center font-mono text-xs font-bold border-2 border-amber-400">
+                  ⇄
+                </div>
+              </div>
+
+              <!-- Interactive Range Input Overlay for Manual Dragging -->
+              <input id="ring-drag-input" type="range" min="15" max="85" value="50" aria-label="ลากเปรียบเทียบวงปีไม้" class="ring-slider absolute inset-0 w-full h-full z-30 opacity-0 cursor-ew-resize" oninput="handleManualRingSplit(this.value)" />
+            </div>
+            <div id="s2-drag-caption" class="mt-2 text-[11px] font-mono text-amber-200/90 bg-slate-950/60 px-3 py-1 rounded-full border border-white/10">
+              ⇄ ลากเส้นแบ่งซ้าย-ขวา เพื่อเทียบความถี่วงปีไม้จริง
+            </div>
+          </div>
+
+          <!-- RIGHT INFOGRAPHIC CARD: Warm-Climate Fast-Grown Conifer Cons -->
+          <div id="s2-card-right" class="lg:col-span-4 order-3 bg-slate-950/75 backdrop-blur-xl border border-rose-400/30 rounded-2xl p-4 sm:p-5 text-white shadow-2xl">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[11px] font-mono font-bold">✕ PLANTATION PINE</span>
+              <span class="text-xs font-mono text-slate-300 font-bold">20–30 YEARS</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2" data-i18n="s2_right_title">ไม้สนปลูกเร่งโตเขตอบอุ่น (เช่น นิวซีแลนด์)</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span data-i18n="s2_r1">เร่งโตในอากาศอุ่น วงปีกว้างและห่าง</span></li>
+              <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span data-i18n="s2_r2">เนื้อไม้นิ่มและพรุน (Soft & Porous) อายุใช้งานสั้นกว่า</span></li>
+              <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span data-i18n="s2_r3">เหมาะสำหรับ: งานชั่วคราวและลังไม้ (Temporary & Packaging)</span></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Scroll Cue -->
+      <div class="relative z-20 pb-4 text-center text-[11px] font-mono text-slate-300/80">
+        ↓ ไถลงต่อเพื่อติดตามเส้นทางขนส่ง 75 วัน จากขั้วโลกเหนือสู่ไทย
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 3: 75-DAY ARCTIC-TO-THAILAND JOURNEY (FULL-SCREEN TOP-TO-BOTTOM)
+       Phase 3A: Snowy Railway + Train moves TOP -> BOTTOM (+9,000 km)
+       Phase 3B: Deep Ocean + FCL Container Ship moves TOP -> BOTTOM (+7,232 km)
+       Sticky Track Height: 300vh
+       ===================================================================== -->
+  <section id="scene-journey" class="dev-sticky-track relative h-[300vh] bg-slate-100">
+    <div class="sticky top-0 h-screen w-full overflow-hidden">
+
+      <!-- Dev Layer Tag -->
+      <div class="dev-layer-badge absolute top-20 left-4 z-40 px-3 py-1 rounded-lg bg-cyan-950/90 border border-cyan-400 text-cyan-300 font-mono text-[11px]">
+        SCENE 3 STICKY (height: 300vh) • Top-to-Bottom Vector Motion (North → South)
+      </div>
+
+      <!-- ===============================================================
+           PHASE 3A: FULL-SCREEN SNOWY ARCTIC RAILWAY (0.00 -> 0.52)
+           =============================================================== -->
+      <div id="s3-rail-scene" class="absolute inset-0 w-full h-full bg-slate-50 overflow-hidden">
+        <!-- Subtle Snow Terrain & Pine Shadows -->
+        <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <rect width="1600" height="900" fill="#F4F7FA"/>
+          <!-- Soft Snow Drifts -->
+          <path d="M0,180 Q380,240 720,150 L720,900 L0,900 Z" fill="#EBF1F6"/>
+          <path d="M1600,260 Q1200,190 880,270 L880,900 L1600,900 Z" fill="#EBF1F6"/>
+          <!-- Top-down Snow-Dusted Pine Tree Crowns Left & Right -->
+          <g fill="#2C423B" opacity="0.16">
+            <circle cx="130" cy="160" r="52"/><circle cx="210" cy="390" r="38"/><circle cx="110" cy="680" r="60"/>
+            <circle cx="310" cy="760" r="42"/><circle cx="290" cy="130" r="34"/>
+            <circle cx="1460" cy="200" r="56"/><circle cx="1350" cy="480" r="40"/><circle cx="1480" cy="730" r="64"/>
+            <circle cx="1270" cy="150" r="36"/><circle cx="1290" cy="780" r="45"/>
+          </g>
+          <!-- Center Vertical Railway Ballast & Sleepers -->
+          <rect x="748" y="0" width="104" height="900" fill="#DCE4EC"/>
+          <g stroke="#7C6552" stroke-width="6">
+            <line x1="760" y1="30" x2="840" y2="30"/><line x1="760" y1="70" x2="840" y2="70"/><line x1="760" y1="110" x2="840" y2="110"/>
+            <line x1="760" y1="150" x2="840" y2="150"/><line x1="760" y1="190" x2="840" y2="190"/><line x1="760" y1="230" x2="840" y2="230"/>
+            <line x1="760" y1="270" x2="840" y2="270"/><line x1="760" y1="310" x2="840" y2="310"/><line x1="760" y1="350" x2="840" y2="350"/>
+            <line x1="760" y1="390" x2="840" y2="390"/><line x1="760" y1="430" x2="840" y2="430"/><line x1="760" y1="470" x2="840" y2="470"/>
+            <line x1="760" y1="510" x2="840" y2="510"/><line x1="760" y1="550" x2="840" y2="550"/><line x1="760" y1="590" x2="840" y2="590"/>
+            <line x1="760" y1="630" x2="840" y2="630"/><line x1="760" y1="670" x2="840" y2="670"/><line x1="760" y1="710" x2="840" y2="710"/>
+            <line x1="760" y1="750" x2="840" y2="750"/><line x1="760" y1="790" x2="840" y2="790"/><line x1="760" y1="830" x2="840" y2="830"/>
+            <line x1="760" y1="870" x2="840" y2="870"/>
+          </g>
+          <!-- Twin Steel Rails -->
+          <line x1="774" y1="0" x2="774" y2="900" stroke="#334155" stroke-width="5"/>
+          <line x1="826" y1="0" x2="826" y2="900" stroke="#334155" stroke-width="5"/>
+        </svg>
+
+        <!-- MOVING 90-DEGREE TOP-DOWN FREIGHT TRAIN (MOVES TOP -> BOTTOM) -->
+        <div id="s3-train-vehicle" class="absolute left-1/2 -translate-x-1/2 top-0 w-24 sm:w-28 pointer-events-none will-change-transform" style="transform: translate(-50%, -420px);">
+          <div class="dev-layer-badge mb-1 px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 font-mono text-[9px] whitespace-nowrap">train_topdown.webp</div>
+          <svg viewBox="0 0 120 520" class="w-full h-auto drop-shadow-[0_18px_24px_rgba(15,23,42,0.28)]">
+            <!-- Flatbed Car 3 (Top): Wrapped S4S Timber Bundles -->
+            <rect x="24" y="10" width="72" height="135" rx="6" fill="#334155"/>
+            <rect x="30" y="18" width="60" height="56" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+            <text x="60" y="50" text-anchor="middle" font-size="11" font-family="monospace" font-weight="bold" fill="#0F172A">SAK S4S</text>
+            <rect x="30" y="80" width="60" height="56" rx="3" fill="#E6BE8A" stroke="#B48349" stroke-width="2"/>
+            <line x1="30" y1="98" x2="90" y2="98" stroke="#1E293B" stroke-width="2.5"/>
+            <line x1="30" y1="118" x2="90" y2="118" stroke="#1E293B" stroke-width="2.5"/>
+            <!-- Coupler -->
+            <rect x="54" y="145" width="12" height="14" fill="#1E293B"/>
+            <!-- Flatbed Car 2 (Middle): FCL Container -->
+            <rect x="24" y="159" width="72" height="145" rx="6" fill="#1E3A5F"/>
+            <line x1="34" y1="168" x2="34" y2="296" stroke="#3B82F6" stroke-width="2" opacity="0.45"/>
+            <line x1="60" y1="168" x2="60" y2="296" stroke="#3B82F6" stroke-width="2" opacity="0.45"/>
+            <line x1="86" y1="168" x2="86" y2="296" stroke="#3B82F6" stroke-width="2" opacity="0.45"/>
+            <text x="60" y="236" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="bold" fill="#FBBF24">SAK FCL</text>
+            <!-- Coupler -->
+            <rect x="54" y="304" width="12" height="14" fill="#1E293B"/>
+            <!-- Heavy Arctic Locomotive (Bottom Nose Pointing SOUTH / DOWN!) -->
+            <path d="M22,318 L98,318 L98,468 Q98,505 60,512 Q22,505 22,468 Z" fill="#1E293B"/>
+            <rect x="30" y="334" width="60" height="82" rx="6" fill="#334155"/>
+            <circle cx="60" cy="358" r="13" fill="#0F172A" stroke="#64748B" stroke-width="3"/>
+            <circle cx="60" cy="392" r="13" fill="#0F172A" stroke="#64748B" stroke-width="3"/>
+            <!-- Amber Stripe & Cab Windshield Facing Down -->
+            <rect x="22" y="432" width="76" height="12" fill="#F59E0B"/>
+            <path d="M32,462 L88,462 L82,484 L38,484 Z" fill="#38BDF8" opacity="0.85"/>
+            <!-- Headlights Glowing South -->
+            <circle cx="42" cy="502" r="4" fill="#FEF08A"/>
+            <circle cx="78" cy="502" r="4" fill="#FEF08A"/>
+          </svg>
+        </div>
+
+        <!-- PHASE 3A EDITORIAL COPY (LEFT & RIGHT OF CENTER SPINE) -->
+        <div id="s3-rail-copy" class="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-12 items-center pointer-events-none">
+          <!-- Left Editorial Explanation -->
+          <div class="md:col-span-5 bg-white/85 md:bg-transparent backdrop-blur-md md:backdrop-blur-none p-4 md:p-0 rounded-2xl border border-slate-200/80 md:border-none shadow-lg md:shadow-none mt-16 md:mt-0">
+            <div class="text-xs font-mono font-bold uppercase tracking-widest text-amber-700 mb-2">
+              03A • PREPARATION & ARCTIC RAILWAY
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-display font-extrabold text-slate-900 tracking-tight leading-tight">
+              Vologda →<br/>Vladivostok
+            </h2>
+            <p class="mt-3 text-xs sm:text-base text-slate-700 leading-relaxed" data-i18n="s3_rail_desc">
+              อบแห้งมาตรฐานอุตสาหกรรม (Vologda Plants 1 & 2) และไสเรียบสำเร็จ (S4S / Profile) ตัดเศษไม้สูญเสียออกตั้งแต่ต้นทาง ปลอดสารเคมี คุณจึงได้รับเนื้อไม้ที่พร้อมใช้งานจริงเต็ม 100%
+            </p>
+          </div>
+          <!-- Center Spine Spacer -->
+          <div class="hidden md:block md:col-span-2"></div>
+          <!-- Right Distance Metrics -->
+          <div class="md:col-span-5 md:text-right bg-white/85 md:bg-transparent backdrop-blur-md md:backdrop-blur-none p-4 md:p-0 rounded-2xl border border-slate-200/80 md:border-none shadow-lg md:shadow-none mb-8 md:mb-0">
+            <div class="text-4xl sm:text-6xl font-display font-extrabold text-slate-900 tracking-tight">+9,000 km</div>
+            <div class="text-sm sm:text-lg font-semibold text-slate-600 mt-1" data-i18n="s3_rail_sub">ขนส่งทางรางข้ามพรมแดนรัสเซีย (By Land)</div>
+            <div class="mt-3 inline-flex flex-wrap md:justify-end gap-2">
+              <span class="px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-mono font-semibold">100% Usable S4S</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-semibold">Chemical-Free Kiln Dried</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           PHASE 3B: FULL-SCREEN DEEP OCEAN MARITIME FCL (0.48 -> 1.00)
+           =============================================================== -->
+      <div id="s3-sea-scene" class="absolute inset-0 w-full h-full overflow-hidden opacity-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, #0F3558 0%, #082038 60%, #041222 100%);">
+        <!-- Ocean Swell Lines & Center Ship Wake -->
+        <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <g stroke="rgba(125, 211, 252, 0.1)" stroke-width="1.5" fill="none">
+            <path d="M80,180 Q240,165 400,180 T720,180"/>
+            <path d="M950,280 Q1120,265 1280,280 T1550,280"/>
+            <path d="M120,620 Q280,605 440,620 T700,620"/>
+            <path d="M940,710 Q1100,695 1260,710 T1520,710"/>
+          </g>
+          <!-- Center Vertical Navigation Wake Line (North -> South) -->
+          <line x1="800" y1="0" x2="800" y2="900" stroke="rgba(56, 189, 248, 0.22)" stroke-width="2" stroke-dasharray="10 10"/>
+        </svg>
+
+        <!-- MOVING 90-DEGREE TOP-DOWN FCL CONTAINER SHIP (BOW POINTING DOWN/SOUTH!) -->
+        <div id="s3-ship-vehicle" class="absolute left-1/2 -translate-x-1/2 top-0 w-40 sm:w-52 pointer-events-none will-change-transform" style="transform: translate(-50%, -520px);">
+          <div class="dev-layer-badge mb-1 px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 font-mono text-[9px] whitespace-nowrap">fcl_ship_topdown.webp</div>
+          <svg viewBox="0 0 220 560" class="w-full h-auto drop-shadow-[0_28px_38px_rgba(0,0,0,0.65)]">
+            <!-- White Ocean Foam Wake Trailing Behind (Above Stern) & Splitting at Bow (Bottom) -->
+            <path d="M110,535 L35,340 M110,535 L185,340" stroke="rgba(224,242,254,0.55)" stroke-width="6" stroke-linecap="round" fill="none" class="wake-stream"/>
+            <path d="M80,25 L70,0 M140,25 L150,0 M110,20 L110,0" stroke="rgba(224,242,254,0.45)" stroke-width="5" stroke-linecap="round" class="wake-stream"/>
+            <!-- Ship Hull (Pointed Bow at Bottom Facing South toward Laem Chabang!) -->
+            <path d="M56,30 L164,30 L168,405 Q168,485 110,535 Q52,485 52,405 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+            <!-- Red Plimsoll Inner Deck Rim -->
+            <path d="M62,38 L158,38 L161,402 Q161,475 110,520 Q59,475 59,402 Z" fill="#7F1D1D"/>
+            <!-- Bridge Superstructure near Stern (Top) -->
+            <rect x="64" y="52" width="92" height="38" rx="4" fill="#F8FAFC"/>
+            <rect x="84" y="60" width="52" height="14" rx="2" fill="#0F172A"/>
+            <!-- Neat FCL Container Bays -->
+            <!-- Row 1 -->
+            <rect x="68" y="102" width="40" height="72" rx="2" fill="#D97706"/>
+            <rect x="112" y="102" width="40" height="72" rx="2" fill="#0284C7"/>
+            <!-- Row 2 (SAK FCL Highlight) -->
+            <rect x="68" y="180" width="40" height="72" rx="2" fill="#F59E0B"/>
+            <rect x="112" y="180" width="40" height="72" rx="2" fill="#1D4ED8"/>
+            <text x="88" y="220" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F172A">SAK</text>
+            <text x="132" y="220" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">FCL</text>
+            <!-- Row 3 -->
+            <rect x="68" y="258" width="40" height="72" rx="2" fill="#059669"/>
+            <rect x="112" y="258" width="40" height="72" rx="2" fill="#D97706"/>
+            <!-- Row 4 -->
+            <rect x="68" y="336" width="40" height="72" rx="2" fill="#2563EB"/>
+            <rect x="112" y="336" width="40" height="72" rx="2" fill="#F59E0B"/>
+            <!-- Foredeck Winches at Pointed Bow -->
+            <circle cx="96" cy="455" r="6" fill="#CBD5E1"/>
+            <circle cx="124" cy="455" r="6" fill="#CBD5E1"/>
+            <circle cx="110" cy="488" r="5" fill="#FBBF24"/>
+          </svg>
+        </div>
+
+        <!-- PHASE 3B EDITORIAL COPY -->
+        <div id="s3-sea-copy" class="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-12 items-center text-white">
+          <div class="md:col-span-5 bg-slate-950/65 md:bg-transparent backdrop-blur-md md:backdrop-blur-none p-4 md:p-0 rounded-2xl border border-white/10 md:border-none mt-16 md:mt-0">
+            <div class="text-xs font-mono font-bold uppercase tracking-widest text-amber-300 mb-2">
+              03B • MARITIME EXPEDITION (FCL STANDARD)
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight">
+              Full Container<br/>Load (FCL)
+            </h2>
+            <p class="mt-3 text-xs sm:text-base text-sky-100/90 leading-relaxed" data-i18n="s3_sea_desc">
+              ล่องเรือจาก Vladivostok มุ่งตรงสู่ท่าเรือแหลมฉบังด้วยระบบเหมาตู้ FCL 100% ไม่ปนกับสินค้าอื่น เคลียร์ศุลกากรรวดเร็ว ไร้การปนเปื้อน ไม้ถึงมือคุณในสภาพสมบูรณ์ที่สุด
+            </p>
+          </div>
+          <div class="hidden md:block md:col-span-2"></div>
+          <div class="md:col-span-5 md:text-right bg-slate-950/65 md:bg-transparent backdrop-blur-md md:backdrop-blur-none p-4 md:p-0 rounded-2xl border border-white/10 md:border-none mb-8 md:mb-0">
+            <div class="text-4xl sm:text-6xl font-display font-extrabold text-amber-300 tracking-tight">+7,232 km</div>
+            <div class="text-sm sm:text-lg font-semibold text-sky-200 mt-1" data-i18n="s3_sea_sub">เส้นทางเดินเรือแปซิฟิกสู่แหลมฉบัง (By Sea)</div>
+            <div class="mt-3 inline-flex flex-wrap md:justify-end gap-2">
+              <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-mono font-bold">75+ Days Total Journey</span>
+              <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">Zero Contamination</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 4: 4-DOCK DISTRIBUTION WAREHOUSE + OPEN ARCHITECTURAL SHOWCASE
+       No hidden popups needed to view rooms! Clicking any dock moves the truck
+       and swaps the interactive hotspot room + floating 3D plank + blueprint card
+       ===================================================================== -->
+  <section id="scene-warehouse" class="relative bg-stone-100 py-20 sm:py-24 px-4 sm:px-6 border-t border-stone-200">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Dev Layer Tag -->
+      <div class="dev-layer-badge mb-4 px-3 py-1 rounded-lg bg-cyan-950 border border-cyan-400 text-cyan-300 font-mono text-[11px]">
+        SCENE 4 INTERACTIVE CATALOG • 4-Dock Selector + Open Hotspot Room + Blueprint Spec Card (Zero Friction)
+      </div>
+
+      <!-- Bridge Narrative Headline Connecting Russian Conifer with Full 4-Family Portfolio -->
+      <div class="text-center max-w-4xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-mono font-semibold mb-3">
+          <span>04 • DISTRIBUTION HUB & LIVING MATERIALS CATALOG</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-display font-extrabold text-slate-900 tracking-tight" data-i18n="s4_title">
+          ถึงคลังสินค้าไทย... พบกับ 4 ตระกูลไม้ระดับโลกในที่เดียว
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="s4_subtitle">
+          จากรากเหง้าไม้สนขั้วโลกเหนือ มาบรรจบกับมรดกไม้สักไทยกว่า 70 ปี (ตั้งแต่ปี 1955) นวัตกรรมไม้ไผ่อัดแรงดันสูง และไม้เนื้อแข็งเอเชีย ณ ศูนย์กระจายสินค้ากว่า 2,000 ตร.ม. — <b>คลิกเลือกช่องโหลดสินค้า (Dock 01–04) เพื่อดูงานสถาปัตยกรรมจริงและสเปกไม้ทันที</b>
+        </p>
+        <a href="/products/" class="inline-flex mt-5 px-5 py-3 rounded-xl bg-blue-700 text-white font-semibold text-sm">ดูสินค้าทั้งหมด ↗</a>
+      </div>
+
+      <!-- ===============================================================
+           UPPER TIER: 4-DOCK WAREHOUSE ARCHITECTURE + ANIMATED TRUCK
+           =============================================================== -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-4 sm:p-6 mb-6 relative overflow-hidden">
+        <!-- Warehouse Roof Fascia Header -->
+        <div class="bg-slate-900 text-white rounded-2xl px-4 sm:px-6 py-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="font-display font-bold text-xs sm:text-sm tracking-wide">SAK WOODWORKS DISTRIBUTION CENTER — SELECT DOCK (01–04)</span>
+          </div>
+          <span class="text-[11px] font-mono text-amber-300">คลิกที่ช่องโกดังเพื่อย้ายรถเทียบท่าและสลับแคตตาล็อก</span>
+        </div>
+
+        <!-- 4 Interactive Loading Docks Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 relative">
+          <!-- Dock 01 -->
+          <button type="button" onclick="selectDock(0)" id="dock-btn-0" class="dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-amber-500 bg-amber-50/70 shadow-md transition-all relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] font-bold text-amber-800">DOCK 01 • HERO</span>
+              <span class="dock-led w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_10px_#f59e0b]"></span>
+            </div>
+            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Northern Conifer</div>
+            <div class="text-xs text-slate-600 mt-0.5">ไม้สนรัสเซีย 80–150 ปี</div>
+            <!-- Loading Bay Shutter Visual -->
+            <div class="mt-3 h-16 rounded-xl bg-slate-900 border border-slate-700 relative flex items-end justify-center p-1.5 overflow-hidden">
+              <div class="dock-glow absolute inset-x-0 top-0 h-2 bg-amber-400 shadow-[0_4px_18px_#fbbf24]"></div>
+              <!-- Mini Container Truck Parked Inside Active Dock -->
+              <div class="dock-truck transition-all duration-500 flex flex-col items-center">
+                <div class="w-12 h-8 rounded-t bg-blue-700 border border-blue-400 flex items-center justify-center text-[9px] font-mono font-bold text-white">SAK</div>
+                <div class="w-14 h-3 rounded-b bg-slate-700 flex justify-between px-1.5 items-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <!-- Dock 02 -->
+          <button type="button" onclick="selectDock(1)" id="dock-btn-1" class="dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50 hover:border-amber-300 transition-all relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] font-bold text-slate-500">DOCK 02 • SINCE 1955</span>
+              <span class="dock-led w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            </div>
+            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Thai Teak</div>
+            <div class="text-xs text-slate-600 mt-0.5">ไม้สักทองล้านนา อ.อ.ป. 70+ ปี</div>
+            <div class="mt-3 h-16 rounded-xl bg-slate-800 border border-slate-700 relative flex items-end justify-center p-1.5 overflow-hidden">
+              <div class="dock-glow hidden absolute inset-x-0 top-0 h-2 bg-amber-400 shadow-[0_4px_18px_#fbbf24]"></div>
+              <div class="dock-truck opacity-25 translate-y-6 transition-all duration-500 flex flex-col items-center">
+                <div class="w-12 h-8 rounded-t bg-amber-700 border border-amber-400 flex items-center justify-center text-[9px] font-mono font-bold text-white">TEAK</div>
+                <div class="w-14 h-3 rounded-b bg-slate-700 flex justify-between px-1.5 items-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <!-- Dock 03 -->
+          <button type="button" onclick="selectDock(2)" id="dock-btn-2" class="dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50 hover:border-amber-300 transition-all relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] font-bold text-slate-500">DOCK 03 • ENGINEERED</span>
+              <span class="dock-led w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            </div>
+            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Fused Bamboo</div>
+            <div class="text-xs text-slate-600 mt-0.5">ไม้ไผ่อัด 2,400 ตัน ทนแดดฝน</div>
+            <div class="mt-3 h-16 rounded-xl bg-slate-800 border border-slate-700 relative flex items-end justify-center p-1.5 overflow-hidden">
+              <div class="dock-glow hidden absolute inset-x-0 top-0 h-2 bg-amber-400 shadow-[0_4px_18px_#fbbf24]"></div>
+              <div class="dock-truck opacity-25 translate-y-6 transition-all duration-500 flex flex-col items-center">
+                <div class="w-12 h-8 rounded-t bg-emerald-800 border border-emerald-400 flex items-center justify-center text-[9px] font-mono font-bold text-white">BAMBOO</div>
+                <div class="w-14 h-3 rounded-b bg-slate-700 flex justify-between px-1.5 items-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <!-- Dock 04 -->
+          <button type="button" onclick="selectDock(3)" id="dock-btn-3" class="dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50 hover:border-amber-300 transition-all relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] font-bold text-slate-500">DOCK 04 • ASIAN SELECT</span>
+              <span class="dock-led w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            </div>
+            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Tropical Hardwoods</div>
+            <div class="text-xs text-slate-600 mt-0.5">ไม้เนื้อแข็งเอเชียคัดพิเศษ 9 ชนิด</div>
+            <div class="mt-3 h-16 rounded-xl bg-slate-800 border border-slate-700 relative flex items-end justify-center p-1.5 overflow-hidden">
+              <div class="dock-glow hidden absolute inset-x-0 top-0 h-2 bg-amber-400 shadow-[0_4px_18px_#fbbf24]"></div>
+              <div class="dock-truck opacity-25 translate-y-6 transition-all duration-500 flex flex-col items-center">
+                <div class="w-12 h-8 rounded-t bg-rose-900 border border-rose-400 flex items-center justify-center text-[9px] font-mono font-bold text-white">HARDWD</div>
+                <div class="w-14 h-3 rounded-b bg-slate-700 flex justify-between px-1.5 items-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           LOWER TIER: CONNECTED OPEN SHOWCASE (ARCHITECTURAL ROOM + BLUEPRINT SPEC)
+           =============================================================== -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl p-4 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- LEFT 7 COLS: INTERACTIVE ARCHITECTURAL SPACE WITH '+' HOTSPOTS -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <span id="showcase-dock-tag" class="text-xs font-mono font-bold text-amber-700 uppercase">DOCK 01 • ARCHITECTURAL APPLICATION</span>
+                  <h3 id="showcase-room-title" class="text-lg sm:text-2xl font-bold text-slate-900">บ้านสไตล์นอร์ดิก & ห้องซาวน่าไม้สนรัสเซีย</h3>
+                </div>
+                <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-medium">👆 คลิกจุด + บนภาพเพื่อดูสินค้าที่ใช้</span>
+              </div>
+
+              <!-- Architectural Room Canvas + Interactive Hotspot Pins -->
+              <div class="dock-room relative rounded-2xl overflow-hidden border border-slate-200 aspect-[16/10] bg-slate-900 shadow-inner">
+                <!-- Dynamic SVG Architectural Scene Container -->
+                <div id="showcase-room-artwork" class="w-full h-full"></div>
+                <!-- Dynamic Hotspot Buttons Overlay -->
+                <div id="showcase-hotspots-layer" class="absolute inset-0"></div>
+                <div id="hotspot-popup" hidden aria-hidden="true"></div>
+              </div>
+            </div>
+
+          </div>
+          <div class="dock-selection lg:col-span-5">
+            <div aria-live="polite" aria-atomic="true">
+              <p id="hotspot-active-part"></p>
+              <h4 id="hotspot-active-product"></h4>
+              <p id="hotspot-active-desc"></p>
+            </div>
+            <!-- Floating 3D Isometric Plank Preview -->
+            <div class="relative z-10  mx-auto w-64 sm:w-72 h-36 flex items-center justify-center">
+              <div class="dev-layer-badge absolute -top-2 right-0 px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 font-mono text-[9px]">plank_3d.webp</div>
+              <div id="showcase-plank-svg" class="w-full h-full drop-shadow-[0_18px_22px_rgba(0,0,0,0.45)] transition-transform duration-500 hover:scale-105"></div>
+            </div>
+
+
+            <button type="button" onclick="openSpecModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">
+              ดูรายการสินค้าย่อย →
+            </button>
+          </div>
+          <div class="dock-spec lg:col-span-12">
+            <!-- Dark Navy Blueprint Engineering Spec Card -->
+            <div class="blueprint-grid rounded-3xl border border-sky-400/25 py-6 px-5 sm:px-6 text-white grid lg:grid-cols-[3fr_2fr] gap-6 items-center">
+              <div>
+                <div class="flex items-center justify-between gap-2 border-b border-sky-400/20 pb-3">
+                  <div>
+                    <div id="spec-code" class="text-[11px] font-mono text-sky-300">SPEC SHEET // SAK-NC-01</div>
+                    <h4 id="spec-family-name" class="text-2xl font-display font-extrabold text-white tracking-tight mt-0.5">NORTHERN CONIFER</h4>
+                  </div>
+                  <span id="spec-domain-badge" class="px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-300/30 text-sky-200 font-mono text-xs">sakww.com</span>
+                </div>
+
+                <div id="spec-species" class="mt-3 text-xs font-mono text-amber-300">
+                  Scots Pine (Pinus sylvestris) & Norway Spruce • 80–150 Yrs
+                </div>
+
+                <!-- 3 Key Metrics Grid -->
+                <div id="spec-metrics-grid" class="grid grid-cols-3 gap-2 my-4">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <!-- Product Range Pills -->
+                <div class="mb-4">
+                  <div class="text-[11px] font-mono text-slate-400 uppercase mb-2">สินค้ายอดนิยมในกลุ่มนี้ (PRODUCT LINES):</div>
+                  <div id="spec-products-pills" class="flex flex-wrap gap-1.5"></div>
+                </div>
+              </div>
+
+              <!-- Conversion CTAs -->
+              <div class="space-y-2.5 pt-3 border-t border-sky-400/20">
+                <a id="teak-page-link" href="/teak/" hidden class="teak-page-link">สำรวจหน้าไม้สัก ↗</a>
+                <button type="button" onclick="openSpecModal()" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                  <span>📐</span>
+                  <span data-i18n="btn_view_sizes">ดูโปรไฟล์หน้าไม้ & ตารางสเปกเต็ม</span>
+                </button>
+                <button type="button" onclick="openContactModal()" class="line-sample w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                  <span data-i18n="btn_request_sample">ขอชุดตัวอย่างไม้จริง (Sample Box) / ทัก LINE</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- =====================================================================
+       SCENE 5: INDUSTRIAL SCALE, 200+ RETAIL PARTNERS & CONVERSION FOOTER
+       ===================================================================== -->
+  <!-- HOME_FAQ -->
+  <section id="scene-scale" class="relative bg-pine-900 text-white py-20 sm:py-24 px-4 sm:px-6 overflow-hidden">
+    <!-- Subtle Industrial Timber Yard Background Graphic -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: radial-gradient(circle at 20% 20%, #D9A05B 0%, transparent 45%), radial-gradient(circle at 80% 75%, #1E3A5F 0%, transparent 50%);"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="text-xs font-mono uppercase tracking-widest text-amber-300 mb-2">05 • GLOBAL SOURCING & NATIONWIDE NETWORK</div>
+        <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight" data-i18n="s5_title">
+          สต็อกระดับอุตสาหกรรม ส่งตรงกว่า 200 จุดจำหน่ายทั่วไทย
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="s5_desc">
+          ครบวงจรตั้งแต่การคัดไม้จากป่า โรงอบไม้มาตรฐาน Vologda Plants 1 & 2 ระบบอัดน้ำยา VPV Impregnation ไปจนถึงคลังสินค้าและโชว์รูมพร้อมจัดส่งทั่วประเทศ
+        </p>
+      </div>
+
+      <!-- Animated Statistical Proof Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-12">
+        <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+          <div class="text-3xl sm:text-4xl font-display font-extrabold text-amber-300"><span class="stat-counter" data-target="70">0</span>+ ปี</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">มรดกงานไม้สักไทย</div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">Since 1955 (F.I.O.)</div>
+        </div>
+        <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+          <div class="text-3xl sm:text-4xl font-display font-extrabold text-amber-300"><span class="stat-counter" data-target="20">0</span>+ ปี</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">นำเข้าไม้สนระดับโลก</div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">10+ Countries</div>
+        </div>
+        <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+          <div class="text-3xl sm:text-4xl font-display font-extrabold text-amber-300"><span class="stat-counter" data-target="200">0</span>+ แห่ง</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">จุดจำหน่ายทั่วไทย</div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">Modern Trade & Dealers</div>
+        </div>
+        <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+          <div class="text-3xl sm:text-4xl font-display font-extrabold text-amber-300"><span class="stat-counter" data-target="2000">0</span>+</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">ตร.ม. คลังและโชว์รูม</div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">Company Owned</div>
+        </div>
+        <div class="col-span-2 lg:col-span-1 bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+          <div class="text-3xl sm:text-4xl font-display font-extrabold text-amber-300"><span class="stat-counter" data-target="100">0</span>k+</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">ลูกค้าตรงทั่วประเทศ</div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">100,000+ Customers</div>
+        </div>
+      </div>
+
+      <!-- Modern Trade & Conglomerate Partners Strip -->
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 mb-12">
+        <div class="text-center text-xs font-mono uppercase tracking-widest text-slate-400 mb-5">
+          STRATEGIC DISTRIBUTION PARTNERS — วางจำหน่ายในห้างวัสดุก่อสร้างชั้นนำและตัวแทนกว่า 30 รายทั่วไทย
+        </div>
+        <div class="home-partner-slider" aria-label="พันธมิตรของเรา" tabindex="0">
+          <div class="home-partner-track">
+            <div class="home-partner-group">
+              <div class="home-partner-card"><img src="/story/partners/thaiwatsadu.webp" alt="ไทวัสดุ" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/homepro.webp" alt="HomePro" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/scg-home.webp" alt="SCG Home" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/quality-homemart.webp" alt="Quality Homemart" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/megahome.webp" alt="Megahome" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/baan-and-beyond.webp" alt="Baan & Beyond" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/rpk.webp" alt="RPK" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/suksawad.webp" alt="Suksawad" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/lamphun-karmai.webp" alt="Lamphun Karmai" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/baan-khlong-kamai.webp" alt="บ้านคลองค้าไม้" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/kaew-watsadu.webp" alt="Kaew Watsadu" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/surat-vintage.webp" alt="Surat Vintage" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/bankoh-kamai.webp" alt="Bankoh Kamai" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/charoenphat-kamai.webp" alt="เจริญพัฒน์ค้าไม้" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/up-wood.webp" alt="U.P. Wood" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/nan-wood.webp" alt="น่านค้าไม้" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/gwood.webp" alt="GWOOD" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/partner-vector-1.svg" alt="Kitmangmeehome" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/partner-vector-2.svg" alt="Siam Timber" loading="lazy"></div>
+            </div>
+            <div class="home-partner-group" aria-hidden="true">
+              <div class="home-partner-card"><img src="/story/partners/thaiwatsadu.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/homepro.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/scg-home.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/quality-homemart.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/megahome.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/baan-and-beyond.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/rpk.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/suksawad.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/lamphun-karmai.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/baan-khlong-kamai.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/kaew-watsadu.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/surat-vintage.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/bankoh-kamai.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/charoenphat-kamai.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/up-wood.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/nan-wood.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/gwood.webp" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/partner-vector-1.svg" alt="" loading="lazy"></div>
+              <div class="home-partner-card"><img src="/story/partners/partner-vector-2.svg" alt="" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+        <a class="home-partners-more" href="/company-profile/#partners">ดูพันธมิตรเพิ่มเติม ↗</a>
+      </div>
+
+      <div class="home-shopping"><p class="home-shopping-kicker">WHERE TO SHOP</p><h3>เลือกซื้อผ่านช่องทางออนไลน์</h3><p>ค้นหาสินค้า SAK WoodWorks ผ่านร้านค้าและแพลตฟอร์มที่ร่วมจำหน่าย</p><div class="home-shopping-links"><a href="https://shopee.co.th/sakwoodworks" target="_blank" rel="noopener noreferrer">Shopee <span>↗</span></a><a href="https://www.lazada.co.th/shop/sak-woodworks/" target="_blank" rel="noopener noreferrer">Lazada <span>↗</span></a><a href="https://www.thaiwatsadu.com/th/brand/SAK%20WOODWORKS" target="_blank" rel="noopener noreferrer">ไทวัสดุ <span>↗</span></a><a href="https://www.homepro.co.th/search?searchtype=&amp;q=sak+woodworks" target="_blank" rel="noopener noreferrer">HomePro <span>↗</span></a></div></div>
+
+      <!-- Final Conversion Banner & 3-Domain Ecosystem -->
+      <div class="bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 rounded-3xl p-6 sm:p-10 text-slate-950 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="max-w-2xl text-center lg:text-left">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900/80">YOUR PARTNER FOR MASTERPIECE PROJECTS</div>
+          <h3 class="text-2xl sm:text-4xl font-display font-extrabold mt-1">ต้องการเทียบเนื้อไม้จริงก่อนสเปกเข้าโครงการ?</h3>
+          <p class="text-sm sm:text-base text-slate-900/85 mt-2">
+            ขอรับชุดตัวอย่างไม้จริง (Sample Box) สำหรับสถาปนิก ผู้รับเหมา และเจ้าของบ้าน หรือทักฝ่ายขายเพื่อเช็กสต็อกและราคาส่งหน้าโรงงานได้ทันที
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
+          <button type="button" onclick="openContactModal()" class="px-6 py-3.5 rounded-2xl bg-slate-950 hover:bg-slate-900 text-white font-bold text-sm shadow-xl transition">
+            📦 ขอชุดตัวอย่างไม้จริง (Sample Box)
+          </button>
+          <a href="{{SALES_LINE}}" target="_blank" rel="noopener noreferrer" class="rounded-2xl text-sm">ติดต่อฝ่ายขายผ่าน LINE</a>
+        </div>
+      </div>
+
+      <div class="home-social"><!-- SOCIAL_LINKS --></div>
+
+      <!-- Footer Domain Architecture -->
+      <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-400">
+        <div>
+          <div class="text-white font-bold text-sm">SAK WoodWorks (Corporate Hub)</div>
+          <div class="mt-1">sakwoodworks.com — Timber that lasts, Beauty that endures.</div>
+        </div>
+        <div>
+          <div class="text-amber-300 font-bold text-sm">Northern Conifer Specialist</div>
+          <div class="mt-1">sakww.com • {{SALES_EMAIL}} (ไม้สนรัสเซีย Vologda S4S)</div>
+        </div>
+        <div>
+          <div class="text-amber-300 font-bold text-sm">Heritage Thai Teak Specialist</div>
+          <div class="mt-1">sakwood.com • info@sakwood.com (ไม้สักทอง อ.อ.ป. ตั้งแต่ปี 1955)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODAL 1: FULL ENGINEERING PROFILES & SIZES SHEET
+       ===================================================================== -->
+  <div id="spec-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-sky-400/30 rounded-3xl max-w-2xl w-full p-6 sm:p-8 text-white shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <div id="modal-spec-tag" class="text-xs font-mono text-amber-300">TECHNICAL SPECIFICATION & PROFILES</div>
+          <h3 id="modal-spec-title" class="text-2xl font-display font-extrabold mt-0.5">Northern Conifer — Profiles & Technical Data</h3>
+        </div>
+        <button onclick="closeSpecModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200">✕</button>
+      </div>
+      <div id="modal-spec-body" class="py-5 space-y-4 text-sm text-slate-200"></div>
+      <div class="pt-4 border-t border-white/10 flex flex-wrap justify-end gap-3">
+        <button onclick="copyCurrentSpec()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-mono font-semibold text-sky-300 transition">
+          📋 คัดลอกสเปกใส่แบบ (Copy Spec)
+        </button>
+        <button onclick="closeSpecModal(); openContactModal();" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">
+          ขอใบเสนอราคาขนาดไม้นี้ →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: SAMPLE BOX & LINE SALES CONTACT
+       ===================================================================== -->
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 text-slate-900 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+        <div>
+          <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-mono font-bold">DIRECT B2B & RETAIL SERVICE</span>
+          <h3 class="text-xl sm:text-2xl font-bold mt-1.5">ขอชุดตัวอย่างไม้จริง / ติดต่อฝ่ายขาย</h3>
+        </div>
+        <button onclick="closeContactModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center">✕</button>
+      </div>
+      <form onsubmit="submitSampleForm(event)" class="mt-4 space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">กลุ่มไม้ที่สนใจ (เลือกได้ทันที)</label>
+          <select id="contact-wood-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-white font-medium">
+            <option>Northern Conifer — ไม้สนรัสเซียอบแห้ง S4S (sakww.com)</option>
+            <option>Thai Teak — ไม้สักไทย อ.อ.ป. (sakwood.com)</option>
+            <option>Fused Bamboo — ไม้ไผ่อัดความหนาแน่นสูงสำหรับภายนอก</option>
+            <option>Tropical Hardwoods — ไม้เนื้อแข็งเอเชีย 9 ชนิด</option>
+            <option>ชุดรวมตัวอย่างครบทั้ง 4 ตระกูลไม้ (Architect Master Box)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ / บริษัท / สตูดิโอออกแบบ</label>
+            <input type="text" required placeholder="เช่น คุณวิศรุต / Studio Lanna" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">เบอร์โทร หรือ LINE ID</label>
+            <input type="text" required placeholder="08x-xxx-xxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5" />
+          </div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="text-xs text-emerald-950">
+            <a href="{{SALES_LINE}}" target="_blank" rel="noopener noreferrer">เปิด LINE</a><br/>
+            <span class="font-mono">{{SALES_EMAIL}}</span> • <span class="font-mono">info@sakwood.com</span>
+          </div>
+          <button type="button" onclick="copyTextToClipboard('{{SALES_EMAIL}}', 'คัดลอกอีเมลฝ่ายขาย {{SALES_EMAIL}} แล้ว')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0">
+            คัดลอกอีเมล
+          </button>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-300 font-bold text-sm transition">
+          ส่งคำขอชุดตัวอย่างไม้จริง →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: 5-SLIDE JUNIOR DEVELOPER HAND-OFF PRESENTATION DECK
+       Built right in so the user can present & brief their beginner dev easily!
+       ===================================================================== -->
+  <div id="dev-deck-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-slate-900 border-2 border-cyan-400/50 rounded-3xl max-w-4xl w-full p-5 sm:p-8 text-white shadow-2xl max-h-[92vh] flex flex-col justify-between">
+      <!-- Deck Header -->
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 font-mono font-bold text-xs">DEV BRIEF DECK</span>
+          <h3 class="text-base sm:text-xl font-bold">คู่มือบรีฟนักพัฒนามือใหม่: วิธีสร้างเว็บ SAK WoodWorks ทีละสเต็ป</h3>
+        </div>
+        <button onclick="closeDevDeckModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Slide Content Area -->
+      <div id="dev-slide-content" class="py-6 overflow-y-auto flex-1"></div>
+
+      <!-- Slide Controls -->
+      <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+        <div id="dev-slide-indicator" class="text-xs font-mono text-cyan-300">SLIDE 1 / 5</div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="changeDevSlide(-1)" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">← ย้อนกลับ</button>
+          <button type="button" onclick="changeDevSlide(1)" class="px-5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold">สไลด์ถัดไป →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Notification (Never use alert!) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="bg-slate-950 text-amber-300 border border-amber-400/50 px-5 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2">
+      <span>✓</span>
+      <span id="toast-msg">ดำเนินการสำเร็จ</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT ENGINE: SCROLLYTELLING, PROCEDURAL RINGS, 4-DOCK & DEV GUIDE
+       ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+       1. PROCEDURAL WOOD CROSS-SECTION RENDERER (120-YR TIGHT VS 25-YR WIDE)
+       Draws ultra-crisp, realistic timber annual rings on HTML5 Canvas
+       --------------------------------------------------------------------- */
+    function drawWoodCrossSection(canvasId, options) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const maxR = (w / 2) - 18;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Rough Natural Bark Outer Ring
+      ctx.save();
+      ctx.beginPath();
+      const barkSteps = 140;
+      for (let i = 0; i <= barkSteps; i++) {
+        const angle = (i / barkSteps) * Math.PI * 2;
+        const jitter = Math.sin(i * 7) * 3.5 + Math.cos(i * 13) * 2.5;
+        const r = maxR + jitter;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = options.barkColor || '#4A2C14';
+      ctx.fill();
+
+      // 2. Inner Sapwood & Heartwood Base Fill
+      ctx.beginPath();
+      for (let i = 0; i <= barkSteps; i++) {
+        const angle = (i / barkSteps) * Math.PI * 2;
+        const jitter = Math.sin(i * 7) * 2.2;
+        const r = (maxR - 14) + jitter;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      const woodGrad = ctx.createRadialGradient(cx, cy, 6, cx, cy, maxR - 12);
+      woodGrad.addColorStop(0, options.heartColor);
+      woodGrad.addColorStop(0.55, options.midColor);
+      woodGrad.addColorStop(1, options.sapColor);
+      ctx.fillStyle = woodGrad;
+      ctx.fill();
+
+      // 3. Concentric Annual Growth Rings (Tight 75+ rings vs Loose 14 rings)
+      const ringCount = options.ringCount;
+      const innerLimit = maxR - 18;
+      for (let rIdx = 1; rIdx <= ringCount; rIdx++) {
+        const ratio = rIdx / ringCount;
+        const baseRadius = ratio * innerLimit;
+        ctx.beginPath();
+        const segs = 100;
+        for (let s = 0; s <= segs; s++) {
+          const a = (s / segs) * Math.PI * 2;
+          const organicWave =
+            Math.sin(a * 3 + rIdx * 0.15) * (options.waviness * ratio) +
+            Math.cos(a * 5 - rIdx * 0.1) * (options.waviness * 0.6 * ratio);
+          const rr = baseRadius + organicWave;
+          const x = cx + Math.cos(a) * rr;
+          const y = cy + Math.sin(a) * rr;
+          if (s === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = options.ringColor;
+        ctx.lineWidth = options.ringWidth;
+        ctx.stroke();
+      }
+
+      // 4. Subtle Medullary Rays & Natural Checks
+      ctx.strokeStyle = 'rgba(92, 51, 23, 0.16)';
+      ctx.lineWidth = 1;
+      for (let k = 0; k < 28; k++) {
+        const a = (k / 28) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * 8, cy + Math.sin(a) * 8);
+        ctx.lineTo(cx + Math.cos(a) * (innerLimit * 0.92), cy + Math.sin(a) * (innerLimit * 0.92));
+        ctx.stroke();
+      }
+
+      // 5. Optional Heat-Branded SAK Stamp
+      if (options.showBrandStamp) {
+        ctx.fillStyle = 'rgba(58, 30, 10, 0.72)';
+        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SAK', cx - innerLimit * 0.48, cy + 4);
+        ctx.font = '600 8px "JetBrains Mono", monospace';
+        ctx.fillText('WOODWORKS', cx - innerLimit * 0.48, cy + 16);
+      }
+      ctx.restore();
+    }
+
+    /* ---------------------------------------------------------------------
+       2. LIGHTWEIGHT SNOWFALL CANVAS FOR SCENE 1
+       --------------------------------------------------------------------- */
+    let snowParticles = [];
+    let snowCanvas, snowCtx;
+    let isScene1Visible = true;
+
+    function initSnowCanvas() {
+      snowCanvas = document.getElementById('snow-canvas');
+      if (!snowCanvas) return;
+      snowCtx = snowCanvas.getContext('2d');
+      resizeSnowCanvas();
+      const count = window.innerWidth < 768 ? 38 : 75;
+      snowParticles = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        vy: Math.random() * 0.7 + 0.35,
+        vx: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.55 + 0.25
+      }));
+      requestAnimationFrame(animateSnow);
+    }
+
+    function resizeSnowCanvas() {
+      if (!snowCanvas) return;
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function animateSnow() {
+      if (isScene1Visible && snowCtx) {
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        for (const p of snowParticles) {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > snowCanvas.height) { p.y = -5; p.x = Math.random() * snowCanvas.width; }
+          if (p.x > snowCanvas.width) p.x = 0;
+          if (p.x < 0) p.x = snowCanvas.width;
+          snowCtx.beginPath();
+          snowCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+          snowCtx.fill();
+        }
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    /* ---------------------------------------------------------------------
+       3. 4-DOCK WAREHOUSE PRODUCT CATALOG DATA (FROM COMPANY PROFILE)
+       --------------------------------------------------------------------- */
+    const DOCK_DATA = [
+      {
+        id: 0,
+        dockCode: 'DOCK 01 • ARCTIC HERO PRODUCT',
+        code: 'SPEC SHEET // SAK-NC-01',
+        name: 'NORTHERN CONIFER',
+        domain: 'sakww.com',
+        roomTitleTH: 'บ้านโมเดิร์นสไตล์นอร์ดิก & ห้องซาวน่าไม้สนรัสเซีย',
+        roomTitleEN: 'Nordic Timber Residence & Glass Sauna Corner',
+        species: 'Scots Pine (Pinus sylvestris) & Norway Spruce • 80–150 Yrs',
+        metrics: [
+          { label: 'AGE', val: '80–150 Yrs' },
+          { label: 'PROCESS', val: 'KD • S4S' },
+          { label: 'USABLE', val: '100% Pure' }
+        ],
+        products: [
+          'Planed S4S Timber', 'Glued-Up Timber', 'Cladding T&G',
+          'Flooring & Decking', 'Laths & Battens', 'Skirting & Corner Boards',
+          'Pine OSB Boards', 'Solid Doors'
+        ],
+        plankColors: { top: '#F3D5A5', side: '#D9AE73', end: '#C59557', groove: true },
+        hotspots: [
+          {
+            x: '28%', y: '22%',
+            partTH: 'โครงสร้างจันทันและคานรับหลังคา (Structural Rafters)',
+            product: 'Planed S4S Timber & Glued-Up Timber',
+            descTH: 'ไม้สนรัสเซียโตช้า 80–150 ปี วงปีถี่จัด รับแรงดัดและน้ำหนักโครงสร้างได้ดีเยี่ยม อบแห้งและไสเรียบ 4 หน้าจาก Vologda'
+          },
+          {
+            x: '24%', y: '54%',
+            partTH: 'ผนังและฝ้าเพดานกรุรางลิ้น (Wall & Ceiling Cladding)',
+            product: 'Cladding T&G / Skirting & Corner Boards',
+            descTH: 'ไม้กรุผนังระบบรางลิ้นเข้าลิ้นสนิท ลายไม้สนสีครีมทองอบอุ่น ปลอดสารเคมี 100% ปลอดภัยต่อผู้อยู่อาศัย'
+          },
+          {
+            x: '51%', y: '60%',
+            partTH: 'บานประตูไม้สนจริงและผนังตกแต่ง (Interior Doors)',
+            product: 'Solid Pine Doors & Pine OSB Boards',
+            descTH: 'บานประตูไม้สนแท้หลากหลายลูกฟัก และแผ่น Pine OSB เกรดสถาปัตยกรรมสำหรับงานตกแต่งโมเดิร์น'
+          },
+          {
+            x: '76%', y: '66%',
+            partTH: 'ห้องซาวน่ากระจกและม้านั่งระแนง (Sauna Bench & Slats)',
+            product: 'Laths & Battens / Sauna Grade Spruce & Pine',
+            descTH: 'ไม้สนเขตหนาวทนการเปลี่ยนแปลงอุณหภูมิและความชื้นในห้องซาวน่าได้ดี ไม่คายยางร้อนลวกผิว'
+          }
+        ],
+        specSheetHTML: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-800/80 p-3.5 rounded-2xl border border-white/10">
+              <div class="text-xs font-mono text-amber-300">แหล่งกำเนิด (ORIGIN)</div>
+              <div class="font-bold mt-0.5">Vologda, Arkhangelsk, Kareliya, Murmansk</div>
+            </div>
+            <div class="bg-slate-800/80 p-3.5 rounded-2xl border border-white/10">
+              <div class="text-xs font-mono text-amber-300">มาตรฐานการอบและไส (MILLING)</div>
+              <div class="font-bold mt-0.5">Industrial Kiln-Dried • S4S / T&G Profile</div>
+            </div>
+          </div>
+          <div class="bg-slate-800/50 p-4 rounded-2xl border border-white/10">
+            <div class="font-bold text-amber-300 mb-2">ครบ 8 กลุ่มผลิตภัณฑ์ Northern Conifer (sakww.com):</div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <li>• <b>Planed S4S Timber:</b> ไม้โครงสร้างไสเรียบ 4 หน้าพร้อมใช้</li>
+              <li>• <b>Glued-Up Timber:</b> ไม้ประสานรับแรงโครงสร้างและท็อปโต๊ะ</li>
+              <li>• <b>Cladding T&G:</b> ไม้กรุผนังและฝ้าเพดานระบบรางลิ้น</li>
+              <li>• <b>Flooring & Decking:</b> ไม้พื้นภายในและระเบียง</li>
+              <li>• <b>Laths & Battens:</b> ไม้ระแนงและโครงเคร่า</li>
+              <li>• <b>Skirting & Corner Boards:</b> บัวเชิงผนังและคิ้วปิดมุม</li>
+              <li>• <b>Pine OSB Boards:</b> แผ่นไม้อัดเรียงชิ้นลายสวย</li>
+              <li>• <b>Solid Doors:</b> บานประตูไม้สนจริง 8 ดีไซน์มาตรฐาน</li>
+            </ul>
+          </div>`
+      },
+      {
+        id: 1,
+        dockCode: 'DOCK 02 • LANNA HERITAGE SINCE 1955',
+        code: 'SPEC SHEET // SAK-TK-02',
+        name: 'THAI TEAK',
+        domain: 'sakwood.com',
+        roomTitleTH: 'ระเบียงพูลวิลล่าไม้สักทองล้านนา & ห้องรับรองหรู',
+        roomTitleEN: 'Luxury Lanna-Modern Mountain Villa Teak Terrace',
+        species: 'Genuine F.I.O. Thai Teak (Tectona grandis) • Mature 30+ Yrs',
+        metrics: [
+          { label: 'MOISTURE', val: '12–14% KD' },
+          { label: 'GRADE', val: 'Natural Select' },
+          { label: 'WARRANTY', val: 'Lifetime*' }
+        ],
+        products: [
+          'Teak Decking', 'Teak Parquet Flooring', 'Teak Floorboards',
+          'Teak Cladding', 'Premium Sawn Teak', 'Laminated Solid Wood Panels'
+        ],
+        plankColors: { top: '#B67637', side: '#8F5722', end: '#734317', groove: true },
+        hotspots: [
+          {
+            x: '42%', y: '78%',
+            partTH: 'พื้นระเบียงไม้สักกึ่งภายนอกชมวิวภูเขา (Terrace Decking)',
+            product: 'Teak Decking & Teak Floorboards',
+            descTH: 'ไม้สักแท้จากป่าปลูกยั่งยืน อ.อ.ป. อายุ 30+ ปี มีน้ำมันธรรมชาติในเนื้อไม้ ทนความชื้นและปลวกมอดได้ยอดเยี่ยม'
+          },
+          {
+            x: '36%', y: '22%',
+            partTH: 'ฝ้าชายคาและผนังตกแต่งไม้สัก (Architectural Soffit & Wall)',
+            product: 'Teak Cladding (Natural Select Grade)',
+            descTH: 'ลวดลายเสี้ยนไม้สักทองงดงามเป็นเอกลักษณ์ อบแห้งควบคุมความชื้น 12–14% เพื่อความเสถียรสูงสุด'
+          },
+          {
+            x: '68%', y: '62%',
+            partTH: 'ชุดโต๊ะอาหารไม้สักประสานชิ้นใหญ่ (Dining Masterpiece)',
+            product: 'Laminated Solid Wood Panels & Premium Sawn Teak',
+            descTH: 'ผสานภูมิปัญญาช่างไม้ล้านนากว่า 70 ปี (ตั้งแต่ปี 1955) เข้ากับเครื่องจักรความแม่นยำสูงระดับส่งออกนิวยอร์กและภูเก็ต'
+          }
+        ],
+        specSheetHTML: `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-slate-800/80 p-3.5 rounded-2xl border border-white/10">
+              <div class="text-xs font-mono text-amber-300">แหล่งไม้ถูกต้องตามกฎหมาย</div>
+              <div class="font-bold mt-0.5">Northern Thailand (F.I.O.)</div>
+            </div>
+            <div class="bg-slate-800/80 p-3.5 rounded-2xl border border-white/10">
+              <div class="text-xs font-mono text-amber-300">ค่าความชื้นมาตรฐาน</div>
+              <div class="font-bold mt-0.5">Kiln-Dried 12–14%</div>
+            </div>
+            <div class="bg-slate-800/80 p-3.5 rounded-2xl border border-white/10">
+              <div class="text-xs font-mono text-amber-300">การรับประกันคุณภาพ</div>
+              <div class="font-bold mt-0.5">Limited Lifetime Warranty</div>
+            </div>
+          </div>
+          <div class="bg-slate-800/50 p-4 rounded-2xl border border-white/10 text-xs space-y-1.5">
+            <div class="font-bold text-amber-300 text-sm mb-1">รายการสินค้า Thai Teak (sakwood.com):</div>
+            <p>• Teak Decking / Teak Parquet Flooring / Teak Floorboards / Teak Cladding / Premium Sawn Teak / Laminated Solid Wood Panels (สั่งทำผิวสัมผัสพิเศษได้ตามต้องการ)</p>
+          </div>`
+      },
+      {
+        id: 2,
+        dockCode: 'DOCK 03 • 12-STEP EXTREME ENGINEERING',
+        code: 'SPEC SHEET // SAK-FB-03',
+        name: 'FUSED BAMBOO',
+        domain: 'sakwoodworks.com',
+        roomTitleTH: 'เด็คสระว่ายน้ำรีสอร์ทติดทะเล & ฟาซาดระแนงไม้ไผ่อัดแรงดันสูง',
+        roomTitleEN: 'Beachfront Infinity Pool Deck & Architectural Bamboo Facade',
+        species: '220°C+ Thermal Treatment • Dynea Resin • 2,400-Ton Compression',
+        metrics: [
+          { label: 'FIRE RATING', val: 'Class Bfl-s1' },
+          { label: 'ANTI-TERMITE', val: 'Class 9.5' },
+          { label: '24H SWELL', val: '≤ 1%' }
+        ],
+        products: [
+          'Bamboo Decking (Big Wave / V Groove / Flat)',
+          'Bamboo Cladding (Grooved / Shiplap / Non-Grooved)',
+          'Bamboo Slats + Clip System (2 Colours)'
+        ],
+        plankColors: { top: '#7C4D2B', side: '#5A351B', end: '#422510', groove: true },
+        hotspots: [
+          {
+            x: '46%', y: '78%',
+            partTH: 'พื้นเด็คริมสระว่ายน้ำและชายหาด (Pool & Beachfront Deck)',
+            product: 'Bamboo Decking (Big Wave / V-Groove / Flat)',
+            descTH: 'ผ่านกระบวนการวิศวกรรม 12 ขั้นตอน อัดแรงดัน 2,400 ตัน ความหนาแน่นสูง 1.15–1.25 g/cm³ อัตราบวมน้ำ 24 ชม. ≤1% กันเชื้อรา Grade 0'
+          },
+          {
+            x: '28%', y: '30%',
+            partTH: 'ฟาซาดและฝ้าชายคารูปทรงโมเดิร์น (Exterior Facade Cladding)',
+            product: 'Bamboo Cladding (Grooved / Shiplap / Non-Grooved)',
+            descTH: 'ทนไฟระดับ Class Bfl-s1 กันปลวก Class 9.5 และปล่อยฟอร์มาลดีไฮด์ต่ำมาตรฐานยุโรป Class E1 มีให้เลือก 2 เฉดสีธรรมชาติ'
+          },
+          {
+            x: '78%', y: '52%',
+            partTH: 'รั้วระแนงและม้านั่งภายนอกติดตั้งไว (Louvers & Outdoor Bench)',
+            product: 'Bamboo Slats with Easy Clip System',
+            descTH: 'ติดตั้งง่ายและรวดเร็วด้วยระบบคลิปยึดซ่อนหัวสกรู (Clip System) และสั่งผลิตขนาดพิเศษ (Bespoke) ตามแบบสถาปนิกได้'
+          }
+        ],
+        specSheetHTML: `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-white/10"><div class="text-[10px] font-mono text-amber-300">DENSITY</div><div class="font-bold mt-0.5">1.15–1.25 g/cm³</div></div>
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-white/10"><div class="text-[10px] font-mono text-amber-300">ELASTICITY</div><div class="font-bold mt-0.5">≥10,000 MPa</div></div>
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-white/10"><div class="text-[10px] font-mono text-amber-300">FIRE / TERMITE</div><div class="font-bold mt-0.5">Bfl-s1 / 9.5</div></div>
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-white/10"><div class="text-[10px] font-mono text-amber-300">MILDEW / E1</div><div class="font-bold mt-0.5">Grade 0 / E1</div></div>
+          </div>
+          <div class="bg-slate-800/50 p-4 rounded-2xl border border-white/10 text-xs">
+            <div class="font-bold text-amber-300 mb-1">12-Step Engineering Process:</div>
+            <p>คัดไม้ไผ่คุณภาพ → ผ่าซีก → ปอกผิวและอบแห้ง → อบความร้อนสูง 220°C+ → ชุบเรซิน Dynea → อัดแรงดัน 2,400 ตัน → คลายความเค้น → ตัดและขัดละเอียด → เซาะร่องโปรไฟล์ → เคลือบผิวและตรวจ QC ทุกแผ่น</p>
+          </div>`
+      },
+      {
+        id: 3,
+        dockCode: 'DOCK 04 • CURATED ASIAN HARDWOODS',
+        code: 'SPEC SHEET // SAK-TH-04',
+        name: 'TROPICAL HARDWOODS',
+        domain: 'sakwoodworks.com',
+        roomTitleTH: 'ศาลาพักผ่อนและทางเดินไม้เนื้อแข็งเกรดพรีเมียมแห่งเอเชีย',
+        roomTitleEN: 'Luxury Resort Pavilion & Heavy-Duty Tropical Boardwalk',
+        species: '9 Curated Asian Hardwood Species • Structural & Luxury Finish',
+        metrics: [
+          { label: 'SPECIES', val: '9+ Curated' },
+          { label: 'STRENGTH', val: 'Heavy-Duty' },
+          { label: 'TREATMENT', val: 'KD & VPV' }
+        ],
+        products: [
+          'Balau', 'Merbau', 'Meranti', 'Keruing', 'Chengal',
+          'Mersawa', 'Acacia', 'Kempas', 'Resak'
+        ],
+        plankColors: { top: '#8B3A2B', side: '#68281C', end: '#4D1B12', groove: false },
+        hotspots: [
+          {
+            x: '32%', y: '28%',
+            partTH: 'เสาและคานโครงสร้างศาลาขนาดใหญ่ (Heavy Structural Beams)',
+            product: 'Chengal, Balau & Resak Structural Timber',
+            descTH: 'ไม้เต็งและไม้เนื้อแข็งเกรดรับน้ำหนักโครงสร้างภายนอก ทนแดดฝนและสภาพอากาศเขตร้อนชื้นของเอเชียโดยเฉพาะ'
+          },
+          {
+            x: '52%', y: '76%',
+            partTH: 'พื้นทางเดินสวนและสะพานไม้รีสอร์ท (Exterior Boardwalk)',
+            product: 'Merbau (ไม้มะค่า/หลุมพอ) & Kempas Decking',
+            descTH: 'สีน้ำตาลอมแดงเข้มหรูหรา เนื้อไม้แกร่งแน่น ทนการสัญจรหนักในโรงแรมและโครงการระดับไฮเอนด์'
+          },
+          {
+            x: '75%', y: '48%',
+            partTH: 'งานตกแต่งภายในและเฟอร์นิเจอร์สถาปัตยกรรม (Interior Joinery)',
+            product: 'Meranti, Mersawa, Keruing & Acacia',
+            descTH: 'คัดสรรเฉพาะสายพันธุ์ที่มีลวดลายและเฉดสีโดดเด่น ตอบโจทย์งานออกแบบสถาปัตยกรรมทุกสเกล'
+          }
+        ],
+        specSheetHTML: `
+          <div class="bg-slate-800/60 p-4 rounded-2xl border border-white/10 text-xs leading-relaxed">
+            <div class="font-bold text-amber-300 text-sm mb-2">ครบ 9 สายพันธุ์ไม้เนื้อแข็งคัดพิเศษจากทั่วทวีปเอเชีย:</div>
+            <div class="grid grid-cols-3 gap-2 font-mono text-slate-100">
+              <div class="p-2 rounded-lg bg-white/5">1. Balau</div>
+              <div class="p-2 rounded-lg bg-white/5">2. Merbau</div>
+              <div class="p-2 rounded-lg bg-white/5">3. Meranti</div>
+              <div class="p-2 rounded-lg bg-white/5">4. Keruing</div>
+              <div class="p-2 rounded-lg bg-white/5">5. Chengal</div>
+              <div class="p-2 rounded-lg bg-white/5">6. Mersawa</div>
+              <div class="p-2 rounded-lg bg-white/5">7. Acacia</div>
+              <div class="p-2 rounded-lg bg-white/5">8. Kempas</div>
+              <div class="p-2 rounded-lg bg-white/5">9. Resak</div>
+            </div>
+          </div>`
+      }
+    ];
+
+    let activeDockIndex = 0;
+    let activeHotspotIndex = 0;
+
+    /* Renders bespoke Architectural Room SVG per Dock */
+    function getRoomArtworkSVG(dockId) {
+      if (dockId === 0) {
+        // Nordic Pine Interior + Exposed Rafters + Glass Sauna
+        return `
+          <svg viewBox="0 0 800 500" class="w-full h-full object-cover">
+            <rect width="800" height="500" fill="#F3DEC0"/>
+            <!-- Sloped Pine Ceiling & Rafters -->
+            <polygon points="0,0 800,0 800,150 520,175 260,150 0,190" fill="#E6C391"/>
+            <g stroke="#B8874D" stroke-width="14">
+              <line x1="80" y1="0" x2="260" y2="150"/><line x1="220" y1="0" x2="340" y2="156"/>
+              <line x1="380" y1="0" x2="430" y2="164"/><line x1="540" y1="0" x2="520" y2="175"/>
+              <line x1="700" y1="0" x2="640" y2="165"/>
+            </g>
+            <!-- T&G Horizontal Pine Wall Cladding -->
+            <rect x="130" y="150" width="670" height="235" fill="#ECCB9C"/>
+            <g stroke="#cfa36b" stroke-width="1.5">
+              <line x1="130" y1="180" x2="800" y2="180"/><line x1="130" y1="210" x2="800" y2="210"/>
+              <line x1="130" y1="240" x2="800" y2="240"/><line x1="130" y1="270" x2="800" y2="270"/>
+              <line x1="130" y1="300" x2="800" y2="300"/><line x1="130" y1="330" x2="800" y2="330"/>
+              <line x1="130" y1="360" x2="800" y2="360"/>
+            </g>
+            <!-- Left Garden Window -->
+            <polygon points="0,185 130,155 130,395 0,450" fill="#BAE6FD" stroke="#334155" stroke-width="8"/>
+            <polygon points="10,270 122,250 122,388 10,435" fill="#86EFAC" opacity="0.55"/>
+            <!-- Solid Pine Door Center -->
+            <rect x="370" y="205" width="88" height="180" fill="#DFB47B" stroke="#A4743B" stroke-width="5"/>
+            <rect x="384" y="220" width="60" height="65" fill="none" stroke="#B68449" stroke-width="3"/>
+            <rect x="384" y="300" width="60" height="68" fill="none" stroke="#B68449" stroke-width="3"/>
+            <circle cx="446" cy="296" r="4" fill="#475569"/>
+            <!-- Right Glass Sauna Corner with Warm Amber Glow -->
+            <rect x="535" y="185" width="245" height="215" fill="#F59E0B" opacity="0.16"/>
+            <rect x="535" y="185" width="245" height="215" fill="none" stroke="#E2E8F0" stroke-width="4"/>
+            <!-- Sauna Wooden Benches -->
+            <rect x="555" y="310" width="210" height="22" rx="3" fill="#DDA96B" stroke="#9C6B34" stroke-width="2"/>
+            <rect x="580" y="345" width="185" height="24" rx="3" fill="#C99355" stroke="#8C5D29" stroke-width="2"/>
+            <!-- Pine Floorboards -->
+            <polygon points="0,450 130,385 800,385 800,500 0,500" fill="#E3BE8B"/>
+          </svg>`;
+      }
+      if (dockId === 1) {
+        // Luxury Lanna Mountain Villa Teak Terrace
+        return `
+          <svg viewBox="0 0 800 500" class="w-full h-full object-cover">
+            <defs>
+              <linearGradient id="lannaSunset" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FDE68A"/>
+                <stop offset="55%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#064E3B"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="360" fill="url(#lannaSunset)"/>
+            <!-- Misty Lanna Mountains -->
+            <path d="M0,290 Q180,215 360,270 T740,245 L800,265 L800,360 L0,360 Z" fill="#115E59" opacity="0.7"/>
+            <path d="M0,320 Q240,265 480,310 T800,290 L800,360 L0,360 Z" fill="#064E3B"/>
+            <!-- Rich Golden-Brown Teak Ceiling Soffit & Pillars -->
+            <polygon points="0,0 800,0 800,130 620,150 160,150 0,120" fill="#6D3F19"/>
+            <rect x="115" y="135" width="34" height="225" fill="#583112"/>
+            <rect x="635" y="135" width="34" height="225" fill="#583112"/>
+            <!-- Polished Thai Teak Decking Floor -->
+            <polygon points="0,350 800,350 800,500 0,500" fill="#9A5B25"/>
+            <g stroke="#5C3310" stroke-width="2">
+              <line x1="0" y1="380" x2="800" y2="380"/><line x1="0" y1="415" x2="800" y2="415"/>
+              <line x1="0" y1="455" x2="800" y2="455"/>
+            </g>
+            <!-- Solid Laminated Teak Dining Table -->
+            <polygon points="430,335 715,335 755,375 405,375" fill="#C47E3B" stroke="#5A3210" stroke-width="3"/>
+            <rect x="445" y="375" width="14" height="65" fill="#5A3210"/>
+            <rect x="695" y="375" width="14" height="65" fill="#5A3210"/>
+          </svg>`;
+      }
+      if (dockId === 2) {
+        // Beachfront Infinity Pool + Fused Bamboo Deck & Facade Louvers
+        return `
+          <svg viewBox="0 0 800 500" class="w-full h-full object-cover">
+            <rect width="800" height="310" fill="#38BDF8"/>
+            <rect y="235" width="800" height="85" fill="#0284C7"/>
+            <!-- Modern Resort Facade with Fused Bamboo Cladding Wing -->
+            <polygon points="40,120 390,65 440,295 40,295" fill="#7C4D2B"/>
+            <rect x="70" y="155" width="310" height="140" fill="#E0F2FE" opacity="0.85"/>
+            <!-- Right Architectural Bamboo Slats Fence -->
+            <g fill="#5C371D">
+              <rect x="570" y="170" width="12" height="145"/><rect x="595" y="170" width="12" height="145"/>
+              <rect x="620" y="170" width="12" height="145"/><rect x="645" y="170" width="12" height="145"/>
+              <rect x="670" y="170" width="12" height="145"/><rect x="695" y="170" width="12" height="145"/>
+              <rect x="720" y="170" width="12" height="145"/><rect x="745" y="170" width="12" height="145"/>
+            </g>
+            <!-- Infinity Pool Water Edge -->
+            <polygon points="0,305 800,305 800,348 0,348" fill="#06B6D4"/>
+            <!-- Deep Caramel Grooved Fused Bamboo Pool Decking -->
+            <polygon points="0,345 800,345 800,500 0,500" fill="#8C5832"/>
+            <g stroke="#4E2D16" stroke-width="2.2">
+              <line x1="0" y1="372" x2="800" y2="372"/><line x1="0" y1="402" x2="800" y2="402"/>
+              <line x1="0" y1="436" x2="800" y2="436"/><line x1="0" y1="472" x2="800" y2="472"/>
+            </g>
+          </svg>`;
+      }
+      // Dock 3: Tropical Hardwoods Resort Pavilion & Boardwalk
+      return `
+        <svg viewBox="0 0 800 500" class="w-full h-full object-cover">
+          <rect width="800" height="360" fill="#DCFCE7"/>
+          <circle cx="660" cy="95" r="48" fill="#FDE047" opacity="0.7"/>
+          <!-- Lush Tropical Garden Foliage -->
+          <circle cx="110" cy="280" r="110" fill="#15803D"/><circle cx="710" cy="270" r="120" fill="#166534"/>
+          <!-- Heavy-Duty Tropical Hardwood Pavilion Structure -->
+          <polygon points="120,125 400,55 680,125 620,155 180,155" fill="#5A2318"/>
+          <rect x="195" y="150" width="28" height="205" fill="#6E2C1E"/>
+          <rect x="575" y="150" width="28" height="205" fill="#6E2C1E"/>
+          <!-- Interior Decorative Meranti Joinery Wall -->
+          <rect x="520" y="185" width="145" height="150" fill="#9A4632" rx="4"/>
+          <!-- Rich Reddish-Brown Merbau / Balau Exterior Boardwalk -->
+          <polygon points="150,350 650,350 780,500 20,500" fill="#7D3223"/>
+          <g stroke="#47180F" stroke-width="2.5">
+            <line x1="125" y1="382" x2="675" y2="382"/><line x1="95" y1="420" x2="705" y2="420"/>
+            <line x1="55" y1="462" x2="745" y2="462"/>
+          </g>
+        </svg>`;
+    }
+
+    /* Renders Floating 3D Isometric Wood Sample Plank SVG */
+    function get3DPlankSVG(colors) {
+      return `
+        <svg viewBox="0 0 320 175" class="w-full h-full">
+          <!-- Top Face -->
+          <polygon points="45,75 185,20 285,62 145,120" fill="${colors.top}" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+          <!-- Wood Grain Curves on Top -->
+          <path d="M85,75 Q165,45 235,58" stroke="${colors.end}" stroke-width="1.6" fill="none" opacity="0.45"/>
+          <path d="M115,92 Q185,62 258,72" stroke="${colors.end}" stroke-width="1.6" fill="none" opacity="0.45"/>
+          <!-- Left End-Grain Cross Section -->
+          <polygon points="45,75 145,120 145,148 45,102" fill="${colors.end}"/>
+          <!-- Right Milled Tongue-and-Groove Edge -->
+          <polygon points="145,120 285,62 285,90 145,148" fill="${colors.side}"/>
+          ${colors.groove ? `<polygon points="285,71 295,67 295,77 285,81" fill="${colors.top}"/>` : ''}
+        </svg>`;
+    }
+
+    function selectDock(index) {
+      activeDockIndex = index;
+      activeHotspotIndex = 0;
+      const d = DOCK_DATA[index];
+      document.getElementById('teak-page-link').hidden = index !== 1;
+
+      // Update 4 Dock Selector Buttons & Truck Position
+      document.querySelectorAll('.dock-card').forEach((btn, idx) => {
+        const led = btn.querySelector('.dock-led');
+        const glow = btn.querySelector('.dock-glow');
+        const truck = btn.querySelector('.dock-truck');
+        if (idx === index) {
+          btn.className = 'dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-amber-500 bg-amber-50/80 shadow-md transition-all relative overflow-hidden';
+          led.className = 'dock-led w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_10px_#f59e0b]';
+          glow.classList.remove('hidden');
+          truck.classList.remove('opacity-25', 'translate-y-6');
+          truck.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          btn.className = 'dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50 hover:border-amber-300 transition-all relative overflow-hidden';
+          led.className = 'dock-led w-2.5 h-2.5 rounded-full bg-slate-300';
+          glow.classList.add('hidden');
+          truck.classList.add('opacity-25', 'translate-y-6');
+          truck.classList.remove('opacity-100', 'translate-y-0');
+        }
+      });
+
+      // Update Showcase Header & Artwork
+      document.getElementById('showcase-dock-tag').textContent = d.dockCode;
+      document.getElementById('showcase-room-title').textContent = d.roomTitleTH;
+      const roomImages = ['room-pine.webp', 'room-teak.webp', 'room-bamboo.webp', 'room-hardwood.webp'];
+      document.getElementById('showcase-room-artwork').innerHTML = `<img loading="lazy" decoding="async" src="/story/images/${roomImages[index]}" alt="ภาพประกอบแนวทางการใช้วัสดุ" class="w-full h-full object-cover">`;
+
+      // Render Interactive '+' Hotspots
+      const hsLayer = document.getElementById('showcase-hotspots-layer');
+      hsLayer.innerHTML = d.hotspots.map((h, hIdx) => `
+        <button type="button" onclick="selectHotspot(${hIdx})"
+          style="left: ${h.x}; top: ${h.y};"
+          class="hotspot-pin -translate-x-1/2 -translate-y-1/2 absolute w-8 h-8 sm:w-9 sm:h-9 rounded-full ${hIdx === 0 ? 'bg-amber-400 text-slate-950 scale-110 ring-4 ring-white' : 'bg-slate-950/85 text-white hover:bg-amber-400 hover:text-slate-950'} font-bold text-base shadow-xl flex items-center justify-center transition-all"
+          aria-label="${h.product}">
+          +
+        </button>
+      `).join('');
+
+      selectHotspot(0, false);
+
+      // Update Floating 3D Plank & Blueprint Spec Card
+      const plankImages = ['plank-pine.webp', 'plank-teak.webp', 'plank-bamboo.webp', 'plank-hardwood.webp'];
+      document.getElementById('showcase-plank-svg').innerHTML = `<img loading="lazy" decoding="async" src="/story/images/${plankImages[index]}" alt="ภาพประกอบตัวอย่างวัสดุ" class="w-full h-full object-contain">`;
+      document.getElementById('spec-code').textContent = d.code;
+      document.getElementById('spec-family-name').textContent = d.name;
+      document.getElementById('spec-domain-badge').textContent = d.domain;
+      document.getElementById('spec-species').textContent = d.species;
+
+      document.getElementById('spec-metrics-grid').innerHTML = d.metrics.map(m => `
+        <div class="bg-slate-900/90 border border-sky-400/20 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] font-mono text-slate-400">${m.label}</div>
+          <div class="text-xs sm:text-sm font-mono font-bold text-amber-300 mt-0.5">${m.val}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('spec-products-pills').innerHTML = d.products.map(p => `
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-[11px] text-slate-100">${p}</span>
+      `).join('');
+    }
+
+    const hotspotPopup = document.getElementById('hotspot-popup');
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.hotspot-pin')) hotspotPopup.hidden = true;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hotspotPopup.hidden = true;
+    });
+    document.getElementById('showcase-hotspots-layer').addEventListener('focusout', () => {
+      hotspotPopup.hidden = true;
+    });
+
+    function selectHotspot(hIdx, showPopup = true) {
+      activeHotspotIndex = hIdx;
+      const d = DOCK_DATA[activeDockIndex];
+      const h = d.hotspots[hIdx];
+      document.getElementById('hotspot-active-part').textContent = h.partTH;
+      document.getElementById('hotspot-active-product').textContent = h.product;
+      document.getElementById('hotspot-active-desc').textContent = h.descTH;
+
+      hotspotPopup.hidden = !showPopup;
+      if (showPopup) {
+        hotspotPopup.textContent = h.product;
+        hotspotPopup.style.setProperty('--pin-x', parseFloat(h.x) + 'cqw');
+        hotspotPopup.style.setProperty('--pin-y', h.y);
+        hotspotPopup.classList.toggle('below', parseFloat(h.y) < 50);
+      }
+      const pins = document.querySelectorAll('#showcase-hotspots-layer button');
+      pins.forEach((pin, idx) => {
+        pin.setAttribute('aria-pressed', String(idx === hIdx));
+        if (idx === hIdx) {
+          pin.className = 'hotspot-pin -translate-x-1/2 -translate-y-1/2 absolute w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-400 text-slate-950 scale-110 ring-4 ring-white font-bold text-base shadow-xl flex items-center justify-center transition-all';
+        } else {
+          pin.className = 'hotspot-pin -translate-x-1/2 -translate-y-1/2 absolute w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-950/85 text-white hover:bg-amber-400 hover:text-slate-950 font-bold text-base shadow-xl flex items-center justify-center transition-all';
+        }
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       4. SCROLLYTELLING ANIMATION ENGINE (60FPS REQUESTANIMATIONFRAME)
+       --------------------------------------------------------------------- */
+    const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+    let manualSplitPct = 50;
+
+    function handleManualRingSplit(val) {
+      manualSplitPct = Number(val);
+      const nzWrap = document.getElementById('s2-nz-log-wrapper');
+      const divLine = document.getElementById('s2-divider-line');
+      nzWrap.style.clipPath = `inset(0 0 0 ${manualSplitPct}%)`;
+      divLine.style.left = `${manualSplitPct}%`;
+    }
+
+    function getStickyProgress(sectionEl) {
+      const rect = sectionEl.getBoundingClientRect();
+      const scrollable = sectionEl.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return 0;
+      return clamp(-rect.top / scrollable, 0, 1);
+    }
+
+    // Cache DOM Elements for Smooth Scroll Updates
+    let elS1, elS2, elS3, elS4, elS5;
+    let s1Forest, s1Logs, s1Macro, s1Mist, s1T1, s1T2, s1T3;
+    let s2CardL, s2CardR;
+    let s3RailScene, s3SeaScene, s3Train, s3Ship, s3RailCopy, s3SeaCopy;
+    const reduceJourneyMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let ringCircle, ringNum, ringPct;
+
+    function cacheElements() {
+      elS1 = document.getElementById('scene-origin');
+      elS2 = document.getElementById('scene-fiber');
+      elS3 = document.getElementById('scene-journey');
+      elS4 = document.getElementById('scene-warehouse');
+      elS5 = document.getElementById('scene-scale');
+
+      s1Forest = document.getElementById('s1-layer-forest');
+      s1Logs = document.getElementById('s1-layer-logs');
+      s1Macro = document.getElementById('s1-layer-macro-ring');
+      s1Mist = document.getElementById('s1-mist');
+      s1T1 = document.getElementById('s1-text-1');
+      s1T2 = document.getElementById('s1-text-2');
+      s1T3 = document.getElementById('s1-text-3');
+
+      s2CardL = document.getElementById('s2-card-left');
+      s2CardR = document.getElementById('s2-card-right');
+
+      s3RailScene = document.getElementById('s3-rail-scene');
+      s3SeaScene = document.getElementById('s3-sea-scene');
+      s3Train = document.getElementById('s3-train-vehicle');
+      s3Ship = document.getElementById('s3-ship-vehicle');
+      s3RailCopy = document.getElementById('s3-rail-copy');
+      s3SeaCopy = document.getElementById('s3-sea-copy');
+
+      ringCircle = document.getElementById('progress-ring-circle');
+      ringNum = document.getElementById('progress-scene-num');
+      ringPct = document.getElementById('progress-pct');
+    }
+
+    let ticking = false;
+    function onScrollFrame() {
+      ticking = false;
+      const vh = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight - vh;
+      const globalProgress = docHeight > 0 ? clamp(window.scrollY / docHeight, 0, 1) : 0;
+
+      // Update Bottom-Right Progress Ring
+      const circumference = 144.5;
+      ringCircle.style.strokeDashoffset = (circumference * (1 - globalProgress)).toFixed(1);
+      ringPct.textContent = `${Math.round(globalProgress * 100)}%`;
+
+      // --- SCENE 1: AERIAL FOREST -> LOG STACKS -> 120-YR MACRO RINGS ---
+      const p1 = getStickyProgress(elS1);
+      isScene1Visible = elS1.getBoundingClientRect().bottom > 0;
+
+      // Stage 1: Aerial Forest scales from 1.0 to 2.35
+      const forestScale = 1 + p1 * 1.45;
+      s1Forest.style.transform = `scale(${forestScale.toFixed(3)})`;
+      s1T1.style.opacity = clamp(1 - p1 * 3.4, 0, 1).toFixed(2);
+
+      // Mist flash around p1 = 0.34 to mask transition into log stacks
+      const mistPeak1 = Math.max(0, 1 - Math.abs(p1 - 0.34) / 0.12) * 0.55;
+      s1Mist.style.opacity = mistPeak1.toFixed(2);
+
+      // Stage 2: Log Stacks appear (0.28 -> 0.78)
+      const logsOpacity = p1 < 0.26 ? 0 : p1 < 0.42 ? (p1 - 0.26) / 0.16 : p1 < 0.72 ? 1 : clamp(1 - (p1 - 0.72) / 0.18, 0, 1);
+      const logsScale = 0.9 + p1 * 0.55;
+      s1Logs.style.opacity = logsOpacity.toFixed(2);
+      s1Logs.style.transform = `scale(${logsScale.toFixed(3)})`;
+      s1T2.style.opacity = (p1 > 0.33 && p1 < 0.66 ? 1 : 0);
+
+      // Stage 3: Hero 120-Yr Cross Section zooms in (0.55 -> 1.00)
+      const macroProgress = clamp((p1 - 0.52) / 0.48, 0, 1);
+      const macroScale = 0.42 + macroProgress * 0.82;
+      s1Macro.style.opacity = clamp((p1 - 0.50) / 0.2, 0, 1).toFixed(2);
+      s1Macro.style.transform = `scale(${macroScale.toFixed(3)})`;
+      s1T3.style.opacity = (p1 > 0.72 ? clamp((p1 - 0.72) / 0.15, 0, 1) : 0);
+
+      // Only the comparison cards move inside the pinned scene.
+      const p2 = getStickyProgress(elS2);
+      const stacked = window.innerWidth < 1024;
+      const enter = clamp(p2 / 0.32, 0, 1);
+      const swap = stacked ? clamp((p2 - 0.5) / 0.25, 0, 1) : 0;
+      const travel = reduceJourneyMotion.matches ? 0 : vh * 0.36;
+      s2CardL.style.opacity = String(enter * Math.max(0, 1 - swap * 2));
+      s2CardR.style.opacity = String(stacked ? Math.max(0, swap * 2 - 1) : enter);
+      s2CardL.style.transform = 'translateY(' + ((1 - enter) * travel) + 'px)';
+      s2CardR.style.transform = 'translateY(' + ((1 - (stacked ? swap : enter)) * travel) + 'px)';
+
+      // --- SCENE 3: TOP-TO-BOTTOM TRAIN & FCL SHIP ---
+      const p3 = getStickyProgress(elS3);
+      // Phase 3A: 0.00 -> 0.52 (Train glides from top -420px down to +vh)
+      const railProg = clamp(p3 / 0.52, 0, 1);
+      const trainY = -420 + railProg * (vh + 520);
+      s3Train.style.transform = `translate(-50%, ${trainY.toFixed(1)}px)`;
+      // Follow the vehicle until the copy reaches its centred resting position.
+      const mobileJourney = window.innerWidth < 768;
+      const railCopyY = Math.min(0, trainY - vh * (mobileJourney ? 0.21 : 0.20));
+      s3RailCopy.style.transform = reduceJourneyMotion.matches ? '' : `translateY(${railCopyY.toFixed(1)}px)`;
+
+      // Phase 3B Crossfade around 0.48 -> 0.56
+      const seaAlpha = clamp((p3 - 0.47) / 0.09, 0, 1);
+      s3SeaScene.style.opacity = seaAlpha.toFixed(2);
+
+      // Phase 3B Ship glides TOP -> BOTTOM (0.50 -> 1.00)
+      const seaProg = clamp((p3 - 0.50) / 0.50, 0, 1);
+      const shipHeight = s3Ship.offsetHeight;
+      const shipY = -shipHeight + seaProg * (vh + shipHeight);
+      s3Ship.style.transform = `translate(-50%, ${shipY.toFixed(1)}px)`;
+      const seaCopyY = Math.min(0, shipY + shipHeight * 0.5 - vh * 0.5);
+      s3SeaCopy.style.transform = reduceJourneyMotion.matches ? '' : `translateY(${seaCopyY.toFixed(1)}px)`;
+
+      // Determine Active Scene for Chapter Dots & Dev HUD
+      const r2 = elS2.getBoundingClientRect();
+      const r3 = elS3.getBoundingClientRect();
+      const r4 = elS4.getBoundingClientRect();
+      const r5 = elS5.getBoundingClientRect();
+
+      let activeChapter = 1;
+      let hudSceneName = 'Scene 1: Arctic Origin';
+      let hudProg = p1;
+      let hudCss = `forest: scale(${forestScale.toFixed(2)}) | ring: scale(${macroScale.toFixed(2)})`;
+      let hudTip = '💡 <b>หลักการฉากที่ 1:</b> วางรูป `.webp` 3 ชั้นในกรอบ `position: sticky; height: 100vh` แล้วคูณค่า `scrollProgress` เข้ากับ `scale()` เพื่อซูมจากป่ามุมสูง → กองซุง → วงปีไม้';
+
+      if (r5.top < vh * 0.55) {
+        activeChapter = 5;
+        hudSceneName = 'Scene 5: Scale & Partners';
+        hudProg = 1;
+        hudCss = 'IntersectionObserver -> Counter Up';
+        hudTip = '💡 <b>หลักการฉากที่ 5:</b> ใช้ `IntersectionObserver` สั่งวิ่งตัวเลข 70+ ปี และ 200+ สาขาครั้งเดียวเมื่อไถมาถึง ไม่กินสเปกเครื่อง';
+      } else if (r4.top < vh * 0.55) {
+        activeChapter = 4;
+        hudSceneName = `Scene 4: 4-Dock (#0${activeDockIndex + 1})`;
+        hudProg = 1;
+        hudCss = `Active Dock: 0${activeDockIndex + 1} | Open Showcase`;
+        hudTip = '💡 <b>หลักการฉากที่ 4:</b> ไม่ซ่อนรูปบ้านใน Pop-up! กางห้องจริง + ปุ่มพิกัด `+` โชว์คู่แผ่นไม้ `.webp` พื้นหลังใสที่ลอยซ้อนทับการ์ดสเปกพิมพ์เขียว';
+      } else if (r3.top <= 40) {
+        activeChapter = 3;
+        hudSceneName = p3 < 0.5 ? 'Scene 3A: Arctic Train' : 'Scene 3B: FCL Cargo Ship';
+        hudProg = p3;
+        hudCss = p3 < 0.5 ? `train: translateY(${Math.round(trainY)}px)` : `ship: translateY(${Math.round(shipY)}px)`;
+        hudTip = '💡 <b>หลักการฉากที่ 3:</b> ใช้รูปรถไฟและเรือมุมบน 90° (`.webp` พื้นใส) เลื่อนค่า `translateY` จากติดลบลงมาด้านล่าง ล้อทิศทางจากขั้วโลกเหนือสู่ไทย';
+      } else if (r2.top <= 40) {
+        activeChapter = 2;
+        hudSceneName = 'Scene 2: Ring Comparison';
+        hudProg = p2;
+        hudCss = 'Ring split: ' + manualSplitPct + '%';
+        hudTip = 'เลื่อนเพื่อแสดงกรอบข้อมูล หรือลากเส้นแบ่งเพื่อเทียบวงปีไม้';
+      }
+
+      ringNum.textContent = `0${Math.min(activeChapter, 4)}/04`;
+
+      document.querySelectorAll('.chapter-dot').forEach(dot => {
+        const dNum = Number(dot.getAttribute('data-dot'));
+        if (dNum === activeChapter) {
+          dot.className = 'chapter-dot w-2.5 h-2.5 rounded-full bg-amber-400 ring-4 ring-amber-400/25 transition-all';
+        } else {
+          dot.className = 'chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/70 transition-all';
+        }
+      });
+
+      if (devModeActive) {
+        document.getElementById('hud-scene').textContent = hudSceneName;
+        document.getElementById('hud-progress').textContent = hudProg.toFixed(2);
+        document.getElementById('hud-transform').textContent = hudCss;
+        document.getElementById('hud-tip').innerHTML = hudTip;
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(onScrollFrame);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      resizeSnowCanvas();
+      onScrollFrame();
+    });
+
+    /* ---------------------------------------------------------------------
+       5. DEV GUIDE INSPECTOR MODE & 5-SLIDE JUNIOR DEV PRESENTATION DECK
+       --------------------------------------------------------------------- */
+    let devModeActive = false;
+
+    function toggleDevMode() {
+      devModeActive = !devModeActive;
+      const hud = document.getElementById('dev-hud');
+      const label = document.getElementById('dev-toggle-label');
+      const btn = document.getElementById('btn-dev-toggle');
+
+      if (devModeActive) {
+        document.body.classList.add('dev-mode');
+        if (hud) hud.classList.remove('hidden');
+        if (label) label.textContent = 'Dev Guide: ON';
+        if (btn) {
+          btn.classList.remove('bg-cyan-950/60', 'text-cyan-300');
+          btn.classList.add('bg-cyan-400', 'text-slate-950');
+        }
+        onScrollFrame();
+        showToast('เปิดโหมด Dev Inspector แล้ว — ลองไถเมาส์ดูค่า Transform แบบเรียลไทม์');
+      } else {
+        document.body.classList.remove('dev-mode');
+        if (hud) hud.classList.add('hidden');
+        if (label) label.textContent = 'Dev Guide: OFF';
+        if (btn) {
+          btn.classList.add('bg-cyan-950/60', 'text-cyan-300');
+          btn.classList.remove('bg-cyan-400', 'text-slate-950');
+        }
+      }
+    }
+
+    // 5-Slide Junior Developer Hand-Off Brief Data
+    const DEV_SLIDES = [
+      {
+        badge: 'STEP 01 / ARCHITECTURE',
+        title: 'หลักการสำคัญ: ใช้รูป .webp แยกชิ้นแทนวิดีโอหนักๆ',
+        body: `
+          <p class="text-slate-300 leading-relaxed mb-4">
+            หัวใจของเว็บ SAK WoodWorks คือการทำให้โหลดไวระดับเสี้ยววินาทีและลายไม้คมชัด 4K โดย <b>ไม่ใช้วิดีโอพื้นหลังเต็มจอ</b> แต่ใช้รูปภาพแยกเลเยอร์สกุล <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">.webp</code> (พื้นหลังโปร่งใส) ผูกกับค่า <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">scrollProgress (0.0 → 1.0)</code>
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-800/80 border border-white/10 rounded-2xl p-4">
+              <div class="text-amber-300 font-mono font-bold mb-1">1. Sticky Track Pattern</div>
+              <p class="text-slate-300">สร้างกรอบแม่สูง <code class="text-cyan-300">250vh–300vh</code> แล้วใส่กล่องลูก <code class="text-cyan-300">position: sticky; top: 0; height: 100vh;</code> เพื่อให้หน้าจอตรึงอยู่กับที่ระหว่างไถเมาส์</p>
+            </div>
+            <div class="bg-slate-800/80 border border-white/10 rounded-2xl p-4">
+              <div class="text-emerald-300 font-mono font-bold mb-1">2. Dual-Track UX (คนเก่าไม่รำคาญ)</div>
+              <p class="text-slate-300">แถบเมนูบนสุดต้องติดหนึบตลอดเวลา พร้อมปุ่ม <b>ข้ามไปดูสินค้า (Skip to Catalog)</b> ที่ลิงก์ตรงไป <code class="text-cyan-300">#scene-warehouse</code> ทันที</p>
+            </div>
+          </div>`
+      },
+      {
+        badge: 'STEP 02 / SCENE 1 & 2',
+        title: 'ฉากที่ 1 (3-Layer Mist Zoom) และฉากที่ 2 (Slide-Up Ring Split)',
+        body: `
+          <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <div class="bg-slate-800/80 border border-white/10 rounded-2xl p-4">
+              <div class="text-cyan-300 font-mono font-bold mb-1">ฉากที่ 1: ป่าสนมุมสูง → กองซุง → วงปี 120 ปี</div>
+              <p>ซ้อนรูป 3 ชั้นไว้กลางจอ เมื่อไถลงให้ขยาย <code class="text-amber-300">scale(1 → 2.4)</code> แล้วใช้แผ่นสีขาวจางๆ (<code class="text-amber-300">opacity: 0 → 0.55 → 0</code>) เป็นม่านหมอกหิมะกลบรอยต่อจังหวะเปลี่ยนภาพ</p>
+            </div>
+            <div class="bg-slate-800/80 border border-white/10 rounded-2xl p-4">
+              <div class="text-cyan-300 font-mono font-bold mb-1">ฉากที่ 2: สไลด์ครึ่งวงปีไม้สนนิวซีแลนด์จากด้านล่าง</div>
+              <p>ซีกซ้าย (สนรัสเซีย) ตรึงนิ่งอยู่กับที่ ซีกขวา (สนปลูก 20–30 ปี) ใช้ <code class="text-amber-300">clip-path: inset(0 0 0 50%)</code> และเลื่อน <code class="text-amber-300">translateY(105% → 0%)</code> ขึ้นมาประกบ จากนั้นเปิด <code class="text-amber-300">&lt;input type="range"&gt;</code> ให้ผู้ใช้ลากเทียบเองได้</p>
+            </div>
+          </div>`
+      },
+      {
+        badge: 'STEP 03 / SCENE 3',
+        title: 'ฉากที่ 3: รถไฟและเรือ FCL วิ่งจากขอบบนลงล่าง (North → South)',
+        body: `
+          <p class="text-slate-300 text-xs sm:text-sm mb-3">
+            ล้อตามทิศทางแผนที่โลกจริงจากขั้วโลกเหนือลงมายังไทย โดยให้ใช้รูปมุมมอง <b>90° Top-Down พื้นหลังใส</b> เลื่อนตามแกน Y เพียงแกนเดียว:
+          </p>
+          <pre class="bg-slate-950 border border-cyan-500/30 rounded-2xl p-4 font-mono text-[11px] text-emerald-300 overflow-x-auto leading-relaxed">// ตัวอย่างโค้ด GSAP ScrollTrigger สำหรับมือใหม่
+gsap.fromTo("#s3-train-vehicle",
+  { y: -420 },
+  {
+    y: window.innerHeight + 120,
+    ease: "none", // สำคัญ: ต้องเป็น none เพื่อให้ไหลตามมือไถ 1:1
+    scrollTrigger: {
+      trigger: "#scene-journey",
+      start: "top top",
+      end: "50% top",
+      scrub: 0.4
+    }
+  }
+);</pre>`
+      },
+      {
+        badge: 'STEP 04 / SCENE 4',
+        title: 'ฉากที่ 4: โกดัง 4 เดกแบบกางโชว์อัตโนมัติ (ไม่ซ่อนใน Pop-up)',
+        body: `
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 list-disc pl-5">
+            <li>เก็บข้อมูลสินค้าทั้ง 4 ตระกูลไว้ใน <b>JSON Array เดียว (DOCK_DATA)</b> ได้แก่ รูปห้องตัวอย่าง, พิกัดปุ่ม <code class="text-amber-300">+ Hotspot (x%, y%)</code>, รูปแผ่นไม้ 3D และรายการสเปก</li>
+            <li>เมื่อผู้ใช้คลิกเลือก <b>Dock 01–04</b> แค่สลับข้อมูลใน DOM โดยไม่ต้องรีโหลดหน้าเว็บ และเลื่อนรูปรถบรรทุกเข้าจอดในช่องเดกที่เลือก</li>
+            <li>เก็บ Pop-up ไว้ใช้เฉพาะตอนผู้ใช้คลิก <b>ดูตารางสเปกเต็ม</b> หรือ <b>ขอชุดตัวอย่างไม้ (Sample Box)</b> เพื่อไม่ให้ลูกค้าที่ไถผ่านพลาดชมภาพห้องจริง</li>
+          </ul>`
+      },
+      {
+        badge: 'STEP 05 / CHECKLIST',
+        title: 'Checklist ก่อนนำขึ้นออนไลน์จริง (Performance & Mobile)',
+        body: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-800/80 border border-emerald-400/30 rounded-2xl p-4">
+              <div class="text-emerald-300 font-bold mb-1.5">✅ การบีบอัดไฟล์ภาพ</div>
+              <p class="text-slate-300">แปลงทุกภาพเป็น <b>.webp</b> (ฉากหลังไม่เกิน 250 KB / วัตถุพื้นหลังใสไม่เกิน 150 KB) คุมขนาดรวมหน้าแรกไม่ให้เกิน 3.5 MB</p>
+            </div>
+            <div class="bg-slate-800/80 border border-amber-400/30 rounded-2xl p-4">
+              <div class="text-amber-300 font-bold mb-1.5">📱 โหมดมือถือ (Mobile First)</div>
+              <p class="text-slate-300">บนจอเล็กกว่า <code class="text-cyan-300">768px</code> ลดจำนวนเกล็ดหิมะลงครึ่งหนึ่ง ลดระยะความสูง sticky track และให้การ์ดเรียง 1 คอลัมน์เพื่อให้ช่างหน้างานเปิดดูได้ลื่น</p>
+            </div>
+          </div>`
+      }
+    ];
+
+    let currentDevSlide = 0;
+
+    function renderDevSlide() {
+      const slide = DEV_SLIDES[currentDevSlide];
+      const container = document.getElementById('dev-slide-content');
+      const indicator = document.getElementById('dev-slide-indicator');
+      if (!container || !slide) return;
+
+      container.innerHTML = `
+        <div class="text-xs font-mono text-cyan-300 uppercase tracking-widest mb-1.5">${slide.badge}</div>
+        <h4 class="text-xl sm:text-2xl font-display font-bold text-white mb-4">${slide.title}</h4>
+        ${slide.body}
+      `;
+      if (indicator) {
+        indicator.textContent = `SLIDE ${currentDevSlide + 1} / ${DEV_SLIDES.length}`;
+      }
+    }
+
+    function openDevDeckModal() {
+      const modal = document.getElementById('dev-deck-modal');
+      if (!modal) return;
+      renderDevSlide();
+      modal.classList.remove('hidden');
+    }
+
+    function closeDevDeckModal() {
+      const modal = document.getElementById('dev-deck-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function changeDevSlide(delta) {
+      currentDevSlide = (currentDevSlide + delta + DEV_SLIDES.length) % DEV_SLIDES.length;
+      renderDevSlide();
+    }
+
+    /* ---------------------------------------------------------------------
+       6. MODALS (SPEC SHEET & SAMPLE CONTACT) + SAFE CLIPBOARD & TOAST
+       --------------------------------------------------------------------- */
+    function openSpecModal() {
+      const d = DOCK_DATA[activeDockIndex];
+      const modal = document.getElementById('spec-modal');
+      if (!modal || !d) return;
+      document.getElementById('modal-spec-tag').textContent = d.code;
+      document.getElementById('modal-spec-title').textContent = `${d.name} — Profiles & Technical Data`;
+      document.getElementById('modal-spec-body').innerHTML = d.specSheetHTML;
+      modal.classList.remove('hidden');
+    }
+
+    function closeSpecModal() {
+      const modal = document.getElementById('spec-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyCurrentSpec() {
+      const d = DOCK_DATA[activeDockIndex];
+      if (!d) return;
+      const specSummary = `SAK WoodWorks Spec — ${d.name} (${d.domain})\nSpecies: ${d.species}\nMetrics: ${d.metrics.map(m => `${m.label}: ${m.val}`).join(' | ')}\nProducts: ${d.products.join(', ')}`;
+      copyTextToClipboard(specSummary, `คัดลอกสเปก ${d.name} เรียบร้อยแล้ว`);
+    }
+
+    function openContactModal(mode) {
+      const modal = document.getElementById('contact-modal');
+      const select = document.getElementById('contact-wood-select');
+      if (!modal) return;
+      if (select && activeDockIndex >= 0 && activeDockIndex < 4) {
+        select.selectedIndex = activeDockIndex;
+      }
+      modal.classList.remove('hidden');
+      if (mode === 'line') {
+        showToast('เลือกกลุ่มไม้และกรอกข้อมูล หรือคัดลอกอีเมล/LINE ฝ่ายขายได้เลยครับ');
+      }
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitSampleForm(event) {
+      event.preventDefault();
+      closeContactModal();
+      event.target.reset();
+      showToast('ส่งคำขอชุดตัวอย่างไม้จริงสำเร็จ! ทีมฝ่ายขาย SAK WoodWorks จะติดต่อกลับโดยเร็ว');
+    }
+
+    // Safe iFrame-compatible clipboard copy using document.execCommand('copy')
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToast(successMsg || 'คัดลอกข้อความเรียบร้อยแล้ว');
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกด้วยตนเอง');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-msg');
+      if (!box || !msgEl) return;
+      msgEl.textContent = message;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    /* ---------------------------------------------------------------------
+       8. ANIMATED STAT COUNTERS FOR SCENE 5 (INTERSECTION OBSERVER)
+       --------------------------------------------------------------------- */
+    function initStatCounters() {
+      const counters = document.querySelectorAll('.stat-counter');
+      if (!counters.length || typeof IntersectionObserver === 'undefined') return;
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+          const duration = 1200;
+          const startTime = performance.now();
+
+          function tickCounter(now) {
+            const elapsed = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - elapsed, 3);
+            el.textContent = Math.round(target * eased).toLocaleString();
+            if (elapsed < 1) requestAnimationFrame(tickCounter);
+          }
+          requestAnimationFrame(tickCounter);
+          obs.unobserve(el);
+        });
+      }, { threshold: 0.35 });
+
+      counters.forEach(c => observer.observe(c));
+    }
+
+    /* ---------------------------------------------------------------------
+       10. VS CODE LOCAL .WEBP ASSET MANIFEST & PROGRESSIVE AUTO-LOADER
+       Drop real .webp images into ./assets/ in VS Code and they map cleanly
+       while keeping crisp SVG/Canvas fallbacks if files are not yet added.
+       --------------------------------------------------------------------- */
+    const SAK_WEBP_ASSETS = {
+      s1_aerial: './assets/01_arctic_forest_aerial.webp',
+      s1_logs: './assets/02_snowy_log_pile.webp',
+      s1_arctic_rings: './assets/03_arctic_pine_rings_cutout.webp',
+      s2_winter_blur: './assets/04_bg_winter_forest_blur.webp',
+      s2_nz_blur: './assets/05_bg_nz_plantation_blur.webp',
+      s2_nz_rings: './assets/06_nz_pine_rings_cutout.webp',
+      s3_rail_bg: './assets/07_bg_snow_railway.webp',
+      s3_train: './assets/08_train_topdown_cutout.webp',
+      s3_ocean_bg: './assets/09_bg_deep_ocean.webp',
+      s3_ship: './assets/10_fcl_ship_topdown_cutout.webp',
+      s4_warehouse: './assets/11_warehouse_4docks.webp',
+      s4_truck: './assets/12_delivery_truck_cutout.webp',
+      s4_rooms: [
+        './assets/13_room_northern_conifer.webp',
+        './assets/14_room_thai_teak.webp',
+        './assets/15_room_fused_bamboo.webp',
+        './assets/16_room_tropical_hardwood.webp'
+      ],
+      s4_planks: [
+        './assets/17_plank_northern_conifer_cutout.webp',
+        './assets/18_plank_thai_teak_cutout.webp',
+        './assets/19_plank_fused_bamboo_cutout.webp',
+        './assets/20_plank_tropical_hardwood_cutout.webp'
+      ],
+      s5_factory: './assets/21_bg_factory_scale.webp'
+    };
+
+    // Expose asset manifest on window for easy inspection in VS Code DevTools
+    window.SAK_WEBP_ASSETS = SAK_WEBP_ASSETS;
+
+    // The supplied prototype references initApp but does not define it.
+    function initApp() {
+      const tight = { heartColor: '#bd8350', midColor: '#d9aa76', sapColor: '#ebc897', ringColor: 'rgba(108,58,28,.55)', ringWidth: 1, ringCount: 85, waviness: 3, showBrandStamp: true };
+      const wide = { heartColor: '#c39261', midColor: '#dfbd8d', sapColor: '#f0d7ad', ringColor: 'rgba(115,70,39,.55)', ringWidth: 2, ringCount: 18, waviness: 4 };
+      drawWoodCrossSection('hero-ring-canvas', tight);
+      drawWoodCrossSection('compare-arctic-canvas', tight);
+      drawWoodCrossSection('compare-nz-canvas', wide);
+      selectDock(location.hash === '#dock-btn-2' ? 2 : 0);
+      initStatCounters();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) initSnowCanvas();
+      onScrollFrame();
+    }
+    // Ensure DOM elements are cached before any early scroll event, then boot on load
+    cacheElements();
+    window.onload = initApp;
+  </script>
+</body>
+</html>

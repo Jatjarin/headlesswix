@@ -1,0 +1,40 @@
+---
+import { contact } from '../data/contact';
+import SiteFonts from '../components/SiteFonts.astro';
+import ActionBand from '../components/ActionBand.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import BusinessServices from '../components/BusinessServices.astro';
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta name="description" content="บริการขายส่งและตรวจสอบค่าขนส่งโดยประมาณจาก SAK WoodWorks" />
+  <title>บริการขายส่งและจัดส่ง | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" /><link rel="stylesheet" href="/story/company-details.css" /><link rel="stylesheet" href="/story/services.css" /><script src="/story/services.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#delivery">ข้ามไปยังเครื่องคำนวณค่าขนส่ง</a>
+  <SiteHeader current="services" />
+  <main>
+    <section class="service-hero"><div class="service-hero-inner"><p class="service-breadcrumb"><a href="/">หน้าหลัก</a><span>/</span>บริการขายส่งและจัดส่ง</p><div class="service-hero-copy"><p class="service-kicker">SAK WOODWORKS / WHOLESALE & DELIVERY</p><h1>บริการขายส่ง<br />เพื่อธุรกิจและโครงการ<span>.</span></h1><p>สำหรับโครงการ ดีลเลอร์ และผู้รับเหมา<br />ปรึกษาเรื่องวัสดุ ปริมาณ ราคา และการจัดส่งกับทีมงาน</p><div class="service-actions"><a class="service-button light" href="/catalog/">ดูแคตตาล็อก <span>↓</span></a> <a class="service-text-link" href="/quote/">ขอใบเสนอราคา ↗</a><a class="service-text-link" href="#delivery">คำนวณค่าขนส่ง ↓</a><a class="service-text-link" href="/wood-calculator/">คำนวณจำนวนไม้ ↗</a><a class="service-text-link" href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามขายส่ง ↗</a></div></div><p class="service-photo-note">ภาพประกอบการให้บริการ</p></div></section>
+    <section class="wholesale"><div class="service-wrap wholesale-grid"><div class="section-index">01 <span>/ บริการขายส่ง</span></div><div><p class="service-label">FOR YOUR PROJECT</p><h2>เริ่มต้นโครงการ<br />ไปด้วยกัน</h2><p>ไม่ว่าจะเป็นผู้รับเหมา ร้านค้า หรือโครงการที่ต้องการสินค้าจำนวนมาก ทีมงานพร้อมช่วยดูรายละเอียดวัสดุ ปริมาณ และการจัดส่งให้เหมาะกับงานของคุณ</p><a href={contact.line} target="_blank" rel="noopener noreferrer">ติดต่อทีมขายส่ง ↗</a></div><div class="wholesale-points"><div><b>01</b><span>ปรึกษาเรื่องวัสดุและขนาด</span></div><div><b>02</b><span>สอบถามราคาสำหรับจำนวนที่ต้องการ</span></div><div><b>03</b><span>วางแผนการจัดส่งกับทีมงาน</span></div></div></div></section>
+    <section class="business-audiences"><div class="service-wrap"><div class="audience-heading"><div><p class="service-label">WHO WE WORK WITH</p><h2>บริการสำหรับ<br />ทุกความต้องการทางธุรกิจ</h2></div><p>บอกเราว่าคุณกำลังวางแผนงานแบบไหน เพื่อให้ทีมงานช่วยดูรายละเอียดที่เหมาะกับคุณ</p></div><div class="audience-grid">
+      <article><span>01 / PROJECTS</span><h3>โครงการ</h3><p>วางแผนวัสดุสำหรับโครงการบ้าน อาคาร หรือพื้นที่เชิงพาณิชย์ พร้อมสอบถามขนาด ปริมาณ และการจัดส่ง</p><a href={contact.line} target="_blank" rel="noopener noreferrer">ปรึกษาโครงการ ↗</a></article>
+      <article><span>02 / DEALERS</span><h3>ดีลเลอร์และร้านค้า</h3><p>สอบถามรายการสินค้า ราคาและเงื่อนไขขายส่ง เพื่อวางแผนจัดซื้อสำหรับร้านค้าและการจำหน่ายต่อ</p><a href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามขายส่ง ↗</a></article>
+      <article><span>03 / CONTRACTORS</span><h3>ผู้รับเหมา</h3><p>เลือกวัสดุให้เหมาะกับหน้างาน สอบถามจำนวนที่ต้องใช้ และวางแผนการจัดส่งร่วมกับทีมงาน</p><a href={contact.line} target="_blank" rel="noopener noreferrer">ปรึกษางานก่อสร้าง ↗</a></article>
+    </div><a class="audience-catalog" href="/catalog/">ดูรายการและราคาในแคตตาล็อก <span>↗</span></a></div></section>
+    <BusinessServices />
+    <section class="delivery" id="delivery"><div class="service-wrap"><div class="delivery-heading"><div><div class="section-index">02 <span>/ จัดส่งทั่วไทย</span></div><h2>คำนวณค่าขนส่ง<br />โดยประมาณ</h2><p>เลือกจังหวัดและมูลค่าคำสั่งซื้อ เพื่อดูอัตราขนส่งสำหรับสินค้าขนาด 3 และ 6 เมตร</p></div><div class="delivery-caption">DELIVERY ESTIMATE<br /><span>อัตราสำหรับประกอบการวางแผน</span></div></div>
+      <div class="calculator"><div class="calculator-top"><div><p class="calculator-kicker">DELIVERY CALCULATOR</p><h3>ข้อมูลการจัดส่ง</h3><p>กรอกข้อมูลทั้ง 2 ช่องเพื่อดูค่าขนส่ง</p></div><span>01 / 02</span></div>
+      <div class="calculator-fields"><div><label for="province">จังหวัดปลายทาง</label><select id="province" disabled><option value="">กำลังโหลดจังหวัด…</option></select></div><div><label for="amount">มูลค่าคำสั่งซื้อ</label><select id="amount" disabled><option value="">กำลังโหลดช่วงยอดสั่งซื้อ…</option></select></div></div>
+      <p class="calculator-status" id="calculator-status" role="status" aria-live="polite">กำลังโหลดข้อมูลค่าขนส่ง…</p>
+      <div class="delivery-results" id="delivery-results" hidden aria-live="polite"><article><div class="result-top"><span>ขนาด 3 เมตร</span><small>รถ 4 ล้อ</small></div><p>ค่าขนส่งโดยประมาณ</p><strong id="rate-4">—</strong><small id="rate-4-note"></small></article><article><div class="result-top"><span>ขนาด 6 เมตร</span><small>รถ 6 ล้อ</small></div><p>ค่าขนส่งโดยประมาณ</p><strong id="rate-6">—</strong><small>จัดส่งโดยรถบรรทุก 6 ล้อ</small></article></div>
+      <div class="delivery-notes"><p>คำสั่งซื้อ 100,000 บาทขึ้นไปไม่สามารถขนส่งด้วยรถ 4 ล้อได้ กรุณาติดต่อฝ่ายขายเพื่อยืนยันการจัดส่งด้วยรถ 6 ล้อ</p><p>อัตราจาก Wix CMS ณ 11 ธ.ค. 2569 เป็นข้อมูลสำหรับประมาณการ ราคาและเงื่อนไขอาจเปลี่ยนแปลง โปรดตรวจสอบกับทีมงานก่อนสั่งซื้อ</p></div></div>
+    </div></section>
+    <ActionBand variant="service" />
+  </main>
+  <SiteFooter />
+</body></html>

@@ -1,0 +1,22 @@
+const form = document.querySelector('#wood-form');
+const area = document.querySelector('#area');
+const width = document.querySelector('#width');
+const length = document.querySelector('#length');
+const waste = document.querySelector('#waste');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  const coverage = Number(width.value) / 100 * Number(length.value);
+  const adjusted = Number(area.value) * (1 + Number(waste.value) / 100);
+  const exact = adjusted / coverage;
+  if (!Number.isFinite(exact) || exact <= 0) return;
+  const pieces = Math.ceil(exact - Number.EPSILON * Math.max(1, exact) * 4);
+  const format = (n, digits) => new Intl.NumberFormat(document.documentElement.lang || 'th', { maximumFractionDigits: digits }).format(n);
+  document.querySelector('#wood-pieces').textContent = format(pieces, 0);
+  document.querySelector('#wood-adjusted').textContent = format(adjusted, 3);
+  document.querySelector('#wood-coverage').textContent = format(coverage, 4);
+  document.querySelector('#wood-linear').textContent = format(pieces * Number(length.value), 3);
+  document.querySelector('#wood-empty').hidden = true;
+  document.querySelector('#wood-result').hidden = false;
+});
+form.addEventListener('input', () => { document.querySelector('#wood-result').hidden = true; document.querySelector('#wood-empty').hidden = false; });

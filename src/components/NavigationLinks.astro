@@ -1,0 +1,29 @@
+---
+import { contact } from '../data/contact';
+const { current = '', home = false } = Astro.props;
+const links = [ ['/services/', 'บริการขายส่ง', 'services'], ['/about/', 'เกี่ยวกับเรา', 'about'], ['/blog/', 'บทความ', 'blog'] ];
+---
+<div class="product-nav">
+  <a class="product-parent" href="/products/" aria-current={current === 'products' ? 'page' : undefined}>สินค้า</a>
+  <details>
+    <summary aria-label="เมนูย่อยสินค้า"><span aria-hidden="true">▾</span></summary>
+    <div class="product-children">
+      <a href="/pine/" aria-current={current === 'pine' ? 'page' : undefined}>ไม้สน</a>
+      <a href="/teak/" aria-current={current === 'teak' ? 'page' : undefined}>ไม้สัก</a>
+    </div>
+  </details>
+</div>
+<div class={home ? "home-secondary-links" : "secondary-links"}>
+{links.map(([href, label, key]) => <a href={href} aria-current={current === key ? 'page' : undefined}>{label}</a>)}
+</div>
+<div class="contact-catalog-links">
+    <details class="contact-nav">
+      <summary>ติดต่อเรา <span aria-hidden="true">▾</span></summary>
+      <div class="product-children">
+        <a href="/contact/" aria-current={current === 'contact' ? 'page' : undefined}>ติดต่อทุกสาขาและแผนที่</a>
+        <a href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามผ่าน LINE ↗</a>
+      </div>
+    </details>
+    <a class="catalog-nav-link" href="/catalog/" aria-current={current === 'catalog' ? 'page' : undefined}>แคตตาล็อก</a>
+  </div>
+<style>.secondary-links { display:contents }</style>

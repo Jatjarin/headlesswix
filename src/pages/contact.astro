@@ -1,0 +1,127 @@
+---
+import { contact } from '../data/contact';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteFonts from '../components/SiteFonts.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Branches from '../components/Branches.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import locations from '../data/locations.json';
+import 'leaflet/dist/leaflet.css';
+
+const categories = [...new Set(locations.map(place => place.category))];
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <SiteFonts />
+  
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="ค้นหาสาขา SAK WoodWorks และตัวแทนจำหน่ายทั่วไทย พร้อมแผนที่และเส้นทาง" />
+  <title>ติดต่อทุกสาขาและแผนที่ตัวแทนจำหน่าย | SAK WoodWorks</title>
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/social-links.css" />
+</head>
+<body>
+  <a class="skip-link" href="#locations">ข้ามไปยังจุดจำหน่าย</a>
+  <SiteHeader current="contact" />
+  <main>
+    <h1>ติดต่อทุกสาขา</h1>
+    <div class="branch-links">
+      <a href={'mailto:' + contact.email}>{contact.email}</a>
+      <a class="line-contact" href={contact.line}>LINE @sakww</a>
+      <a href="#locations">ดูแผนที่และตัวแทนจำหน่าย ↓</a>
+    </div>
+    <Branches />
+    <h2 id="locations">แผนที่สาขาและตัวแทนจำหน่าย</h2>
+    <form role="search" onsubmit="return false">
+      <label>ค้นหาสถานที่<input type="search" id="query" placeholder="ชื่อร้าน จังหวัด หรือที่อยู่" /></label>
+      <label>ประเภทสถานที่<select id="category"><option value="">ทุกประเภท</option>{categories.map(category => <option value={category}>{category}</option>)}</select></label>
+    </form>
+    <p class="contact-hours">เวลาติดต่อบริษัท: จันทร์–ศุกร์ 08:00–17:00 น. · เวลาทำการแต่ละสาขาอาจแตกต่างกัน กรุณาสอบถามก่อนเดินทาง</p>
+    <p id="matches" aria-live="polite">พบ {locations.length} แห่ง</p>
+    <div class="map-legend" aria-label="ประเภทจุดจำหน่าย">
+      <span><i class="legend-branch" aria-hidden="true"><img src="/brand/sak-logo.png" alt="" /></i>สาขา SAK</span>
+      <span><i class="legend-dot thaiwatsadu-color" aria-hidden="true"></i>ไทวัสดุ</span>
+      <span><i class="legend-dot dealer-color" aria-hidden="true"></i>ตัวแทนจำหน่าย</span>
+      <span><i class="legend-dot megahome-color" aria-hidden="true"></i>เมก้าโฮม</span>
+      <span><i class="legend-dot other-color" aria-hidden="true"></i>อื่น ๆ</span>
+    </div>
+    <div class="locator">
+      <div id="map" aria-label="แผนที่จุดจำหน่าย" role="region"></div>
+      <section class="directory" aria-label="รายชื่อจุดจำหน่าย">
+        {locations.map(place => (
+          <article data-lat={place.lat} data-lng={place.lng} data-category={place.category}>
+            <small>{place.category}</small>
+            <h2>{place.name}</h2>
+            <p>{place.address}</p>
+            {place.hours && <p>{place.hours}</p>}
+            {place.phone && <p>โทร. {place.phone}</p>}
+            <div class="actions">
+              <button type="button" hidden>ดูบนแผนที่</button>
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`} target="_blank" rel="noopener noreferrer">เปิดเส้นทาง ↗</a>
+            </div>
+          </article>
+        ))}
+      </section>
+    </div>
+    <div class="locator-social"><SocialLinks /></div>
+  </main>
+  <script src="../scripts/location-map.js"></script>
+<SiteFooter />
+</body>
+</html>
+<style>
+  #locations { scroll-margin-top:130px; font-size:clamp(22px,3vw,32px); margin:36px 0 16px; line-height:1.35 }
+  .branch-links { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; margin-bottom:24px; font-weight:600 }
+  .line-contact { background:#06c755; color:white; padding:8px 16px; border-radius:6px }
+  main :global(.profile-columns) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:16px }
+  main :global(.profile-columns article) { display:flex; flex-direction:column; background:#f1f6fb; padding:20px; border-top:3px solid #073178 }
+  main :global(.profile-columns span) { font-size:12px; letter-spacing:.1em }
+  main :global(.profile-columns h3) { margin:6px 0; font-size:21px }
+  main :global(.profile-columns p) { margin:0 0 14px; line-height:1.65 }
+  main :global(.profile-columns a) { margin-top:auto; color:#094bcc; font-weight:600 }
+  @media(max-width:767px) { #locations { scroll-margin-top:200px } }
+  main { width:min(92%,1380px); margin:0 auto; padding:40px 0 65px }
+  h1 { font-size:clamp(26px,4vw,46px); margin:0 0 24px; line-height:1.32 }
+  form,.actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+  label { display:grid; gap:6px; font-size:14px; font-weight:600 }
+  input,select { border:1px solid #a7b7c7; background:white; padding:10px; border-radius:4px; font:inherit; color:inherit }
+  #matches { font-size:14px }
+  .contact-hours { font-size:14px; line-height:1.6; color:#52697c; margin:18px 0 0 }
+  .locator { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr); background:white; border:1px solid #d4dee7 }
+  #map,.directory { height:clamp(440px,64vh,750px) }
+  #map { background:#e2eaf0; isolation:isolate }
+  .map-legend { display:flex; flex-wrap:wrap; gap:8px 20px; margin:0 0 14px; font-size:14px }
+  .map-legend span { display:inline-flex; align-items:center; gap:7px }
+  .legend-dot { width:12px; height:12px; border-radius:50%; flex:none; box-shadow:0 0 0 1px #0003 }
+  .legend-branch { display:grid; place-items:center; width:24px; height:24px; border:2px solid #1554c0; border-radius:50%; background:white; overflow:hidden; flex:none }
+  .legend-branch img { display:block; width:100%; height:100%; object-fit:contain }
+  .branch-color,:global(.branch-pin) { background:#1554c0 }
+  .thaiwatsadu-color,:global(.thaiwatsadu-pin) { background:#d62929 }
+  .dealer-color,:global(.dealer-pin) { background:#f0bc16 }
+  .megahome-color,:global(.megahome-pin) { background:#198a46 }
+  .other-color,:global(.other-pin) { background:#697582 }
+  :global(.location-pin) { border:2px solid white; border-radius:50%; box-shadow:0 1px 4px #172a46aa }
+  :global(.location-pin.branch-pin) { display:grid; place-items:center; background:white; border:3px solid #1554c0; box-shadow:0 2px 8px #172a4699; overflow:hidden }
+  :global(.leaflet-container .leaflet-marker-pane .branch-pin img) { display:block; width:100%; height:100%; object-fit:contain }
+  .directory { overflow:auto }
+  article { padding:20px 24px; border-bottom:1px solid #d4dee7 }
+  h2 { margin:4px 0 8px; font-size:18px }
+  article p { margin:4px 0; font-size:14px; line-height:1.6 }
+  article small,.actions { color:#094bcc; font-weight:600 }
+  .actions { margin-top:12px; font-size:14px }
+  button { color:#073178; background:#eef4fc; padding:7px 12px; border:1px solid #aabbd4; border-radius:4px }
+  @media(max-width:720px) {
+    :global(.header-inner) { width:96%; gap:6px }
+    :global(.header-contact) { padding:10px 6px }
+    main { padding-top:24px }
+    form { align-items:stretch; gap:10px }
+    label { flex:1 1 180px }
+    .locator { display:block }
+    #map { height:42svh; min-height:250px }
+    .directory { height:auto; max-height:64svh }
+  }
+</style>
+

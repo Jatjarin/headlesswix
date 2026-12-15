@@ -1,0 +1,70 @@
+---
+import { contact } from '../data/contact';
+import QuickContact from './QuickContact.astro';
+const [section] = Astro.url.pathname.split('/').slice(1);
+const showContact = [
+  '', 'products', 'pine', 'teak', 'catalog', 'services', 'about', 'company-profile',
+  'blog', 'portfolio', 'wood-calculator', 'faq', 'downloads',
+].includes(section);
+---
+{showContact && <QuickContact />}
+<footer class="sak-footer">
+  <div class="sak-footer-inner">
+    <section>
+      <a href="/" class="sak-footer-brand">SAK WOODWORKS</a>
+      <a href="/company-profile/">Company Profile</a>
+      <a href="/portfolio/">ผลงานลูกค้า</a>
+      <a href="/contact/">ติดต่อทุกสาขาและแผนที่</a>
+    </section>
+    <section>
+      <a href="/products/">สินค้าทั้งหมด</a>
+      <a href="/catalog/">แคตตาล็อก</a>
+      <a href="/wood-calculator/">คำนวณปริมาณไม้</a>
+    </section>
+    <section>
+      <a href="/blog/">บทความ</a>
+      <a href="/downloads/">ดาวน์โหลดเอกสาร</a>
+      <a href="/faq/">คำถามที่พบบ่อย</a>
+    </section>
+    <section class="sak-actions">
+      <a href="/quote/">ขอใบเสนอราคา</a>
+      <a href={contact.line}>LINE @sakww ↗</a>
+    </section>
+    <div class="sak-legal">
+      <small>© SAK WoodWorks</small>
+      <a href="/privacy/">นโยบายความเป็นส่วนตัว</a>
+      <a href="/terms/">เงื่อนไขการใช้บริการ</a>
+    </div>
+  </div>
+</footer>
+<style>
+  .sak-footer {
+    background: #082a62;
+    color: white;
+    text-align: left;
+    font: 400 14px/1.6 'DM Sans', 'Noto Sans Thai', sans-serif;
+  }
+  .sak-footer .sak-footer-inner {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 32px;
+    width: min(90%, 1240px);
+    padding: 48px 0 24px;
+    margin: auto;
+    font-size: inherit;
+    align-items: start;
+  }
+  .sak-footer section { display: grid; gap: 10px; padding: 0; min-height: 0; }
+  .sak-footer a { margin: 0; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+  .sak-footer a:hover { text-decoration: underline; }
+  .sak-footer .sak-footer-brand { font-weight: 700; letter-spacing: .03em; }
+  .sak-actions a { text-align: center; padding: 11px 18px; border: 1px solid #91b4e6; font-weight: 600; }
+  .sak-actions a:first-child { background: white; color: #094bcc; }
+  .sak-legal { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding-top: 20px; border-top: 1px solid #ffffff40; font-size: 13px; }
+  .sak-legal small { margin-right: auto; }
+  @media(max-width: 850px) {
+    .sak-footer .sak-footer-inner { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 16px; }
+    .sak-actions a { padding-inline: 6px; }
+    .sak-legal small { width: 100%; }
+  }
+</style>

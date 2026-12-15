@@ -1,0 +1,64 @@
+---
+import { contact, salesBranch, phoneLink } from '../data/contact';
+---
+<details class="quick-contact">
+  <summary>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="chat-icon" d="M21 11a9 9 0 0 1-12 8.5L3 21l1.5-5.5A9 9 0 1 1 21 11ZM8 10h8m-8 4h5"/>
+      <path class="close-icon" d="m6 6 12 12M6 18 18 6"/>
+    </svg>
+    <span>ติดต่อเรา</span>
+  </summary>
+  <div class="contact-options">
+    <a href={contact.facebook} target="_blank" rel="noopener noreferrer">
+      <img src="/story/social-icons/facebook.png" width="36" height="36" alt="" />
+      <span translate="no">Facebook</span><span aria-hidden="true">↗</span>
+    </a>
+    <a href={contact.lineSocial} target="_blank" rel="noopener noreferrer">
+      <img src="/story/social-icons/line.png" width="36" height="36" alt="" />
+      <span translate="no">LINE</span><span aria-hidden="true">↗</span>
+    </a>
+    <a href={phoneLink(salesBranch.phone)}>
+      <svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a16 16 0 0 1-7-7l2-2Z"/></svg>
+      <span><span>โทรสาขาปทุมธานี</span><small translate="no">{salesBranch.phone}</small></span>
+    </a>
+  </div>
+</details>
+
+<script>
+  const contact = document.querySelector<HTMLDetailsElement>('.quick-contact')!;
+  document.addEventListener('click', event => {
+    if (!contact.contains(event.target as Node) || (event.target as Element).closest('.contact-options a')) contact.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && contact.open) {
+      contact.open = false;
+      contact.querySelector('summary')?.focus();
+    }
+  });
+  contact.addEventListener('focusout', event => {
+    if (event.relatedTarget && !contact.contains(event.relatedTarget as Node)) contact.open = false;
+  });
+</script>
+
+<style>
+  .quick-contact summary, .contact-options, .contact-options .phone { box-sizing:border-box }
+  .contact-options a { color:inherit; text-decoration:none }
+  .quick-contact { position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:45; color:#102f51; font-size:15px; font-weight:600 }
+  .quick-contact summary { display:flex; align-items:center; gap:9px; padding:0 19px; height:52px; cursor:pointer; list-style:none; background:#073178; color:white; border-radius:32px; border:1px solid #ffffff70; box-shadow:0 5px 18px #061c4040 }
+  .quick-contact summary::-webkit-details-marker { display:none }
+  .quick-contact svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+  .quick-contact .close-icon,.quick-contact[open] .chat-icon { display:none }
+  .quick-contact[open] .close-icon { display:block }
+  .contact-options { position:absolute; right:0; bottom:calc(100% + 12px); width:min(256px,calc(100vw - 36px)); max-height:calc(100dvh - 110px); overflow:auto; padding:8px; border-radius:20px; border:1px solid #dce6ef; background:white; box-shadow:0 10px 36px #092d5433 }
+  .contact-options a { display:flex; align-items:center; gap:12px; padding:10px; border-radius:12px }
+  .contact-options a:hover,.contact-options a:focus-visible { background:#edf4fc }
+  .contact-options a > span[aria-hidden] { margin-left:auto; color:#587490 }
+  .contact-options img,.contact-options .phone { width:36px; height:36px; border-radius:50%; flex:none }
+  .contact-options .phone { padding:8px; background:#073178; color:white }
+  .contact-options small { display:block; color:#49647f; font-weight:500; font-size:13px }
+  @media(max-width:600px) {
+    .quick-contact summary { width:52px; padding:0; justify-content:center }
+    .quick-contact summary span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  }
+</style>

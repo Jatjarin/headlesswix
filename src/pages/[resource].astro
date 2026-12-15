@@ -1,0 +1,147 @@
+---
+import { contact } from '../data/contact';
+import FaqList from '../components/FaqList.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteFonts from '../components/SiteFonts.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { collection, projects } from '../data/customer-projects';
+
+export function getStaticPaths() {
+  return Object.entries({
+    quote: 'ขอใบเสนอราคา',
+    portfolio: 'ผลงานลูกค้า',
+    faq: 'คำถามที่พบบ่อย',
+    downloads: 'ดาวน์โหลดเอกสาร',
+    privacy: 'นโยบายความเป็นส่วนตัว',
+    terms: 'เงื่อนไขการใช้บริการ',
+  }).map(([resource, title]) => ({ params: { resource }, props: { title } }));
+}
+const { resource } = Astro.params;
+const { title } = Astro.props;
+
+
+---
+<!doctype html>
+<html lang="th">
+  <head>
+  <SiteFonts />
+  
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === 'true' ? 'index,follow' : 'noindex,nofollow'} />
+    <meta name="description" content={title + ' | SAK WoodWorks ไม้สนและไม้สักสำหรับโครงการของคุณ'} />
+    <title>{title} | SAK WoodWorks</title>
+    <link rel="stylesheet" href="/story/products.css" />
+    <link rel="stylesheet" href="/story/company-profile.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+    <SiteHeader />
+    <main id="content" class="profile-wrap">
+      <a href="/">หน้าหลัก</a> / {title}
+      <h1>{title}</h1>
+      {resource === 'privacy' && <article class="reading">
+        <p>บริษัท สัก วู้ดเวิร์คส์ จำกัด ใช้ข้อมูลที่คุณให้เพื่อแนะนำสินค้า จัดทำใบเสนอราคา และดำเนินการตามคำสั่งซื้อ</p>
+        <h2>การขอใบเสนอราคา</h2>
+        <p>แบบฟอร์มเตรียมชื่อ ช่องทางติดต่อ รายการไม้ และจังหวัดจัดส่งในเบราว์เซอร์ของคุณ ทีมงานจะได้รับข้อมูลเมื่อคุณส่งข้อความผ่านอีเมลหรือ LINE</p>
+        <h2>บัญชี ตะกร้า และการชำระเงิน</h2>
+        <p>เว็บไซต์บันทึกภาษาที่เลือกและข้อมูลเซสชันไว้ในเบราว์เซอร์ บริการของ Wix ใช้ข้อมูลเซสชันเพื่อเชื่อมบัญชีและตะกร้า และรับข้อมูลติดต่อกับที่อยู่จัดส่งเมื่อคุณกรอกที่หน้าชำระเงิน</p>
+        <p>คุณล้างข้อมูลเว็บไซต์ได้ในการตั้งค่าเบราว์เซอร์ การล้างข้อมูลอาจทำให้ต้องเข้าสู่ระบบใหม่หรือเข้าถึงตะกร้าเดิมไม่ได้</p>
+        <h2>ติดต่อเรื่องข้อมูลส่วนบุคคล</h2>
+        <p>หากต้องการสอบถามระยะเวลาจัดเก็บ ขอเข้าถึง แก้ไข หรือลบข้อมูล โปรดระบุช่องทางที่เคยติดต่อและส่งคำขอไปที่</p>
+        <a href={'mailto:' + contact.email}>{contact.email}</a>
+      </article>}
+      {resource === 'terms' && <article class="reading">
+        <h2>ข้อมูลสินค้าและราคา</h2>
+        <p>ราคาในแคตตาล็อกและไฟล์ดาวน์โหลดเป็นข้อมูลอ้างอิงตามวันที่ระบุ ตรวจขนาด จำนวน ราคา และสต็อกในหน้าสินค้าก่อนสั่งซื้อ สีและลายไม้จริงอาจต่างจากภาพประกอบ</p>
+        <h2>การเสนอราคาและสั่งซื้อ</h2>
+        <p>การขอใบเสนอราคาเป็นการส่งรายละเอียดให้ทีมงานประเมินราคา เมื่อต้องการสั่งซื้อ โปรดตรวจรายการ ที่อยู่ และยอดรวมค่าจัดส่งก่อนยืนยันชำระเงิน</p>
+        <h2>การจัดส่งและบริการหลังการขาย</h2>
+        <p>สำหรับไม้ยาว 6 เมตร โปรดติดต่อทีมงานเพื่อตรวจสอบรถและเส้นทาง หากต้องการแก้ไข ยกเลิก หรือสอบถามเรื่องการคืนสินค้า ให้แจ้งเลขคำสั่งซื้อและรายละเอียดกับสาขาที่ดูแล</p>
+        <a href="/contact/">ติดต่อทุกสาขา</a>
+      </article>}
+      {resource === 'portfolio' && <>
+        <div class="profile-project-grid">
+          {projects.map(project => <a href={'/blog/' + collection?.id + '/#photo-' + project.id}>
+            <img src={'https://static.wixstatic.com/media/' + project.id} alt="" width="600" height="400" loading="lazy" decoding="async" />
+            <h2>{project.title}</h2>
+            <p>{project.description}</p>
+          </a>)}
+        </div>
+      </>}
+      {resource === 'faq' && <FaqList />}
+      {resource === 'downloads' && <div class="resources">
+        <a href="/sak-woodworks-profile.pdf" download>ข้อมูลบริษัท (PDF) ↓</a>
+        <a href="/pine-prices.csv" download>ราคาอ้างอิงไม้สน (CSV) ↓</a>
+        <a href="/catalog/">เปิดแคตตาล็อกราคาไม้สนและไม้สัก →</a>
+      </div>}
+      {resource === 'quote' && <form id="request-quote" autocomplete="on">
+        <a href="/privacy/">นโยบายความเป็นส่วนตัว</a>
+        <label>ชื่อผู้ติดต่อ<input required autocomplete="name" maxlength="90" /></label>
+        <label>เบอร์โทรหรืออีเมล<input required maxlength="100" /></label>
+        <label>ชนิดไม้ ขนาด และจำนวน<textarea required rows="4" maxlength="450"></textarea></label>
+        <label>จังหวัดจัดส่ง<input required maxlength="80" /></label>
+        <button type="submit">ตรวจสอบข้อความ</button>
+        <div hidden id="preview">
+          <textarea readonly rows="7" aria-label="ข้อความขอใบเสนอราคา"></textarea>
+          <p>เลือกส่งอีเมล หรือคัดลอกข้อความแล้ววางใน LINE</p>
+          <a id="email">เปิดอีเมล</a>
+          <button type="button" id="copy">คัดลอกข้อความ</button>
+          <a href={contact.line}>เปิด LINE</a>
+          <p role="status"></p>
+        </div>
+      </form>}
+
+    </main>
+  <SiteFooter />
+</body>
+</html>
+<script>
+  import { contact } from '../data/contact';
+
+  const form = document.querySelector<HTMLFormElement>('#request-quote');
+  if (form) {
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('label input,label textarea')];
+    const preview = form.querySelector<HTMLElement>('#preview')!;
+    const output = preview.querySelector('textarea')!;
+    const status = preview.querySelector('p[role]')!;
+    fields[2].value = new URLSearchParams(location.search).get('product')?.slice(0, 450) || '';
+    form.oninput = () => { preview.hidden = true; };
+    form.onsubmit = event => {
+      event.preventDefault();
+      const blank = fields.find(field => !field.value.trim());
+      if (blank) { blank.value = ''; form.reportValidity(); return; }
+      output.value = fields.map(field => field.labels?.[0].innerText.trim() + ': ' + field.value.trim()).join('\n');
+      preview.querySelector<HTMLAnchorElement>('#email')!.href =
+        'mailto:' + contact.email + '?subject=SAK%20WoodWorks%20Quote&body=' + encodeURIComponent(output.value);
+      status.textContent = '';
+      preview.hidden = false;
+      output.focus();
+    };
+    preview.querySelector<HTMLButtonElement>('#copy')!.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(output.value);
+        status.textContent = 'คัดลอกแล้ว';
+      } catch {
+        output.select();
+        status.textContent = 'กรุณาคัดลอกข้อความที่เลือก';
+      }
+    };
+  }
+</script>
+<style>
+  main { padding-block: clamp(32px, 6vw, 84px); }
+  h1 { font-size: clamp(32px, 5vw, 60px); line-height: 1.25; }
+  h2 { font-size: 22px; margin: 14px 0 6px; }
+  .reading { max-width: 760px; }
+  .reading h2 { margin-top: 32px; }
+  .reading { line-height: 1.8; }
+  form > a { display: inline-block; margin-bottom: 16px; }
+  main a:not(.profile-button) { color: #094bcc; text-decoration: underline; }
+  .resources { display: flex; flex-wrap: wrap; gap: 20px; }
+
+  form { max-width: 660px; }
+  input,textarea { display: block; width: 100%; margin: 6px 0 18px; padding: 12px; border: 1px solid #798fa3; font: inherit; }
+  button { margin: 8px 0; background: #094bcc; color: white; padding: 12px 20px; border: 0; }
+  #preview button { margin-inline: 12px; }
+</style>

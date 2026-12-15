@@ -1,0 +1,62 @@
+---
+import SiteFonts from '../components/SiteFonts.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+const materials = [
+  { name: 'ไม้สน', href: '/pine/', image: 'room-pine.webp', description: 'ไม้แปรรูป ไม้โครง และไม้ฝาสำหรับงานก่อสร้างและตกแต่ง' },
+  { name: 'ไม้สัก', href: '/teak/', image: 'room-teak.webp', description: 'พื้นไม้ ปาร์เก้ และไม้ประสานสำหรับงานภายในและเฟอร์นิเจอร์' },
+];
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta name="description" content="สำรวจสินค้าวัสดุไม้จาก SAK WoodWorks ค้นหาและเลือกดูตามหมวดหมู่" />
+  <title>สินค้าทั้งหมด | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" />
+  <script is:inline>
+    // Existing links to a filtered pine collection predate the product landing page.
+    if (new URLSearchParams(location.search).has('category') || location.hash === '#catalog') {
+      location.replace('/pine/' + location.search + location.hash);
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#materials">ข้ามไปยังประเภทไม้</a>
+  <SiteHeader current="products" />
+  <main id="materials">
+    <p class="crumb"><a href="/">หน้าหลัก</a> / สินค้า</p>
+    <h1>ผลิตภัณฑ์ไม้</h1>
+    <p><a href="/pine/#catalog">ค้นหาไม้สนตามขนาดและราคา →</a></p>
+    <div class="materials">
+      {materials.map(material => (
+        <a href={material.href} class="material">
+          <img src={'/story/images/' + material.image} alt="" width="720" height="480" />
+          <div class="copy">
+            <h2>{material.name}</h2>
+            <p>{material.description}</p>
+            <strong>ดูสินค้า{material.name} <span aria-hidden="true">→</span></strong>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+  <SiteFooter />
+</body>
+</html>
+<style>
+  main { width:min(88%,1240px); margin:auto; padding:32px 0 64px }
+  .crumb { color:#526a82; font-size:13px }
+  h1 { margin:24px 0; font-size:clamp(34px,5vw,60px) }
+  .materials { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:24px }
+  .material { display:grid; grid-template-rows:auto 1fr; background:white; border:1px solid #dce5ee }
+  .material:hover { border-color:#094bcc }
+  .material img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover }
+  .copy { display:flex; flex-direction:column; align-items:start; padding:24px }
+  h2 { font-size:28px; margin:0 }
+  .copy p { color:#526a82; line-height:1.7; margin:8px 0 20px }
+  .copy strong { color:#094bcc; margin-top:auto }
+</style>

@@ -1,0 +1,28 @@
+.cart-page { width: min(90%, 850px); margin: 48px auto; }
+.shopping {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0;
+  padding: clamp(14px, 3vw, 30px);
+  background: white;
+  border: 1px solid #dae4ee;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+}
+.shopping article { display: flex; gap: 16px; border-bottom: 1px solid #dae4ee; padding-bottom: 20px; }
+.shopping img { object-fit: contain; flex: none; }
+.shopping h2 { margin: 0; font-size: 18px; }
+.shopping strong { font-size: 22px; }
+.shopping label { display: grid; gap: 6px; min-width: 0; }
+.shopping :is(input, select, button) {
+  min-width: 0;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid #bacddd;
+  background: white;
+  color: #132c45;
+}
+.shopping button { min-width: 42px; margin: 2px; }
+.shopping > button { background: #094bcc; color: white; font-weight: 600; }
+.shopping button:disabled { opacity: .55; cursor: default; }
+.shopping [role="alert"] { color: #962819; }

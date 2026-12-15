@@ -1,0 +1,176 @@
+---
+import CatalogHelp from './CatalogHelp.astro';
+import catalog from '../data/products.json';
+import { projectPrices } from '../data/project-prices';
+import teakCatalog from '../data/teak-cms.json';
+const sizePattern = /(\d+(?:\.\d+)?)\s*(มม\.|ซม\.)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(มม\.|ซม\.)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(เมตร|ม\.|ซม\.)/i;
+
+// Cross-sections from Price-list / Retail (EN). Keep the catalogue photo for unmatched profiles.
+function pineProfile(name: string) {
+  const size = name.match(sizePattern);
+  if (!size) return null;
+  const thickness = Math.round(Number(size[1]) * (size[2] === 'ซม.' ? 10 : 1));
+  const width = Math.round(Number(size[3]) * (size[4] === 'ซม.' ? 10 : 1));
+  const key = thickness + 'x' + width;
+  if (/\((Timber|Battens|Glued-Up)\)/.test(name)) {
+    const available = ['20x96','20x145','20x195','35x96','35x145','35x195','45x96','45x145','45x195',
+      '60x60','30x70','20x46','15x40','40x40','18x200','18x250','18x300','45x250','45x300','90x90','90x140','140x140'];
+    return available.includes(key) ? key : null;
+  }
+  if (name.includes('Blockhouse')) return thickness === 20 ? 'block96' : 'block145';
+  if (name.includes('Beams')) return thickness === 13 ? 'beam122' : 'beam145';
+  if (name.includes('Floorboard')) return thickness === 20 ? 'floor96' : 'floor145';
+  if (name.includes('ร่องยู')) return 'lining';
+  if (name.includes('ร่องวี')) return 'beam96';
+  const profiles: Record<string, string> = {
+    'Corner Board': 'corner', 'Skirting Board': 'skirting', Planks: 'plank',
+    'Groove Decking': 'groove', Decking: 'deck',
+  };
+  return profiles[name.match(/\(([^)]+)\)/)?.[1] ?? ''] ?? null;
+}
+const formatUnit = (value: number | null | undefined) => value == null ? '—' : `฿${value.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+function teakUnitPrices(item: (typeof teakCatalog.collections)[number]['items'][number]) {
+  const readPrice = (value: string | null) => value && /^\s*[\d,]+(?:\.\d+)?\s*บาท\s*$/.test(value) ? Number(value.replace(/[^\d.]/g, '')) : null;
+  const piece = readPrice(item.pricePiece);
+  const suppliedArea = readPrice(item.priceSqm);
+  const lengthMatch = item.length?.match(/^\s*([\d,]+(?:\.\d+)?)\s*มม\.\s*$/);
+  const sizeMatch = item.size?.match(/^\s*([\d.]+)\s*[x×]\s*([\d.]+)\s*มม\.\s*$/i);
+  const length = lengthMatch ? Number(lengthMatch[1].replace(/,/g, '')) / 1000 : null;
+  const width = sizeMatch ? Number(sizeMatch[2]) / 1000 : null;
+  const sqm = suppliedArea ?? (piece && width && length ? piece / (width * length) : null);
+  return { perMeter: piece && length ? piece / length : null, perSqm: sqm, perSqft: sqm === null ? null : sqm * 0.09290304, estimatedSqm: suppliedArea === null && sqm !== null };
+}
+const { products } = catalog;
+// Photos from Price-list / Retail (EN), grouped by the matching pine collection.
+const examplePhotos: Record<string, number[]> = {
+  'ไม้แปรรูป': [5, 0, 4, 3, 1, 2, 6, 7, 8],
+  'ไม้ฝา': [18, 14, 34, 27, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31, 32, 33],
+  'ไม้โครง': [59, 56, 57, 55, 58],
+  'ไม้พื้น': [50, 46, 48, 47, 36, 40, 41],
+  'ไม้ระแนง/ไม้กระดาน': [37, 35, 38, 39, 42],
+  'ไม้บัว': [49, 43, 44, 45],
+  'ไม้สนประสาน': [9, 12, 11, 10, 13],
+  OSB: [51, 52, 53, 54],
+  'ประตู': [62, 63, 64, 65, 66, 67, 68, 69],
+};
+const categoryOrder = [
+  ['80ce5539-1913-6c16-1e87-f44a53ce32b9', 'ไม้แปรรูป'],
+  ['952f4d7d-83e8-62fc-509e-f1c312a446a0', 'ไม้ฝา'],
+  ['25fd91c7-6e46-4607-5990-648909d41809', 'ไม้โครง'],
+  ['9d443d3d-ac25-8d02-c990-20c0df61c508', 'ไม้พื้น'],
+  ['176c75b7-03a4-8621-af7d-68fa7dfd7b4a', 'ไม้ระแนง/ไม้กระดาน'],
+  ['2db46769-1ba8-e14a-e3bf-4dcf8a0a1b0e', 'ไม้บัว'],
+  ['fa72794b-e8d4-534e-71ce-9668b971e308', 'ไม้สนประสาน'],
+  ['625e6f2d-3783-22d8-ea4e-50077997fe76', 'OSB'],
+  ['c22857aa-e416-7598-211f-74235def3739', 'ประตู'],
+];
+const categories = categoryOrder.flatMap(([id, name]) => catalog.categories.some(category => category.id === id) ? [{ id, name }] : []);
+const rows = (await projectPrices()).map((item, index) => {
+  const product = products.find(product => product.id === item.productId);
+  const category = item.pack != null ? 'ไม้โครง'
+    : item.cubicFoot != null && !item.code?.startsWith('GUPT') ? 'ไม้แปรรูป'
+    : item.title.includes('(Planks)') ? 'ไม้ระแนง/ไม้กระดาน'
+    : categories.find(group => product?.categories.includes(group.id))?.name ?? 'อื่น ๆ';
+  const profile = pineProfile(item.title);
+  const image = profile ? '/story/pine-profiles/' + profile + '.webp' : product?.image;
+  // Use the price-list dimensions where retail labels use conflicting width units.
+  const title = /^(BEAM|FLRB)/.test(item.code ?? '') ? item.title.split('ขนาด')[0].trim() : item.title;
+  const label = [title, item.size, item.quantity && item.quantity + ' ชิ้น/แพ็ก'].filter(Boolean).join(' · ');
+  return { ...item, title, index, category, image, label };
+});
+if (rows.some(row => row.category === 'อื่น ๆ')) categories.push({ id: 'other', name: 'อื่น ๆ' });
+const priceFields = [
+  ['piece', 'ราคา / ชิ้น'],
+  ['cubicFoot', 'ราคา / ลบ.ฟุต'],
+  ['sqm', 'ราคา / ตร.ม.'],
+  ['pack', 'ราคา / แพ็ก'],
+  ['quantity', 'จำนวน / แพ็ก'],
+  ['meter', 'ราคา / เมตร'],
+  ['weight', 'น้ำหนัก'],
+  ['cca', 'ราคารวมอัดน้ำยา CCA', 'ต่อชิ้น'],
+  ['ccaCubicFoot', 'ราคารวมอัดน้ำยา CCA', 'ต่อลบ.ฟุต'],
+  ['ccaSqm', 'ราคารวมอัดน้ำยา CCA', 'ต่อตร.ม.'],
+  ['ccaPack', 'ราคารวมอัดน้ำยา CCA', 'ต่อแพ็ก'],
+  ['discount', 'ส่วนลด 40%'],
+] as const;
+const groups = categories.map(category => ({
+  columns: priceFields.filter(([key]) => rows.some(row => row.category === category.name && row[key] != null)),
+  ...category,
+  items: rows.filter(row => row.category === category.name).sort((a, b) =>
+    (a.code ?? a.title).localeCompare(b.code ?? b.title, 'th', { numeric: true }) || a.size.localeCompare(b.size)),
+}));
+---
+    <nav class="wood-switch" aria-label="เลือกชนิดไม้"><div class="wood-switch-inner"><span>เลือกชนิดไม้</span><a href="#catalog" data-wood="pine" aria-current="page">ไม้สน</a><a href="#teak-catalog" data-wood="teak">ไม้สัก</a></div></nav>
+    <section id="catalog" class="catalog"><div class="catalog-inner">
+      <div class="catalog-heading">
+        <div><p class="section-label">ราคาสำหรับโครงการ</p><h2>ราคาไม้สน</h2>
+          <p>สำหรับผู้รับเหมา ดีลเลอร์ และงานโครงการ</p>
+        </div>
+        <a class="project-quote" href="/quote/">ขอใบเสนอราคา</a>
+      </div>
+      <div class="catalog-layout"><aside class="filters" aria-label="กรองสินค้าตามหมวด"><div class="filter-title"><h3>หมวดสินค้า</h3><span>{categories.length} หมวด</span></div><div class="category-list"><button class="category active" type="button" data-category="all" aria-pressed="true"><span>สินค้าทั้งหมด</span><b>{rows.length}</b></button>{groups.map((category) => { const count = category.items.length; return <button class="category" type="button" data-category={category.id} aria-pressed="false"><span>{category.name}</span><b>{count}</b></button>; })}</div><CatalogHelp /></aside>
+      <div class="results"><div class="toolbar"><div class="search-wrap"><label for="product-search">ค้นหาสินค้า</label><div class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="product-search" placeholder="ค้นหาชื่อ รหัส หรือขนาดไม้" autocomplete="off" /></div></div><p class="result-count" aria-live="polite">พบ <strong id="result-count">{rows.length}</strong> รายการ</p></div>
+        <p class="price-list-note">ราคาอ้างอิงตาม Price List ราคาสำหรับโครงการขึ้นอยู่กับจำนวนและพื้นที่จัดส่ง โปรดขอใบเสนอราคาเพื่อยืนยันราคาและส่วนลด</p>
+        <div class="retail-list">
+          {groups.map(group => group.items.length > 0 && <section class="retail-group">
+            <h3 data-group-heading={group.id}>{group.name}<span>{group.items.length} รายการ</span></h3>
+            <div class="wood-gallery" role="group" aria-label={group.name}>
+              <div class="wood-strip">
+                {examplePhotos[group.name]?.map((photo, index) =>
+                  <a href={'/story/retail-examples/' + photo + '.webp'} aria-haspopup="dialog">
+                    <img src={'/story/retail-examples/' + photo + '-thumb.webp'}
+                      alt={group.name + ' · ' + (index + 1)} width="420" height="290" loading="lazy" decoding="async" />
+                  </a>
+                )}
+              </div>
+            </div>
+            <table aria-label={group.name}>
+              <thead>
+                <tr>
+                  <th scope="col">รายการ / ขนาด</th>
+                  {group.columns.map(([, label, unit]) =>
+                    <th scope="col">{label}{unit && <small>{unit}</small>}</th>)}
+                  <th scope="col">ใบเสนอราคา</th>
+                </tr>
+              </thead>
+              <tbody>
+                {group.items.map(item => (
+                  <tr class="catalog-row" data-id={item.index} data-group={group.id} data-name={[item.label, item.code].join(" ").toLowerCase()}>
+                    <th scope="row">
+                      <div class="retail-product">
+                        {item.image && <img src={item.image} alt="" width="92" height="58" loading="lazy" decoding="async" />}
+                        <div>
+                          <strong>{item.title}</strong>
+                          <div translate="no">{item.size}</div>
+                        </div>
+                      </div>
+                    </th>
+                    {group.columns.map(([key, label, unit]) => (
+                      <td data-cca={key.startsWith('cca') ? '' : undefined} data-empty={item[key] == null ? '' : undefined}>
+                        <span>{label}{unit && <small> {unit}</small>}</span>
+                        {item[key] == null ? '—' : key === 'weight' ? item.weight + ' kg'
+                          : key === 'quantity' ? item.quantity : formatUnit(item[key])}
+                      </td>
+                    ))}
+                    <td><a class="project-quote" href={'/quote/?product=' + encodeURIComponent(item.label)}>ขอราคา</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>)}
+        </div>
+        <dialog id="wood-preview" aria-labelledby="wood-caption">
+          <div><strong id="wood-caption"></strong><button type="button" aria-label="ปิด">×</button></div>
+          <img alt="" />
+        </dialog>
+        <div class="empty" id="empty-state" hidden><h3>ไม่พบสินค้าที่ค้นหา</h3><p>ลองเปลี่ยนคำค้นหรือเลือกหมวดสินค้าอื่น</p><button type="button" id="reset-filters">ล้างตัวกรอง</button></div>
+      </div></div>
+    </div></section>
+    <section id="teak-catalog" class="catalog teak-price-list"><div class="catalog-inner">
+      <div class="catalog-heading"><div><p class="section-label">ไม้สักไทย</p><h2>ราคาไม้สัก</h2><p>รายการและขนาดไม้สักแยกตามหมวดสินค้า</p></div><span class="snapshot">ข้อมูลจาก Wix CMS ณ 11 ธ.ค. 2569<br />ราคาและความพร้อมอาจเปลี่ยนแปลง กรุณาสอบถามก่อนสั่งซื้อ</span></div>
+      <p class="price-list-note">ราคาต่อชิ้นและราคาต่อ ตร.ม. มาจากข้อมูล CMS ส่วนราคาต่อเมตรและต่อ ตร.ฟ. คำนวณโดยประมาณจากข้อมูลที่มี เครื่องหมาย * คือราคาต่อพื้นที่ที่คำนวณจากขนาดหน้าไม้ ไม่รวมระยะซ้อนทับหรือเศษจากการติดตั้ง เครื่องหมาย — หมายถึงไม่มีข้อมูล</p>
+      <div class="catalog-table-wrap" role="region" aria-label="ตารางราคาไม้สัก เลื่อนในแนวนอนเพื่อดูข้อมูลเพิ่มเติม" tabindex="0"><table class="catalog-table teak-price-table"><thead><tr><th scope="col">ขนาด</th><th scope="col">ความยาว</th><th scope="col">ราคา / ชิ้น</th><th scope="col">ราคา / เมตร</th><th scope="col">ราคา / ตร.ม.</th><th scope="col">ราคา / ตร.ฟ.</th></tr></thead><tbody>{teakCatalog.collections.map(collection => <>
+        <tr class="catalog-group" id={`teak-${collection.id}`}><th colspan="6" scope="colgroup"><div><strong>{collection.label}</strong><span>{collection.items.length} รายการ</span></div></th></tr>
+        {collection.items.map(item => { const units = teakUnitPrices(item); return <tr class="catalog-row"><th scope="row">{item.size ?? '—'}</th><td>{item.length ?? '—'}</td><td class="catalog-price">{item.pricePiece ?? '—'}</td><td class="catalog-price">{formatUnit(units.perMeter)}</td><td class="catalog-price">{item.priceSqm ?? `${formatUnit(units.perSqm)}${units.estimatedSqm ? ' *' : ''}`}</td><td class="catalog-price">{formatUnit(units.perSqft)}{units.estimatedSqm ? ' *' : ''}</td></tr>; })}
+      </>)}</tbody></table></div>
+    </div></section>
